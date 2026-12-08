@@ -72,7 +72,7 @@ Recorrido didáctico:
 | Simulación gratuita en clase | ✅ | ✗ (la librería no es pública) | ✅ |
 | Ejecución real gratuita | ✗ | ✗ | ✅ plan Open |
 | Variable | `dimod.Binary("A")` | `Term(1, 0)` | Un qubit (posición en el circuito) |
-| Modelo | `BinaryQuadraticModel` | `BinPol` | `SparsePauliOp` → circuito `QAOAAnsatz` |
+| Modelo | `BinaryQuadraticModel` | `BinPol` | `SparsePauliOp` → circuito `qaoa_ansatz` |
 | Simulador local | `SimulatedAnnealingSampler` (recocido simulado), `ExactSolver` (fuerza bruta) | `QUBOSolverCPU` (emula el DA en la CPU) | `StatevectorSampler` (ideal), `AerSimulator` + `FakeFez` (ruido de un chip real) |
 | Máquina real | `DWaveSampler` (Leap) | `QUBOSolverDAv4` | `SamplerV2` sobre la QPU |
 | Parámetros clave | `num_reads` (intentos), `num_sweeps` (pasos), `beta_range` (temperatura) | `number_runs`, `number_iterations` (CPU) · `time_limit_sec` (DAv4) | `reps` (capas *p*), ángulos γ y β, `shots`, `optimization_level` |
@@ -157,7 +157,7 @@ Código común a todas las prácticas de IBM:
 ```python
 H = -3*xA - 2*xB + 4*(xA + xB - 1)**2      # pasos 1-5: el MISMO QUBO que en D-Wave
 op, cte = qubo_a_pauli(H)                  # QUBO → Ising → Pauli (helper de ~10 líneas)
-qc = QAOAAnsatz(op, reps=1)                # Pauli → circuito (RZ, RZZ, RX)
+qc = circuito_qaoa(op, [γ], [β])           # Pauli → circuito (qaoa_ansatz de Qiskit: RZ, RZZ, RX)
 # optimizar γ, β en simulación → simulador con ruido → QPU real (transpilado)
 ```
 
@@ -233,12 +233,12 @@ Pasos de la ejecución real en IBM: cuenta IBMid → instancia plan Open → API
 
 ```text
 Apuntes_interactivos_Quantum_Computing/
-├── index.html · img/ · md/ · web/
+├── README.md · PENDIENTE.md · index.html · img/ · md/ · web/
 ├── practicas/
 │   ├── 00_comparativa/   un_problema_tres_maquinas.ipynb
 │   ├── dwave/            ej1..6 .py + .ipynb
 │   ├── fujitsu/          código DADK de referencia (solo lectura, no se ejecuta)
-│   └── ibm/              comun/ (ejecucion.py, qubo_a_pauli), hello_world/, beneficio_qaoa/, maxcut/
+│   └── ibm/              comun/ (ejecucion.py, qubo.py, comprobar_conexion.py), hello_world/, beneficio_qaoa/, maxcut/
 ├── ejercicios_extra_dwave_dimod/
 ├── requirements.txt · preparar_entorno.ps1/.sh · .env.example
 └── .gitignore            .env, .venv, ejecuciones/
@@ -250,12 +250,13 @@ Apuntes_interactivos_Quantum_Computing/
 |---|---|---|
 | F0 ✅ | Entorno Python 3.12 (dimod + qiskit); copiar contenido; ejecutar todos los scripts heredados | Todo funciona en un solo `.venv` (hecho el 2026-12-08: 9 scripts de D-Wave + Bell, Max-Cut y TSP en simulación ideal y con ruido) |
 | F1 ✅ | Web U0–U6 (y su espejo en `md/`): reutilizar, añadir vídeo, mapa y tablas 2.1–2.2, e integrar las explicaciones didácticas del manual de IBM (detalle en 9.1) | Primera parte publicable (hecho el 2026-12-08) |
-| F2 | U7 Fujitsu (explicación) y redibujo de las figuras de Fujitsu de U3 | |
-| F3 | `qubo_a_pauli()`, `beneficio_qaoa`, Max-Cut que parte del QUBO; comprobar que `QAOAAnsatz` da el mismo circuito que el actual | Scripts IBM unificados |
-| F4 | U8–U11 + 3 simuladores web (traductor, circuitos, QAOA A/B) | |
-| F5 | Notebooks (D-Wave, IBM, comparativa) | |
-| F6 | Ejecuciones reales P5, P1 y P6; completar la tabla 2.4 con los resultados | Datos reales en la web |
-| F7 | U12–U13, glosario, guía docente, README, licencia CC BY-NC-SA y declaración de uso de IA | Versión final |
+| F2 ✅ | U7 Fujitsu (explicación) y redibujo de las figuras de Fujitsu de U3 | U7 en web y `md/` (3 diapositivas), figura propia `img/dwave-vs-fujitsu-flujo.svg` en U2/U3, código DADK de referencia en `practicas/fujitsu/` y README en la raíz (hecho el 2026-12-08) |
+| F3 ✅ | `qubo_a_pauli()`, `beneficio_qaoa`, Max-Cut que parte del QUBO; comprobar que `QAOAAnsatz` da el mismo circuito que el actual | Scripts IBM unificados (hecho el 2026-12-08): `comun/qubo.py` con autocomprobación; se usa la función `qaoa_ansatz` porque la clase `QAOAAnsatz` está desaconsejada desde Qiskit 2.1. Max-Cut red5 da el mismo estado (γ nuevo = 2·γ antiguo) y el mismo 41,5 % ideal; transpilado, 19 puertas de 2 qubits frente a 18. A/B: 83 % ideal y con ruido, 3 puertas de 2 qubits |
+| F4 ✅ | U8–U11 + 3 simuladores web (traductor, circuitos, QAOA A/B) | U8–U11 en web y `md/` (hecho el 2026-12-08), con 5 simuladores nuevos: traductor QUBO → Ising → Pauli (8.4), circuitos de 2 qubits (9.2), ruedas γ/β con paisaje y bucle híbrido animado (10.2), calculadora de cuota (11.4) y Grover paso a paso (1.7c). La matemática de los simuladores se comprobó contra Qiskit. `comun/comprobar_conexion.py` (lista QPU y colas sin gastar cuota). Títulos con plataforma y modo (D-Wave.dimod · simulación, IBM.QAOA · simulación y real…) |
+| F4b ✅ | Simuladores y animaciones nuevos (§11.3) | 7 simuladores nuevos (1.10, 3.8b, 4.5b, 7.1b, 9.3b, 10.4b, 11.3) y diapositiva 2.7d sobre la IA frente a la criptografía post-cuántica (hecho el 2026-12-08) |
+| F5 ✅ | Notebooks (D-Wave, IBM, comparativa) | Hecho el 2026-12-08: `practicas/dwave/` (P0 y ejercicios 1–6, generados a partir de los `.py` y separados en los 7 pasos), `practicas/ibm/beneficio_qaoa/beneficio_qaoa.ipynb` (P1), `maxcut_qaoa.ipynb` pasado a `comun/qubo.py` (mismo 41,5 % ideal) y `practicas/00_comparativa/un_problema_tres_maquinas.ipynb`. Todos se ejecutaron en simulación; se guardan sin salidas |
+| F6 ⏸ | Ejecuciones reales P5, P1 y P6; completar la tabla 2.4 con los resultados, sus pruebas e imágenes | Aplazada: se hará más adelante. U12 (Max-Cut final real) depende de ella |
+| F7 ◐ | U12–U13, glosario, guía docente, README, licencia CC BY-NC-SA y declaración de uso de IA | Hecho el 2026-12-08: glosario unificado (web y `md/13`), diapositiva de fuentes y créditos, licencia, `DECLARACION_IA.md` y README. Pendiente: U12 (con F6) y guía docente (aplazada) |
 
 ### 9.1 F1 replanteada: integrar el manual de IBM en U0–U6
 
@@ -284,3 +285,51 @@ Fuera de F1: §4 (puertas en detalle), §7 (QAOA), §8 (IBM como servicio cloud)
 - Cuota actual del plan Open de IBM.
 - Número de bits del DAv4.
 - Nombre del backend de Donostia accesible con el plan Open: **el plan Open quizá no da acceso a `ibm_basquecountry`**; en ese caso se usa el equipo menos ocupado.
+
+## 11. Simulaciones y animaciones
+
+Criterio: cada concepto difícil debe poder **tocarse**. Un simulador vale la pena si el alumno cambia algo y ve el efecto al momento; si solo hay que mirar, basta una animación externa o una figura. Todo va en `index.html`, sin librerías externas (JS propio con canvas o SVG) y respetando el tema claro/oscuro (`redrawAll()`).
+
+### 11.1 Lo que ya hay
+
+| Dónde | Tipo | Qué enseña |
+|---|---|---|
+| 1.4 | Simulador | Medir un qubit: probabilidad, *shots* y colapso |
+| 1.10 | Simulador (F4b) | Túnel frente a salto térmico con una bolita |
+| 1.6 | Simulador | 2ⁿ estados: crecimiento exponencial, RAM necesaria |
+| 1.7c | Simulador (F4) | Grover paso a paso: oráculo, difusión, √N y «no pasarse» |
+| 1.8 | Simulador | Interferencia de ondas |
+| 1.3 · 1.10 | Animaciones externas (animaciones-vr) | Esfera de Bloch, entrelazamiento y test de Bell |
+| 2.5b | Simulador | El ruido se acumula: fidelidad frente a número de puertas |
+| 2.7b | Animación externa | Protocolo BB84 (QKD) |
+| 3.4 | Simulador | Recocido con bolita: temperatura y efecto túnel |
+| U6 | Laboratorio | Laboratorio QUBO: escribir H y ver las energías |
+| 8.4 | Simulador (F4) | Traductor QUBO → Ising → Pauli → circuito |
+| 9.2 | Simulador (F4) | Circuitos de 2 qubits: amplitudes, probabilidades y *shots* |
+| 10.2 | Simulador (F4) | QAOA del A/B: ruedas γ/β, paisaje y bucle híbrido |
+| 11.4 | Simulador (F4) | Calculadora de cuota del plan Open |
+
+### 11.2 Núcleo común
+
+`index.html` incluye un pequeño simulador de vector de estado de 2 qubits (números complejos, H, X, Z, RX, CNOT, CZ, QAOA de 1 capa) y el paso QUBO → Ising. Se comprobó contra Qiskit (mismas probabilidades). Los simuladores nuevos deben reutilizarlo en lugar de repetir cálculos.
+
+### 11.3 F4b ✅ (hecho el 2026-12-08)
+
+| Dónde | Simulador | Qué aporta |
+|---|---|---|
+| 1.10 | **¿Saltar la montaña o atravesarla?** Bolita con salto térmico o túnel; temperatura y anchura de barrera | El túnel depende de la anchura, no de la temperatura (adaptado del 3.4) |
+| 3.8b | **Cadenas de qubits**: Max-Cut de un triángulo en un chip cuadrado, con fuerza de cadena s y muestreo real | Por qué se rompen las cadenas (s < 1) y por qué Fujitsu no las necesita |
+| 4.5b | **Penalización P**: deslizador con la tabla de energías del A/B | En qué valor de P la solución deja de ser válida (P = 2) |
+| 7.1b | **Digital Annealer frente a recocido** en un QUBO de 48 variables | Pasos perdidos del recocido (≈ 75 %) frente a la evaluación en paralelo y el offset dinámico |
+| 9.3b | **Ruido en Bell**: error de puerta, número de puertas y error de lectura | De dónde salen los 01 y 10 del equipo real; ZZ ≈ 0,96 frente a +0,98 con mitigación |
+| 10.4b | **Max-Cut interactivo** de la red5 | 4 de 32 repartos son óptimos (12,5 %) frente al 41,5 % de QAOA |
+| 11.3 | **SWAP animado** en una fila de 5 qubits | Una RZZ entre q0 y q4 cuesta 11 CZ en lugar de 2 |
+
+Los modelos se comprobaron con Node: la cadena se rompe por debajo de s = 1 como predice la teoría, y el Digital Annealer gana en 17 de 20 problemas.
+
+**Descartados:** la esfera de Bloch y el BB84 propios, porque ya los cubren las animaciones externas (animaciones-vr). Si algún día se hace un BB84 propio, debe ser **muy simple** para no duplicar la animación.
+
+### 11.4 Ideas para más adelante
+- Embedding de un problema mayor (K4, K5) en un trozo del chip real de D-Wave.
+- QAOA de 2 capas en el simulador 10.2.
+- Parallel tempering del Digital Annealer (réplicas a distinta temperatura).

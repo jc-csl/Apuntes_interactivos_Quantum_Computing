@@ -66,9 +66,9 @@ q1: ─────X──M──   ■─X: une q0 con q1 (entrelazamiento)
 - **Fujitsu Digital Annealer**: no usa qubits sino **circuitos digitales** que imitan el annealing. Funciona **a temperatura ambiente** y todas sus variables están conectadas entre sí (**all-to-all**).
 - **IBM en Euskadi:** en octubre de 2025 se inauguró en Donostia el **IBM Quantum System Two** del *IBM-Euskadi Quantum Computational Center*, con procesador **Heron de 156 qubits**; el primero de este tipo en Europa.
 
-| ![Chip Fujitsu DAU](../img/fujitsu-dau-chip.jpg) | ![Chip D-Wave](../img/dwave-chip.jpg) |
+| ![Esquema del Digital Annealer de Fujitsu](../img/fujitsu-da-esquema.svg) | ![Chip D-Wave](../img/dwave-chip.jpg) |
 |---|---|
-| *Digital Annealing Unit de Fujitsu (Fuente: Fujitsu)* | *Procesador de D-Wave (Fuente: D-Wave)* |
+| *Digital Annealer de Fujitsu: esquema propio* | *Procesador de D-Wave (Fuente: D-Wave)* |
 
 ---
 
@@ -152,10 +152,87 @@ Sí, con matices:
 | Concepto | Qué es |
 |---|---|
 | **Amenaza** | El algoritmo de **Shor** podría romper RSA y la criptografía de clave pública actual cuando existan ordenadores cuánticos grandes y tolerantes a fallos (todavía no existen). |
-| **QKD** (*Quantum Key Distribution*) | Envío de claves usando fotones (protocolo **BB84**). Si alguien espía, el estado de los fotones cambia (teorema de no clonación) y se detecta. Seguridad basada en **leyes físicas**. Necesita hardware especial. |
+| **QKD** (*Quantum Key Distribution*) | Hace el trabajo de **Diffie-Hellman** (acordar una clave) con fotones: protocolo **BB84**. Si alguien espía, el estado de los fotones cambia (teorema de no clonación) y se detecta. Seguridad basada en **leyes físicas**. Necesita hardware especial. |
 | **PQC** (*Post-Quantum Cryptography*) | Algoritmos **clásicos** basados en problemas matemáticos que resisten a los ordenadores cuánticos (p. ej. retículos o *lattices*). **Se instala por software** en servidores y navegadores actuales. |
 
 > 💡 Para un técnico ASIR, **PQC** es lo más cercano: ya se está desplegando en TLS, VPN y SSH.
+
+### 2.6.1 QKD: acordar una clave con fotones
+
+**Hoy**, cuando abres una web HTTPS, una VPN o una sesión SSH, los dos extremos acuerdan una clave secreta con **Diffie-Hellman** (DH o su versión con curvas elípticas, ECDH) sin enviarla nunca. Su seguridad es **matemática**: calcular la clave exigiría resolver un problema muy difícil… que el algoritmo de **Shor rompe**.
+
+> ⚠️ **Guarda ahora, descifra después.** Un atacante puede grabar hoy el tráfico cifrado y descifrarlo dentro de unos años, cuando tenga un ordenador cuántico. Por eso el cambio corre prisa para los datos que deben seguir secretos mucho tiempo.
+
+**QKD** hace el **mismo trabajo que Diffie-Hellman**, pero la seguridad la ponen las **leyes de la física**, que ningún ordenador puede romper:
+
+- **Medir altera**: leer un fotón en la base equivocada lo cambia (colapso, unidad 1).
+- **No se puede copiar** un qubit desconocido (teorema de no clonación): el espía no puede quedarse una copia y reenviar el original.
+
+Resultado: si alguien escucha, **deja huella** en forma de errores, y la clave se tira.
+
+| # | Protocolo BB84 (1984) |
+|---|---|
+| 1 | **Alice** envía fotones con bits al azar, cada uno en una base al azar: **+** (↑ = 0, → = 1) o **×** (↗ = 0, ↘ = 1). |
+| 2 | **Bob** mide cada fotón en una base elegida al azar. |
+| 3 | Por un canal público dicen **qué base** usaron (no el bit) y se quedan con los fotones en que coinciden: ≈ la mitad. Esa es la clave. |
+| 4 | Comparan en público un trozo de la clave. Sin espía, coincide al 100 %. |
+| 5 | Si **Eve** leyó y reenvió los fotones, se equivoca de base la mitad de las veces y aparece un **≈ 25 % de errores**: se detecta y la clave se descarta. |
+
+🧪 **Animación:** [BB84: distribución cuántica de claves](https://jc-csl.github.io/animaciones-vr/animaciones/bb84-qkd/index.html) (envía fotones, activa a Eve y mira cómo suben los errores).
+
+> **¿Sustituirá QKD a Diffie-Hellman?** En enlaces **críticos** (bancos, gobiernos, centros de datos unidos por fibra o por satélite) ya se usa para eso. Pero necesita **hardware especial**, fibra dedicada (unos 100 km por tramo) y un canal clásico autenticado. Para Internet en general, el sustituto de Diffie-Hellman será la **criptografía post-cuántica**.
+
+### 2.6.2 Criptografía post-cuántica (PQC): el cambio que ya ha empezado
+
+Algoritmos **clásicos**, basados en problemas matemáticos que tampoco sabe resolver un ordenador cuántico (por ejemplo, **retículos**). Se instalan **por software**: no hace falta ningún hardware cuántico.
+
+| Para qué | Hoy | ¿Lo rompe un ordenador cuántico? | Sustituto (estándares NIST, 2024) |
+|---|---|---|---|
+| Acordar la clave de sesión | Diffie-Hellman, ECDH (X25519), RSA | **Sí** (Shor) | **ML-KEM** (antes Kyber) · FIPS 203 |
+| Firma digital y certificados | RSA, ECDSA | **Sí** (Shor) | **ML-DSA** (Dilithium) · FIPS 204 · **SLH-DSA** (SPHINCS+) · FIPS 205 |
+| Cifrar los datos | AES | Lo **debilita** (Grover) | **AES-256**: basta con usar claves largas |
+| Resúmenes (hash) | SHA-2 | Lo **debilita** (Grover) | SHA-256 / SHA-384 siguen sirviendo |
+
+**Ya está en tu equipo.** Chrome, Firefox y Cloudflare negocian TLS en **modo híbrido** (X25519 + ML-KEM): si uno de los dos falla, el otro sigue protegiendo. OpenSSH 10 usa por defecto `mlkem768x25519-sha256`. Compruébalo:
+
+```bash
+ssh -Q kex | grep mlkem          # OpenSSH 9.9 o posterior
+openssl list -kem-algorithms     # OpenSSL 3.5 o posterior
+```
+
+| | QKD | PQC |
+|---|---|---|
+| Seguridad basada en | Física | Matemáticas |
+| Necesita | Fotones, fibra o satélite | Una actualización de software |
+| Alcance | Enlaces punto a punto | Toda Internet |
+| Coste | Alto | Bajo |
+| Quién | Enlaces críticos | Todos |
+
+> 💡 **Para un técnico ASIR.** Hacer **inventario** de dónde se usa RSA, DH y ECC (certificados, VPN, SSH, firmas), actualizar a versiones con PQC y diseñar con **cripto-agilidad** (poder cambiar de algoritmo sin rehacer el sistema). El NIST propone retirar RSA y las curvas elípticas entre **2030 y 2035**.
+
+### 2.6.3 Noticia: ¿puede la IA romper la criptografía post-cuántica? (diciembre de 2026)
+
+**Qué pasó.** El 1 de diciembre de 2026 Anthropic publicó **cuatro artículos teóricos**: un modelo Claude todavía no publicado encontró una forma **nueva** de atacar las matemáticas de los **retículos estructurados**, en las que se basan **ML-KEM** y **ML-DSA**.
+
+| Lo que **no** significa | Lo que **sí** significa |
+|---|---|
+| No se ha roto **ninguna clave**. | Es la primera vez que una IA aporta **criptoanálisis nuevo** contra estos estándares. |
+| El ataque necesitaría un **ordenador cuántico grande** y es muchísimo más lento que los ataques ya conocidos. | Baja la **confianza a largo plazo** en los retículos: es una señal de que se podrían encontrar debilidades. |
+| Hoy no tiene consecuencias prácticas, según la propia Anthropic. | La IA acelera la investigación de **atacantes y defensores**. |
+
+> **Analogía.** En una presa recién construida se descubre una grieta microscópica. No se va a romper mañana, pero los ingenieros la vigilan y preparan un plan B.
+
+**¿Por qué se asustaron los mercados?** La noche antes circuló un rumor en X, repetido por Elon Musk, de que un laboratorio de IA «había roto RSA-2048». Era **falso**, pero la banca, el comercio electrónico, las criptomonedas y las actualizaciones de software dependen del cifrado. Si el cifrado cae, cae la confianza. Por eso los inversores corrieron hacia las empresas que venden seguridad: Palo Alto Networks subió un 10 % y Cloudflare un 12 % en un día. También se movieron las empresas cuánticas y la propia Anthropic. Cuando cunde el miedo, los precios suben y bajan mucho en pocos días.
+
+**Qué se recomienda: seguir migrando.** RSA y las curvas elípticas caen con **mucho menos** que este ataque, así que quedarse en ellos es peor. La NSA pidió actualizar «con urgencia». Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle apoyaron **acelerar** el paso a los estándares del NIST.
+
+**La lección para ASIR: no poner todos los huevos en la misma cesta.**
+- **Híbrido**: X25519 + ML-KEM. Si cae uno, protege el otro.
+- Mezclar **matemáticas distintas**: firmas basadas en *hash* (SLH-DSA) junto a ML-DSA.
+- **Cripto-agilidad**: poder cambiar de algoritmo sin rehacer el sistema.
+
+*Fuentes (diciembre de 2026): [Fortune](https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/) · [Malwarebytes](https://www.malwarebytes.com/blog/ai/2026/12/can-ai-break-post-quantum-encryption-heres-what-anthropic-found) · [CNBC](https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html) · [Bloomberg Línea](https://www.bloomberglinea.com/tecnologia/anthropic-detecta-fallos-en-sistemas-de-cifrado-pero-descarta-una-amenaza-inmediata/). Las cifras de bolsa varían entre fuentes.*
+
 
 ---
 
@@ -182,7 +259,7 @@ Sí, con matices:
 
 En este módulo usamos **D-Wave Ocean (dimod)** para aprender a escribir el QUBO (software libre, se instala con `pip`) y **Qiskit** para llevarlo a un ordenador de IBM. De **DADK** (Fujitsu) solo leemos código: no es pública.
 
-![D-Wave vs Fujitsu: flujo de trabajo](../img/dwave-vs-fujitsu-flujo.jpg)
+![El mismo QUBO en D-Wave y en Fujitsu](../img/dwave-vs-fujitsu-flujo.svg)
 
 ---
 

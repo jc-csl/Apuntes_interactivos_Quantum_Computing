@@ -1,4 +1,4 @@
-# 3 · Quantum Annealing (recocido cuántico)
+# 3 · Quantum Annealing (D-Wave y Fujitsu · teoría)
 
 > **Objetivo de la unidad:** entender cómo un *annealer* busca la mejor solución de un problema de optimización, la diferencia entre el recocido **clásico** y el **cuántico**, y qué hacen D-Wave y el Digital Annealer de Fujitsu.
 
@@ -133,9 +133,15 @@ Como el método es **probabilístico**, una sola ejecución puede no dar la mejo
 ### Qubits físicos vs variables lógicas (*embedding*)
 En un chip D-Wave **no todos los qubits están conectados con todos**. Si la variable 1 de tu problema debe interactuar con la 100 y en el chip no son vecinas, se usan **varios qubits físicos encadenados** para representar una sola variable. Esto se llama **embedding**. Por eso, de 5.000 qubits físicos, en un problema muy conectado quizá solo se aprovechan unos cientos de variables.
 
-![Flujo D-Wave vs Fujitsu](../img/dwave-vs-fujitsu-flujo.jpg)
+![El mismo QUBO en D-Wave y en Fujitsu](../img/dwave-vs-fujitsu-flujo.svg)
 
-*Fuente: elaboración con IA (ChatGPT)*
+*El mismo QUBO, dos caminos (elaboración propia). Fujitsu se explica con más detalle en la [unidad 7](07-fujitsu-tercer-camino.md).*
+
+---
+
+### 🧪 Simulador: cadenas de qubits (en la web, 3.8b)
+
+[Max-Cut de un triángulo en un chip cuadrado](https://jc-csl.github.io/Apuntes_interactivos_Quantum_Computing/#s3-8b): la variable A ocupa dos qubits (q0 y q1) unidos por una cadena de fuerza **s**. Muestrea 100 veces y cuenta cuántas veces se **rompe la cadena** (q0 ≠ q1, respuesta inválida). Romperla «ahorra» 2 de energía y cuesta 2·s: por debajo de s = 1 se rompe casi siempre. El Digital Annealer de Fujitsu no necesita cadenas porque conecta todas las variables entre sí.
 
 ---
 

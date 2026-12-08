@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720" role="img" aria-labelledby="t d" font-family="Segoe UI, Source Sans 3, system-ui, sans-serif">
+  <title id="t">El mismo QUBO en D-Wave y en Fujitsu</title>
+  <desc id="d">Las dos máquinas parten del mismo QUBO del ejemplo A/B. D-Wave lo traduce a Ising, lo incrusta en el chip con cadenas de qubits y lo resuelve con annealing cuántico a 15 mK. Fujitsu escala los coeficientes a enteros, lo carga sin embedding porque conecta todas las variables y lo resuelve con annealing digital a temperatura ambiente. Las dos devuelven xA = 1, xB = 0 con energía −3.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#596079"/></marker>
+  </defs>
+  <rect width="1000" height="720" fill="#ffffff"/>
+
+  <!-- QUBO común -->
+  <rect x="230" y="18" width="540" height="72" rx="12" fill="#e5e8fb" stroke="#3c4fc4" stroke-width="2"/>
+  <text x="500" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#171c2c">El mismo QUBO (ejemplo A/B)</text>
+  <text x="500" y="74" text-anchor="middle" font-size="18" font-family="JetBrains Mono, Consolas, monospace" fill="#171c2c">H = −3·xA − 2·xB + 4·(xA + xB − 1)²</text>
+  <path d="M400 90 L255 130" stroke="#596079" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M600 90 L745 130" stroke="#596079" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <!-- cabeceras -->
+  <rect x="40" y="136" width="430" height="44" rx="10" fill="#b25f25"/>
+  <text x="255" y="164" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">D-Wave · annealing cuántico</text>
+  <rect x="530" y="136" width="430" height="44" rx="10" fill="#596079"/>
+  <text x="745" y="164" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Fujitsu · annealing digital</text>
+
+  <!-- pasos D-Wave -->
+  <g font-size="16" fill="#171c2c">
+    <g transform="translate(40 196)"><rect width="430" height="70" rx="10" fill="#f6e6d9"/><circle cx="30" cy="35" r="15" fill="#b25f25"/><text x="30" y="40" text-anchor="middle" fill="#fff" font-weight="700">1</text><text x="58" y="30" font-weight="700">Escribes H con dimod</text><text x="58" y="53" font-size="14" fill="#596079">dimod.Binary("A"), sumas y cuadrados</text></g>
+    <g transform="translate(40 288)"><rect width="430" height="70" rx="10" fill="#f6e6d9"/><circle cx="30" cy="35" r="15" fill="#b25f25"/><text x="30" y="40" text-anchor="middle" fill="#fff" font-weight="700">2</text><text x="58" y="30" font-weight="700">El SDK lo traduce a Ising (h, J)</text><text x="58" y="53" font-size="14" fill="#596079">Variables +1 / −1 en vez de 0 / 1</text></g>
+    <g transform="translate(40 380)"><rect width="430" height="70" rx="10" fill="#f6e6d9"/><circle cx="30" cy="35" r="15" fill="#b25f25"/><text x="30" y="40" text-anchor="middle" fill="#fff" font-weight="700">3</text><text x="58" y="30" font-weight="700">Embedding en el chip</text><text x="58" y="53" font-size="14" fill="#596079">Cada variable, una cadena de qubits (≈ 20 vecinos)</text></g>
+    <g transform="translate(40 472)"><rect width="430" height="70" rx="10" fill="#f6e6d9"/><circle cx="30" cy="35" r="15" fill="#b25f25"/><text x="30" y="40" text-anchor="middle" fill="#fff" font-weight="700">4</text><text x="58" y="30" font-weight="700">Annealing cuántico a ≈ 15 mK</text><text x="58" y="53" font-size="14" fill="#596079">Superposición + efecto túnel</text></g>
+    <g transform="translate(40 564)"><rect width="430" height="70" rx="10" fill="#f6e6d9"/><circle cx="30" cy="35" r="15" fill="#b25f25"/><text x="30" y="40" text-anchor="middle" fill="#fff" font-weight="700">5</text><text x="58" y="30" font-weight="700">Muestras</text><text x="58" y="53" font-size="14" fill="#596079">Bits + energía + nº de veces (SampleSet)</text></g>
+  </g>
+
+  <!-- pasos Fujitsu -->
+  <g font-size="16" fill="#171c2c">
+    <g transform="translate(530 196)"><rect width="430" height="70" rx="10" fill="#eef1f8"/><circle cx="30" cy="35" r="15" fill="#596079"/><text x="30" y="40" text-anchor="middle" fill="#fff" font-weight="700">1</text><text x="58" y="30" font-weight="700">Escribes H con DADK</text><text x="58" y="53" font-size="14" fill="#596079">Term(1, 0), BinPol: la misma fórmula</text></g>
+    <g transform="translate(530 288)"><rect width="430" height="70" rx="10" fill="#eef1f8"/><circle cx="30" cy="35" r="15" fill="#596079"/><text x="30" y="40" text-anchor="middle" fill="#fff" font-weight="700">2</text><text x="58" y="30" font-weight="700">Escalado a números enteros</text><text x="58" y="53" font-size="14" fill="#596079">El chip trabaja con precisión limitada</text></g>
+    <g transform="translate(530 380)"><rect width="430" height="70" rx="10" fill="#eef1f8"/><circle cx="30" cy="35" r="15" fill="#596079"/><text x="30" y="40" text-anchor="middle" fill="#fff" font-weight="700">3</text><text x="58" y="30" font-weight="700">Carga directa: todos con todos</text><text x="58" y="53" font-size="14" fill="#596079">Sin embedding: cada variable es un bit</text></g>
+    <g transform="translate(530 472)"><rect width="430" height="70" rx="10" fill="#eef1f8"/><circle cx="30" cy="35" r="15" fill="#596079"/><text x="30" y="40" text-anchor="middle" fill="#fff" font-weight="700">4</text><text x="58" y="30" font-weight="700">Annealing digital, a temperatura ambiente</text><text x="58" y="53" font-size="14" fill="#596079">Exploradores en paralelo + saltos de energía</text></g>
+    <g transform="translate(530 564)"><rect width="430" height="70" rx="10" fill="#eef1f8"/><circle cx="30" cy="35" r="15" fill="#596079"/><text x="30" y="40" text-anchor="middle" fill="#fff" font-weight="700">5</text><text x="58" y="30" font-weight="700">Soluciones</text><text x="58" y="53" font-size="14" fill="#596079">Bits + energía + frecuencia (SolutionList)</text></g>
+  </g>
+
+  <!-- flechas entre pasos -->
+  <g stroke="#596079" stroke-width="2" marker-end="url(#a)">
+    <path d="M255 266v16"/><path d="M255 358v16"/><path d="M255 450v16"/><path d="M255 542v16"/>
+    <path d="M745 266v16"/><path d="M745 358v16"/><path d="M745 450v16"/><path d="M745 542v16"/>
+  </g>
+
+  <!-- idea clave -->
+  <rect x="40" y="652" width="920" height="52" rx="10" fill="#dcf3ea" stroke="#0b8763" stroke-width="2"/>
+  <text x="500" y="684" text-anchor="middle" font-size="17" fill="#171c2c"><tspan font-weight="700">Cambia la máquina, no el problema:</tspan> las dos devuelven xA = 1, xB = 0 (energía −3).</text>
+</svg>

@@ -558,3 +558,71 @@ def seccion_equipo_md(carpeta: Path, real: bool) -> list[str]:
 def imprimir_equipo(equipo: dict) -> None:
     for clave, valor in equipo.items():
         print(f"{clave}: {valor}")
+
+
+# -----------------------------------------------------------------------------
+# Ejecución de un circuito en un equipo (real o simulado con ruido)
+# -----------------------------------------------------------------------------
+def obtener_backend(cfg, n_qubits: int):
+    """MODO ibm: el ordenador real; si no, el equipo falso BACKEND_FALSO (simulación con su ruido)."""
+    if cfg.MODO == "ibm":
+        return elegir_backend(conectar_ibm(), n_qubits, cfg.NOMBRE_BACKEND)
+    from qiskit_ibm_runtime import fake_provider
+
+    return getattr(fake_provider, cfg.BACKEND_FALSO)()
+
+
+def ejecutar_en_backend(backend, carpeta: Path, qc, cfg, info: dict, opciones: dict) -> dict:
+    """Transpilar para el equipo, enviar un trabajo Sampler y guardar la ficha del equipo.
+
+    `cfg` necesita MODO, NIVEL_TRANSPILACION, SEMILLA, SHOTS y CONFIRMAR_ENVIO.
+    `opciones` se añade a equipo_cuantico.txt (grafo, capas...). Devuelve los conteos.
+    """
+    import time as _time
+
+    from qiskit.transpiler import generate_preset_pass_manager
+    from qiskit_ibm_runtime import SamplerV2
+
+    real = cfg.MODO == "ibm"
+    info["equipo"] = backend.name
+    print(f"Equipo: {backend.name} ({backend.num_qubits} qubits)"
+          + ("  <- ORDENADOR CUÁNTICO REAL" if real else "  <- simulación local con su modelo de ruido"),
+          flush=True)
+    isa = generate_preset_pass_manager(backend=backend, optimization_level=cfg.NIVEL_TRANSPILACION,
+                                       seed_transpiler=cfg.SEMILLA).run(qc)
+    dos_q = sum(1 for inst in isa.data if inst.operation.num_qubits == 2)
+    print(f"Circuito transpilado (traducido a las puertas del equipo): profundidad {isa.depth()}, "
+          f"puertas de 2 qubits: {dos_q}", flush=True)
+    fidelidad = fidelidad_estimada(isa, backend)
+    if fidelidad is not None:
+        info["fidelidad_estimada"] = fidelidad
+        print(f"Fidelidad estimada del circuito (sin ningún error): {100 * fidelidad:.1f} %", flush=True)
+    if real:
+        confirmar(f"Se enviará 1 trabajo de {cfg.SHOTS} shots a {backend.name}.", cfg.CONFIRMAR_ENVIO)
+
+    sampler = SamplerV2(mode=backend)
+    sampler.options.default_shots = cfg.SHOTS
+    if real:  # mitigación ligera de errores
+        sampler.options.dynamical_decoupling.enable = True
+        sampler.options.dynamical_decoupling.sequence_type = "XY4"
+        sampler.options.twirling.enable_gates = True
+    pendientes = trabajos_pendientes(backend)
+    inicio = _time.perf_counter()
+    job = sampler.run([isa])
+    info["id_trabajo"] = job.job_id()
+    print(f"Trabajo enviado. ID: {job.job_id()}", flush=True)
+    conteos = esperar_resultado(job, "el trabajo")[0].data.meas.get_counts()
+    registro = [tiempos_trabajo(job, _time.perf_counter() - inicio)]
+    t = registro[0]
+    print(f"Espera: {t['espera_s']:.1f} s" + (f", en cola {t['cola_s']:.1f} s" if t["cola_s"] is not None else "")
+          + (f", tiempo cuántico facturado {t['qpu_s']} s" if real and t["qpu_s"] is not None else ""))
+    if real:
+        info["tiempo_cuantico_s"] = t["qpu_s"]
+    equipo = describir_equipo(backend, isa, pendientes)
+    guardar_equipo(carpeta, equipo, registro, {
+        "Shots": cfg.SHOTS, "Nivel de transpilación": cfg.NIVEL_TRANSPILACION,
+        "Desacoplamiento dinámico": "XY4" if real else "no (simulación)",
+        "Twirling de puertas": "sí" if real else "no (simulación)", **opciones})
+    seccion("ORDENADOR CUÁNTICO UTILIZADO" if real else "EQUIPO SIMULADO (modelo de ruido)")
+    imprimir_equipo(equipo)
+    return conteos

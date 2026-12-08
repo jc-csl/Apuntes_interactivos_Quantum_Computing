@@ -1,0 +1,31 @@
+# PARÁMETROS DEL EJERCICIO: PROYECTO A O B CON QAOA (el QUBO del ejercicio 1 de D-Wave)
+#
+# Formato: VARIABLE = valor   # mín | máx | normal (valor por defecto) | explicación
+# Cambia solo el valor; lo que va detrás de # es un comentario.
+# Los argumentos de la línea de comandos (--ibm, --modo, --capas, --set ...) tienen prioridad.
+#
+# Ejercicios recomendados:
+#   1. Ejecútalo tal cual (simulador ideal) y comprueba la tabla de traducción QUBO = Pauli.
+#   2. MODO = simulador_ruido        el mismo circuito con el ruido de un procesador real.
+#   3. P = 1                          ¿sigue saliendo A? ¿Por qué? (unidad 4: P pequeño).
+#   4. MODO = ibm                     ordenador cuántico real (consume unos segundos de cuota).
+
+# ---------------- PROBLEMA ----------------
+BENEFICIO_A = 3                     # mín: 1 | máx: 20 | normal: 3 | beneficio del proyecto A
+BENEFICIO_B = 2                     # mín: 1 | máx: 20 | normal: 2 | beneficio del proyecto B
+P = 4                               # mín: 0 | máx: 50 | normal: 4 | peso de la penalización «solo uno». Debe ser mayor que el beneficio máximo; prueba P = 1 para ver qué pasa si es pequeño
+
+# ---------------- ALGORITMO QAOA ----------------
+CAPAS_QAOA = 1                      # mín: 1 | máx: 4 | normal: 1 | repeticiones p del bloque coste + mezclador
+
+# ---------------- EJECUCIÓN ----------------
+MODO = simulador                    # opciones: simulador, simulador_ruido, ibm | normal: simulador | simulador = ideal local; simulador_ruido = ruido de un Heron; ibm = ordenador cuántico real, consume cuota (equivale a --ibm)
+NOMBRE_BACKEND = None               # texto o None | normal: None | None = el equipo menos ocupado de tu instancia
+BACKEND_FALSO = FakeFez             # opciones: FakeFez, FakeMarrakesh, FakeKingston, FakeAachen, FakeTorino | normal: FakeFez | equipo simulado para simulador_ruido (FakeFez = Heron r2 de 156 qubits)
+SHOTS = 1000                        # mín: 100 | máx: 100000 | normal: 1000 | mediciones del circuito. En la QPU real, 1000 ≈ 2-3 s
+NIVEL_TRANSPILACION = 2             # mín: 0 | máx: 3 | normal: 2 | optimización del transpilador; 3 = menos puertas
+SEMILLA = 7                         # mín: 0 | máx: 9999 | normal: 7 | semilla del transpilador y del muestreo simulado
+CONFIRMAR_ENVIO = True              # opciones: True, False | normal: True | pedir confirmación antes de enviar el trabajo a IBM
+
+# ---------------- RESULTADOS ----------------
+CARPETA_EJECUCIONES = ejecuciones   # texto | normal: ejecuciones | subcarpeta (dentro de practicas/ibm/beneficio_qaoa/) para los resultados

@@ -5,8 +5,12 @@ servidores...) unidos por enlaces. Cada nodo es un qubit: 0 = grupo A, 1 = grupo
 Un enlace está «cortado» si une nodos de grupos distintos. QAOA busca la
 división que corta más enlaces.
 
+El problema se escribe como QUBO con dimod, igual que en el ejercicio 5 de D-Wave:
+    H = -Σ (x_i + x_j - 2·x_i·x_j)   (menos los enlaces cortados)
+y se traduce al idioma de IBM con comun/qubo.py: QUBO → Ising → Pauli → circuito QAOA.
+
 Pasos del script:
-  1. Grafo y solución exacta por fuerza bruta (para comparar).
+  1. Grafo, QUBO y solución exacta por fuerza bruta (para comparar).
   2. Paisaje: el corte medio para cada pareja de ángulos (gamma, beta) con 1 capa.
   3. Optimización de los ángulos en el ordenador clásico (simulación exacta, COBYLA).
   4. Ejecución del circuito final: simulador ideal, simulador con ruido u
@@ -34,16 +38,14 @@ from datetime import datetime
 from pathlib import Path
 
 import numpy as np
-from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector
 
 CARPETA = Path(__file__).resolve().parent
 sys.path.insert(0, str(CARPETA.parent))  # para importar el módulo común del proyecto
 from comun.ejecucion import (  # noqa: E402
-    Configuracion, Parametro, carpeta_tipo, confirmar, conectar_ibm, crear_carpeta_ejecucion,
-    describir_equipo, ejecutar_registrando, elegir_backend, esperar_resultado, fidelidad_estimada,
-    guardar_equipo, imprimir_equipo, relativa, seccion, seccion_equipo_md, tiempos_trabajo,
-    trabajos_pendientes)
+    Configuracion, Parametro, carpeta_tipo, crear_carpeta_ejecucion,
+    ejecutar_en_backend, ejecutar_registrando, obtener_backend, relativa, seccion, seccion_equipo_md)
+from comun.qubo import circuito_qaoa, qubo_a_pauli  # noqa: E402
 
 SCRIPT = "practicas/ibm/maxcut/maxcut_qaoa.py"
 
@@ -140,44 +142,37 @@ def grupos(texto: str) -> str:
     return f"A={{{','.join(a)}}} B={{{','.join(b)}}}"
 
 
-# -----------------------------------------------------------------------------
-# 2. El circuito QAOA
-# -----------------------------------------------------------------------------
-def circuito_qaoa(n: int, enlaces, gammas, betas, medir: bool = False) -> QuantumCircuit:
-    """H en todos los qubits y, en cada capa, RZZ(2·gamma) por enlace y RX(2·beta) por nodo.
+def qubo_maxcut(n: int, enlaces):
+    """El QUBO de Max-Cut, igual que en D-Wave: H = -Σ enlaces cortados.
 
-    RZZ «premia» que los dos extremos de un enlace sean distintos (enlace cortado).
-    RX mezcla las soluciones para que la interferencia refuerce las buenas.
+    x_i + x_j - 2·x_i·x_j vale 1 si el enlace (i, j) está cortado (x_i ≠ x_j) y 0 si no.
     """
-    qc = QuantumCircuit(n)
-    qc.h(range(n))
-    for gamma, beta in zip(gammas, betas):
-        qc.barrier()
-        for i, j in enlaces:
-            qc.rzz(2 * gamma, i, j)
-        qc.rx(2 * beta, range(n))
-    if medir:
-        qc.measure_all()
-    return qc
+    import dimod
+
+    x = [dimod.Binary(i) for i in range(n)]
+    return -sum(x[i] + x[j] - 2 * x[i] * x[j] for i, j in enlaces)
 
 
-def probabilidades(n, enlaces, gammas, betas) -> np.ndarray:
+# -----------------------------------------------------------------------------
+# 2. El circuito QAOA (se construye a partir del operador de Pauli del QUBO)
+# -----------------------------------------------------------------------------
+def probabilidades(operador, gammas, betas) -> np.ndarray:
     """Probabilidad exacta de cada división (simulación del vector de estado)."""
-    return Statevector(circuito_qaoa(n, enlaces, gammas, betas)).probabilities()
+    return Statevector(circuito_qaoa(operador, gammas, betas)).probabilities()
 
 
-def paisaje(n, enlaces, cortes, puntos: int):
-    """Corte medio con 1 capa en una rejilla gamma ∈ [0, π/2], beta ∈ [-π/4, π/4].
+def paisaje(operador, cortes, puntos: int):
+    """Corte medio con 1 capa en una rejilla gamma ∈ [0, π], beta ∈ [-π/4, π/4].
 
     Fuera de esa zona el paisaje se repite por simetría, así que no hace falta mirar más.
     """
-    gammas = np.linspace(0, np.pi / 2, puntos)
+    gammas = np.linspace(0, np.pi, puntos)
     betas = np.linspace(-np.pi / 4, np.pi / 4, puntos)
-    valores = np.array([[probabilidades(n, enlaces, [g], [b]) @ cortes for g in gammas] for b in betas])
+    valores = np.array([[probabilidades(operador, [g], [b]) @ cortes for g in gammas] for b in betas])
     return gammas, betas, valores
 
 
-def optimizar(n, enlaces, cortes, gamma0: float, beta0: float, capas: int):
+def optimizar(operador, cortes, gamma0: float, beta0: float, capas: int):
     """COBYLA maximiza el corte medio y se queda con el mejor de varios puntos de partida.
 
     Puntos de partida: el mejor de la rejilla (solo con 1 capa) y tres «rampas» que imitan
@@ -186,13 +181,13 @@ def optimizar(n, enlaces, cortes, gamma0: float, beta0: float, capas: int):
     from scipy.optimize import minimize
 
     k = (np.arange(capas) + 0.5) / capas
-    inicios = [np.concatenate([k * paso, -(1 - k) * paso]) for paso in (0.5, 0.75, 1.0)]
+    inicios = [np.concatenate([2 * k * paso, -(1 - k) * paso]) for paso in (0.5, 0.75, 1.0)]
     if capas == 1:
         inicios.insert(0, np.array([gamma0, beta0]))
     evaluaciones = []
 
     def menos_corte_medio(theta):
-        valor = probabilidades(n, enlaces, theta[:capas], theta[capas:]) @ cortes
+        valor = probabilidades(operador, theta[:capas], theta[capas:]) @ cortes
         evaluaciones.append(valor)
         return -valor
 
@@ -285,65 +280,6 @@ def figura_resultados(n, enlaces, conteos: dict, cortes, corte_max, optimas, tit
 # -----------------------------------------------------------------------------
 # 4. Ejecución
 # -----------------------------------------------------------------------------
-def obtener_backend(n_qubits: int):
-    if CFG.MODO == "ibm":
-        return elegir_backend(conectar_ibm(), n_qubits, CFG.NOMBRE_BACKEND)
-    from qiskit_ibm_runtime import fake_provider
-
-    return getattr(fake_provider, CFG.BACKEND_FALSO)()
-
-
-def ejecutar_en_backend(backend, carpeta: Path, qc: QuantumCircuit, info: dict) -> dict:
-    """Transpilar para el equipo, enviar un trabajo Sampler y guardar la ficha del equipo."""
-    from qiskit.transpiler import generate_preset_pass_manager
-    from qiskit_ibm_runtime import SamplerV2
-
-    real = CFG.MODO == "ibm"
-    info["equipo"] = backend.name
-    print(f"Equipo: {backend.name} ({backend.num_qubits} qubits)"
-          + ("  <- ORDENADOR CUÁNTICO REAL" if real else "  <- simulación local con su modelo de ruido"),
-          flush=True)
-    isa = generate_preset_pass_manager(backend=backend, optimization_level=CFG.NIVEL_TRANSPILACION,
-                                       seed_transpiler=CFG.SEMILLA).run(qc)
-    dos_q = sum(1 for inst in isa.data if inst.operation.num_qubits == 2)
-    print(f"Circuito transpilado (traducido a las puertas del equipo): profundidad {isa.depth()}, "
-          f"puertas de 2 qubits: {dos_q}", flush=True)
-    fidelidad = fidelidad_estimada(isa, backend)
-    if fidelidad is not None:
-        info["fidelidad_estimada"] = fidelidad
-        print(f"Fidelidad estimada del circuito (sin ningún error): {100 * fidelidad:.1f} %", flush=True)
-    if real:
-        confirmar(f"Se enviará 1 trabajo de {CFG.SHOTS} shots a {backend.name}.", CFG.CONFIRMAR_ENVIO)
-
-    sampler = SamplerV2(mode=backend)
-    sampler.options.default_shots = CFG.SHOTS
-    if real:  # mitigación ligera de errores
-        sampler.options.dynamical_decoupling.enable = True
-        sampler.options.dynamical_decoupling.sequence_type = "XY4"
-        sampler.options.twirling.enable_gates = True
-    pendientes = trabajos_pendientes(backend)
-    inicio = time.perf_counter()
-    job = sampler.run([isa])
-    info["id_trabajo"] = job.job_id()
-    print(f"Trabajo enviado. ID: {job.job_id()}", flush=True)
-    conteos = esperar_resultado(job, "el trabajo")[0].data.meas.get_counts()
-    registro = [tiempos_trabajo(job, time.perf_counter() - inicio)]
-    t = registro[0]
-    print(f"Espera: {t['espera_s']:.1f} s" + (f", en cola {t['cola_s']:.1f} s" if t["cola_s"] is not None else "")
-          + (f", tiempo cuántico facturado {t['qpu_s']} s" if real and t["qpu_s"] is not None else ""))
-    if real:
-        info["tiempo_cuantico_s"] = t["qpu_s"]
-    equipo = describir_equipo(backend, isa, pendientes)
-    guardar_equipo(carpeta, equipo, registro, {
-        "Shots": CFG.SHOTS, "Nivel de transpilación": CFG.NIVEL_TRANSPILACION,
-        "Desacoplamiento dinámico": "XY4" if real else "no (simulación)",
-        "Twirling de puertas": "sí" if real else "no (simulación)",
-        "Grafo": CFG.GRAFO, "Capas QAOA": CFG.CAPAS_QAOA})
-    seccion("ORDENADOR CUÁNTICO UTILIZADO" if real else "EQUIPO SIMULADO (modelo de ruido)")
-    imprimir_equipo(equipo)
-    return conteos
-
-
 def escribir_resumen(carpeta: Path, fecha: datetime, d: dict) -> None:
     """resumen.md: informe breve con las imágenes y la tabla de indicadores."""
     lineas = [
@@ -381,7 +317,8 @@ def escribir_resumen(carpeta: Path, fecha: datetime, d: dict) -> None:
         "## 2. El paisaje: dónde están los mejores ángulos", "", "![Paisaje](paisaje.png)", "",
         "**Qué representa.** El circuito QAOA tiene dos «ruedas» que hay que ajustar, dos ángulos:",
         "",
-        "- **γ (gamma), eje horizontal:** cuánto se **premia cortar enlaces** (bloque de coste, puertas RZZ).",
+        "- **γ (gamma), eje horizontal:** cuánto se **premia cortar enlaces** (bloque de coste: las puertas "
+        "RZZ que salen del QUBO).",
         "- **β (beta), eje vertical:** cuánto se **mezclan** las divisiones entre sí (mezclador, puertas RX).",
         "",
         f"El mapa prueba {d['puntos']} combinaciones de (γ, β) con 1 capa y pinta cada una con el **corte medio** "
@@ -452,11 +389,17 @@ def ejecutar(carpeta: Path, fecha: datetime, backend) -> None:
     print(f"Tipo de ejecución: {donde}")
 
     seccion("1. EL PROBLEMA")
+    qubo = qubo_maxcut(n, enlaces)
+    operador, constante = qubo_a_pauli(qubo, range(n))  # qubit i = nodo i
     cortes = todos_los_cortes(n, enlaces)
     corte_max = int(cortes.max())
     optimas = [cadena(k, n) for k in np.flatnonzero(cortes == corte_max)]
     print(f"Nodos (= qubits): {n}   Enlaces: {len(enlaces)}")
     print("Enlaces: " + ", ".join(f"{i}-{j}" for i, j in enlaces))
+    print(f"QUBO (dimod): H = -Σ (x_i + x_j - 2·x_i·x_j) = {len(qubo.linear)} términos lineales + "
+          f"{len(qubo.quadratic)} cuadráticos")
+    print(f"Pauli (x = (1 - z)/2): H = {' + '.join(f'{c.real:g}·{p}' for p, c in operador.to_list())} "
+          f"{constante:+g}   (etiquetas de Qiskit: qubit 0 a la derecha)")
     print(f"Divisiones posibles: 2^{n} = {2 ** n}. Fuerza bruta: corte máximo = {corte_max} enlaces")
     print(f"Divisiones óptimas ({len(optimas)}; cada una y su contraria son la misma solución):")
     for texto in optimas:
@@ -465,7 +408,7 @@ def ejecutar(carpeta: Path, fecha: datetime, backend) -> None:
 
     seccion("2. PAISAJE CON 1 CAPA (simulación exacta en este ordenador)")
     t0 = time.perf_counter()
-    gammas, betas, valores = paisaje(n, enlaces, cortes, CFG.RESOLUCION_PAISAJE)
+    gammas, betas, valores = paisaje(operador, cortes, CFG.RESOLUCION_PAISAJE)
     fila, columna = np.unravel_index(np.argmax(valores), valores.shape)
     gamma0, beta0 = gammas[columna], betas[fila]
     print(f"{valores.size} parejas (gamma, beta) evaluadas en {time.perf_counter() - t0:.1f} s")
@@ -473,14 +416,14 @@ def ejecutar(carpeta: Path, fecha: datetime, backend) -> None:
     figura_paisaje(gammas, betas, valores, corte_max, len(enlaces) / 2, (gamma0, beta0), carpeta / "paisaje.png")
 
     seccion(f"3. OPTIMIZACIÓN DE LOS ÁNGULOS ({CFG.CAPAS_QAOA} capa(s), COBYLA en el ordenador clásico)")
-    g, b, evaluaciones = optimizar(n, enlaces, cortes, gamma0, beta0, CFG.CAPAS_QAOA)
-    p_ideal = probabilidades(n, enlaces, g, b)
+    g, b, evaluaciones = optimizar(operador, cortes, gamma0, beta0, CFG.CAPAS_QAOA)
+    p_ideal = probabilidades(operador, g, b)
     medio_ideal = float(p_ideal @ cortes)
     p_opt_ideal = float(p_ideal[cortes == corte_max].sum())
     print(f"{evaluaciones} evaluaciones. gamma = {np.round(g, 4)}, beta = {np.round(b, 4)}")
     print(f"Ideal con estos ángulos: corte medio {medio_ideal:.3f} de {corte_max}; "
           f"probabilidad de un corte óptimo {p_opt_ideal:.1%}")
-    qc = circuito_qaoa(n, enlaces, g, b, medir=True)
+    qc = circuito_qaoa(operador, g, b, medir=True)
     print(f"Circuito lógico: {n} qubits, {len(enlaces) * CFG.CAPAS_QAOA} puertas RZZ, profundidad {qc.depth()}")
     if n <= 6 and CFG.CAPAS_QAOA == 1:
         print(qc.draw(output="text", fold=120))
@@ -493,7 +436,8 @@ def ejecutar(carpeta: Path, fecha: datetime, backend) -> None:
         print(f"Motor: StatevectorSampler de Qiskit (sin ruido), {CFG.SHOTS} shots")
         titulo = "Simulador ideal"
     else:
-        conteos = ejecutar_en_backend(backend, carpeta, qc, info)
+        conteos = ejecutar_en_backend(backend, carpeta, qc, CFG, info,
+                                      {"Grafo": CFG.GRAFO, "Capas QAOA": CFG.CAPAS_QAOA})
         titulo = backend.name if CFG.MODO == "ibm" else f"Ruido {backend.name}"
 
     seccion("5. RESULTADOS")
@@ -569,7 +513,7 @@ def main() -> None:
         matplotlib.use("Agg")  # solo guardar archivos, sin ventanas
     n, _ = crear_grafo(CFG.GRAFO, CFG.NUM_NODOS, CFG.SEMILLA)
     # Con MODO ibm se elige el equipo antes de crear la carpeta, para incluir su nombre.
-    backend = obtener_backend(n) if CFG.MODO != "simulador" else None
+    backend = obtener_backend(CFG, n) if CFG.MODO != "simulador" else None
     nombre = CFG.GRAFO if CFG.GRAFO != "aleatorio" else f"aleatorio{n}"
     sufijo = {"simulador": f"simulador_{nombre}", "simulador_ruido": f"ruido_{backend.name if backend else ''}_{nombre}",
               "ibm": f"{backend.name if backend else ''}_{nombre}"}[CFG.MODO]

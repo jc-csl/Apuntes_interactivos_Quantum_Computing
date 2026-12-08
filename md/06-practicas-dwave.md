@@ -1,4 +1,4 @@
-# 6 · Prácticas D-Wave: preparar el entorno y resolver QUBO con dimod
+# 6 · D-Wave.dimod · Prácticas: preparar el entorno y resolver QUBO (simulación)
 
 > **Objetivo:** montar un entorno de programación Python con D-Wave Ocean, ejecutar un solver QUBO en local y resolver 5 ejercicios guiados y 1 de ampliación.
 >

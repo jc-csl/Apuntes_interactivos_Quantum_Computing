@@ -1,4 +1,4 @@
-# 4 · El modelo QUBO
+# 4 · El modelo QUBO (común a las tres máquinas · teoría)
 
 > **Objetivo de la unidad:** aprender a **traducir un problema real a un modelo QUBO**, que es el "idioma" que entienden D-Wave y el Digital Annealer de Fujitsu.
 
@@ -167,6 +167,10 @@ Con **P = 1**, la combinación "los dos" (11) da H = −5 + 1 = −4, que es **m
 > **Regla práctica:** P mayor que el máximo beneficio que se podría ganar incumpliendo. Pero **no exagerar**: un P enorme "aplana" el paisaje del objetivo y al solver le cuesta distinguir las buenas soluciones.
 
 🧪 *Pruébalo en el simulador QUBO de la web (preset "Ejercicio 1"), cambiando P.*
+
+---
+
+🧪 **Simulador en la web (4.5b):** [mueve P y mira quién gana](https://jc-csl.github.io/Apuntes_interactivos_Quantum_Computing/#s4-9b). Con P < 2 gana «A y B» (inválida), con P = 2 hay empate y con P > 2 gana «solo A». Con P muy grande la solución sigue siendo correcta, pero la diferencia útil (1 punto) es diminuta frente al rango de energías.
 
 ---
 

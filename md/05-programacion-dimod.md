@@ -1,4 +1,4 @@
-# 5 · Programar QUBO en Python con D-Wave Ocean (dimod)
+# 5 · D-Wave.dimod · Programar QUBO en Python con D-Wave Ocean (simulación)
 
 > **Objetivo de la unidad:** conocer las piezas básicas de la librería **dimod** (D-Wave Ocean) y resolver el ejemplo de los proyectos A/B con código Python. Escribiremos la fórmula **tal cual la hemos deducido en papel**: la librería se encarga del resto.
 
@@ -180,7 +180,7 @@ La librería de Fujitsu, **DADK**, sigue exactamente la misma idea con otros nom
 | Simulación en clase | ✅ | ✗ | ✅ |
 | Ejecución real gratis | ✗ | ✗ | ✅ plan Open |
 | Variable | `dimod.Binary("A")` | `Term(1, 0)` | Un qubit (posición en el circuito) |
-| Modelo | `BinaryQuadraticModel` | `BinPol` | `SparsePauliOp` → circuito `QAOAAnsatz` |
+| Modelo | `BinaryQuadraticModel` | `BinPol` | `SparsePauliOp` → circuito `qaoa_ansatz` |
 | Simulador local | `SimulatedAnnealingSampler`, `ExactSolver` | `QUBOSolverCPU` | `StatevectorSampler` (ideal), `AerSimulator` + `FakeFez` (ruido) |
 | Máquina real | `DWaveSampler` (Leap) | `QUBOSolverDAv4` | `SamplerV2` sobre la QPU |
 | Parámetros clave | `num_reads`, `num_sweeps`, `beta_range` | `number_runs`, `number_iterations` | `reps` (capas), γ y β, `shots` |

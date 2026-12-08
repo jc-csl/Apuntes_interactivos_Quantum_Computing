@@ -105,6 +105,8 @@ figcaption{font-size:.85rem;color:var(--muted);margin-top:.45em}
 .pill{display:inline-block;padding:.05em .55em;border-radius:999px;font-weight:700;font-size:.85em}
 .pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.warn{background:var(--warn-soft);color:var(--warn)}
 tr.best td{background:var(--ok-soft);font-weight:700}
+.plat{display:inline-block;margin-left:.6em;padding:.05em .65em;border-radius:99px;font:600 .8em var(--f-body);letter-spacing:0;text-transform:none;background:var(--accent-soft);color:var(--ink);vertical-align:.1em}
+.plat i{font-style:normal;color:var(--muted)}
 .unit-cover{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,4vw,48px);align-items:center;background:linear-gradient(135deg,var(--surface) 55%,var(--accent-soft));}
 .unit-cover .num{font:800 clamp(5rem,12vw,9rem)/0.9 var(--f-display);color:var(--accent);letter-spacing:-.04em}
 .unit-cover h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
@@ -306,11 +308,11 @@ body.present .pres-ui{display:flex;position:fixed;left:0;right:0;bottom:0;z-inde
     <a href="#u4"><b>4</b><span>Modelo QUBO</span><small>Objetivo + penalizaciones, ejemplo A/B paso a paso, matriz Q</small></a>
     <a href="#u5"><b>5</b><span>Programar con dimod</span><small>dimod.Binary, SimulatedAnnealingSampler, piedra Rosetta</small></a>
     <a href="#u6"><b>6</b><span>Prácticas D-Wave</span><small>Entorno, comandos, simulador y ejercicios con código comentado</small></a>
-    <a class="soon" href="#indice"><b>7</b><span>Fujitsu: el tercer camino</span><small>Annealing digital (solo explicación)</small></a>
-    <a class="soon" href="#indice"><b>8</b><span>Tres idiomas</span><small>QUBO → Ising → Pauli</small></a>
-    <a class="soon" href="#indice"><b>9</b><span>Puertas y circuito de Bell</span><small>Primer circuito</small></a>
-    <a class="soon" href="#indice"><b>10</b><span>QAOA</span><small>De términos a puertas</small></a>
-    <a class="soon" href="#indice"><b>11</b><span>IBM real</span><small>Cuenta, cuota, transpilación y cola</small></a>
+    <a href="#u7"><b>7</b><span>Fujitsu: el tercer camino</span><small>Annealing digital, DADK al lado de dimod, ejecución con Slurm (solo explicación)</small></a>
+    <a href="#u8"><b>8</b><span>Tres idiomas</span><small>QUBO → Ising → Pauli, simulador traductor</small></a>
+    <a href="#u9"><b>9</b><span>Puertas y circuito de Bell</span><small>Simulador de circuitos de 2 qubits, práctica 5</small></a>
+    <a href="#u10"><b>10</b><span>QAOA</span><small>Las ruedas γ y β (simulador), prácticas 1 y Max-Cut en IBM</small></a>
+    <a href="#u11"><b>11</b><span>IBM real</span><small>Cuenta, API key, transpilación, cola y calculadora de cuota</small></a>
     <a class="soon" href="#indice"><b>12</b><span>Max-Cut final</span><small>Comparativa de las tres máquinas</small></a>
     <a href="#glosario"><b>13</b><span>Glosario</span><small>Buscador de términos (se completa con cada unidad)</small></a>
   </div>
@@ -382,6 +384,7 @@ body.present .pres-ui{display:flex;position:fixed;left:0;right:0;bottom:0;z-inde
         <tr><td>Sirve para</td><td>casi todo</td><td><b>ciertos</b> problemas</td></tr>
       </table></div>
       <div class="callout copper" style="margin-top:1em"><b>Idea clave.</b> No es "más rápido en todo". Para algunos problemas (optimización, química, criptografía) encuentra la solución por un camino al que un ordenador clásico no tiene acceso.</div>
+      <div class="callout warn" style="margin-top:.6em"><b>¿Ya ganan a los clásicos? Solo en tareas de laboratorio.</b> Se llama <b>ventaja cuántica</b> al momento en que un ordenador cuántico resuelve un problema mejor, más rápido o más barato que el mejor superordenador (<b>HPC</b>). <b>Estado a finales de 2026:</b> IBM y la Universidad de Chicago anunciaron en julio una ventaja <b>verificada</b> con 70 qubits lógicos (unos 15 minutos), y la comunidad la sigue revisando. Pero son tareas hechas a medida para ser difíciles, <b>no problemas útiles</b>. Un <a href="https://quantum-advantage-tracker.github.io/" target="_blank" rel="noopener">rastreador público</a> lista cada candidato y lo marca como «superado» si un algoritmo clásico lo alcanza: en <b>optimización</b> (QAOA y similares) no hay ninguno activo. En problemas reales (optimización, logística, química) <b>todavía no se ha demostrado</b>.</div>
       <div class="callout" style="margin-top:.6em"><b>Analogía: una GPU.</b> Un ordenador cuántico no sirve para navegar, compilar ni montar un servidor web. Es un <b>acelerador especializado</b>: el programa corre en un PC normal y solo envía al chip cuántico la parte del cálculo para la que es bueno, igual que se envían los gráficos a la tarjeta gráfica.</div>
       <p style="font-size:.9em">🎬 <a href="https://youtu.be/bkUjjTwluQI">Física cuántica: los conceptos básicos en 25 minutos</a></p>
     </div>
@@ -430,7 +433,7 @@ body.present .pres-ui{display:flex;position:fixed;left:0;right:0;bottom:0;z-inde
         <li><b>Interior</b> → estados dañados por el ruido (decoherencia)</li>
       </ul>
       <p>El ángulo <b>θ</b> (desde el polo norte) decide las probabilidades: cuanto más baja el vector, más probable es leer 1. El ángulo <b>φ</b> es la <b>fase</b>, clave para la interferencia.</p>
-      <p>🧪 Simulador: <a href="https://javafxpert.github.io/grok-bloch/">Grok the Bloch Sphere</a></p>
+      <p>🧪 Animaciones: <a href="https://jc-csl.github.io/animaciones-vr/animaciones/esfera-bloch/index.html" target="_blank" rel="noopener"><b>Qubit — esfera de Bloch</b></a> (animación propia del módulo) · <a href="https://javafxpert.github.io/grok-bloch/">Grok the Bloch Sphere</a></p>
     </div>
     <figure class="fig"><img src="img/esfera-bloch.png" alt="Esfera de Bloch con los estados |0⟩ arriba, |1⟩ abajo y el vector |ψ⟩ con ángulos θ y φ" width="640" height="481"></figure>
   </div>
@@ -512,6 +515,10 @@ body.present .pres-ui{display:flex;position:fixed;left:0;right:0;bottom:0;z-inde
     <figure class="fig"><img src="img/superposicion-n-qubits.jpg" alt="Superposición simultánea de n qubits: 2 elevado a n estados cuánticos" width="1400" height="933"></figure>
     <figure class="fig"><img src="img/crecimiento-2n.png" alt="Gráfica logarítmica: estados 2^n frente a número de qubits" width="1400" height="602"><figcaption>Escala logarítmica: con 50 qubits ya son ≈ 10¹⁵ estados.</figcaption></figure>
   </div>
+  <div class="cols" style="margin-top:12px">
+    <div class="callout"><b>¿Cabe en la RAM de un superordenador?</b> No. Guardar los 10¹⁵ estados de 50 qubits (16 bytes cada uno) exige unos <b>16 PB (petabytes)</b>. 1 PB = 1.000 TB = <b>1 millón de GB</b>: serían 16 millones de GB, la RAM de <b>un millón de portátiles</b> de 16 GB. Los mayores superordenadores del mundo tienen menos de 10 PB de memoria en total.</div>
+    <div class="callout copper"><b>¿Y los átomos?</b> 10¹⁵ aún es «poco»: solo la Tierra tiene unos 10⁵⁰ átomos. Pero con unos <b>270 qubits</b> hay más estados (2²⁷⁰ ≈ 10⁸¹) que <b>átomos en todo el universo observable</b> (≈ 10⁸⁰): ningún ordenador clásico podría ni siquiera escribirlos.</div>
+  </div>
 </section>
 
 <section class="slide" id="s1-8" data-title="Interferencia">
@@ -533,16 +540,86 @@ body.present .pres-ui{display:flex;position:fixed;left:0;right:0;bottom:0;z-inde
       <p id="phaseTxt" style="font-weight:700;margin:.5em 0 0"></p>
     </div>
   </div>
+  <figure class="fig" style="margin-top:14px"><img src="img/interferencia-ondas.jpg" alt="Interferencia constructiva (ondas en fase se suman) y destructiva (ondas en oposición se anulan)" width="1400" height="990" style="max-height:340px;width:auto"></figure>
 </section>
 
-<section class="slide" id="s1-9" data-title="Shor y Grover">
-  <span class="kicker">1.7</span>
-  <h2>Algoritmos que usan interferencia</h2>
+<section class="slide" id="s1-9" data-title="Shor: romper RSA">
+  <span class="kicker">1.7 · Algoritmos que usan interferencia</span>
+  <h2>Shor: el algoritmo que rompería RSA</h2>
   <div class="cols">
-    <div class="card"><span class="tag">Algoritmo de Shor</span><h3>Factorizar números enormes</h3><p>Descompone un número gigante en sus factores primos. La seguridad de <b>RSA</b> se basa en que eso es casi imposible para un ordenador clásico.</p><p class="pill warn">Hoy: necesita ordenadores cuánticos mucho mayores que los actuales</p></div>
-    <div class="card"><span class="tag">Algoritmo de Grover</span><h3>Buscar en datos desordenados</h3><p>Con N elementos, un PC necesita hasta N pasos; Grover, unos <b>√N</b>.</p><div class="eq">1.000.000 datos → ≈ 1.000 pasos</div></div>
+    <div class="prose">
+      <p><b>RSA</b> (y también Diffie-Hellman y las curvas elípticas) se basa en un problema <b>fácil en un sentido y dificilísimo al revés</b>:</p>
+      <div class="eq" style="white-space:normal">61 × 53 = <span class="hl">3.233</span> &nbsp;(fácil) &nbsp;·&nbsp; 3.233 = ¿? × ¿? &nbsp;(difícil)</div>
+      <p>Con dos primos de unas 300 cifras cada uno (clave <b>RSA-2048</b>), multiplicar es instantáneo, pero deshacer la multiplicación es imposible en la práctica. La clave pública es el producto; la privada, los dos primos.</p>
+      <p><b>Cómo lo hace Shor.</b> Convierte «buscar los factores» en «buscar el <b>ritmo</b> con que se repite una secuencia de números». Los qubits prueban todas las posiciones de la secuencia a la vez y la <b>interferencia</b> hace que solo «suene» el ritmo correcto. Con ese ritmo, un PC calcula los factores en un momento.</p>
+      <div class="callout warn"><b>¿Es «mil qubits» suficiente?</b> Ya hay chips con más de 1.000 qubits físicos, pero con ruido. Shor necesita unos <b>1.400 qubits lógicos</b> (sin errores), y cada uno se fabrica con cientos de qubits físicos y corrección de errores: en total, <b>≈ 1 millón de qubits físicos</b>.</div>
+    </div>
+    <div class="stack">
+      <div class="tw"><table>
+        <tr><th>Romper una clave RSA-2048</th><th>Tiempo estimado</th></tr>
+        <tr><td>El mayor RSA roto hasta hoy con ordenadores clásicos: RSA-250 (829 bits, 2020)</td><td>≈ 2.700 años de CPU, repartidos en miles de procesadores</td></tr>
+        <tr><td>RSA-2048 con el mejor algoritmo clásico y un superordenador</td><td><b>Miles de millones de años</b> (más que la edad del universo)</td></tr>
+        <tr class="best"><td>RSA-2048 con Shor en un ordenador cuántico futuro (≈ 1.400 qubits lógicos ≈ 1 millón de físicos)</td><td><b>Menos de una semana</b> (estimación de Google, 2025)</td></tr>
+        <tr><td>Ordenadores cuánticos de hoy</td><td>No pueden: el mayor número factorizado con Shor es de juguete (21 = 3 × 7)</td></tr>
+      </table></div>
+      <div class="callout bad"><b>Por eso es urgente.</b> Shor da una mejora <b>exponencial</b>: no basta con alargar la clave. RSA, Diffie-Hellman y las curvas elípticas (con las que se <b>acuerdan las claves</b> y se <b>firman y autentican</b> webs, correos y actualizaciones) hay que <b>sustituirlos</b> por criptografía post-cuántica (unidad 2).</div>
+    </div>
   </div>
-  <figure class="fig" style="margin-top:14px"><img src="img/interferencia-ondas.jpg" alt="Interferencia constructiva (ondas en fase se suman) y destructiva (ondas en oposición se anulan)" width="1400" height="990" style="max-height:340px;width:auto"></figure>
+</section>
+
+<section class="slide" id="s1-9b" data-title="Grover: fuerza bruta más rápida">
+  <span class="kicker">1.7b · Algoritmos que usan interferencia</span>
+  <h2>Grover: buscar más rápido, pero «solo» al cuadrado</h2>
+  <div class="cols">
+    <div class="prose">
+      <p>Busca un dato en una lista <b>sin ningún orden</b>. Un PC tiene que probar uno a uno: de media, la mitad. Grover usa la interferencia para ir «subiendo el volumen» de la respuesta correcta en cada paso y lo consigue en unos <b>√N pasos</b>.</p>
+      <div class="eq" style="white-space:normal">1.000.000 de opciones → PC ≈ 500.000 intentos · Grover ≈ 1.000</div>
+      <p><b>Ejemplo práctico: la fuerza bruta contra el cifrado simétrico.</b> Con <b>AES</b> se cifran los datos (discos con BitLocker, Wi-Fi WPA2/3, el tráfico de HTTPS y VPN una vez acordada la clave). Para romperlo sin la clave hay que probar todas las claves posibles:</p>
+      <div class="tw"><table>
+        <tr><th>Clave</th><th>Combinaciones</th><th>Fuerza bruta clásica</th><th>Con Grover</th><th>Seguridad que queda</th></tr>
+        <tr><td>AES-128</td><td>2¹²⁸</td><td>≈ 2¹²⁷ intentos</td><td>≈ 2⁶⁴ pasos</td><td><span class="pill warn">64 bits</span> justo</td></tr>
+        <tr class="best"><td>AES-256</td><td>2²⁵⁶</td><td>≈ 2²⁵⁵ intentos</td><td>≈ 2¹²⁸ pasos</td><td><span class="pill ok">128 bits</span> de sobra</td></tr>
+      </table></div>
+      <p style="font-size:.9em;color:var(--muted)">2¹²⁸ pasos, aunque fueran mil billones por segundo, llevarían más de 10¹⁵ años.</p>
+    </div>
+    <div class="stack">
+      <div class="callout ok"><b>Solución fácil: duplicar la clave.</b> Grover reduce los intentos a su raíz cuadrada, es decir, <b>divide a la mitad los bits de seguridad</b>. Pasando de AES-128 a <b>AES-256</b> se vuelve a estar como antes. Con los resúmenes (hash) pasa lo mismo: SHA-256 o SHA-384.</div>
+      <div class="tw"><table>
+        <tr><th></th><th>Shor</th><th>Grover</th></tr>
+        <tr><td>Mejora</td><td><b>Exponencial</b></td><td>Cuadrática (√N)</td></tr>
+        <tr><td>Ataca a</td><td>Clave pública: RSA, Diffie-Hellman, curvas elípticas (acordar claves, <b>firmar y autenticar</b>)</td><td>Cifrado simétrico (AES) y hash (SHA)</td></tr>
+        <tr><td>Defensa</td><td><b>Cambiar de algoritmo</b>: criptografía post-cuántica</td><td><b>Alargar la clave</b>: AES-256</td></tr>
+        <tr><td>Urgencia</td><td><span class="pill bad">Alta</span> «guarda ahora, descifra después»</td><td><span class="pill ok">Baja</span> AES-256 ya es lo habitual</td></tr>
+      </table></div>
+      <div class="callout"><b>En resumen.</b> Shor obliga a <b>cambiar las cerraduras</b>; Grover solo obliga a usar una <b>llave más larga</b>.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s1-9c" data-title="Simulador: Grover paso a paso">
+  <span class="kicker">1.7c · Simulador</span>
+  <h2>Grover paso a paso: subir el volumen de la respuesta</h2>
+  <div class="cols wide-r">
+    <div class="prose">
+      <p>Buscamos <b>una</b> clave entre N posibles. Al principio todas tienen la misma amplitud (barras iguales). Cada <b>paso de Grover</b> hace dos cosas:</p>
+      <ol>
+        <li><b>Oráculo</b>: da la vuelta (signo −) a la barra de la respuesta correcta. Todavía no se ve al medir.</li>
+        <li><b>Difusión</b>: refleja todas las barras respecto a la <b>media</b> (línea discontinua). La que estaba al revés sube mucho; las demás bajan un poco. Es <b>interferencia</b>.</li>
+      </ol>
+      <div class="callout warn"><b>No hay que pasarse.</b> El máximo llega tras unos <b>π/4·√N</b> pasos. Si se sigue, la probabilidad <b>vuelve a bajar</b>: hay que saber cuándo medir.</div>
+    </div>
+    <div class="widget" id="wGrover">
+      <div class="wt">Búsqueda de Grover</div>
+      <div class="ctrl">
+        <label for="grN">N = <select id="grN"><option>4</option><option selected>8</option><option>16</option><option>32</option></select></label>
+        <button class="btn primary small" type="button" id="grPaso">Paso de Grover</button>
+        <button class="btn small" type="button" id="grRes">Reiniciar</button>
+        <button class="btn small" type="button" id="grMed">Medir</button>
+      </div>
+      <canvas class="w" id="grC" width="640" height="280" aria-label="Amplitud de cada posible clave; la marcada en verde"></canvas>
+      <p id="grTxt" style="font-weight:700;margin:.5em 0 0" aria-live="polite"></p>
+    </div>
+  </div>
 </section>
 
 <section class="slide" id="s1-10" data-title="Entrelazamiento">
@@ -553,7 +630,7 @@ body.present .pres-ui{display:flex;position:fixed;left:0;right:0;bottom:0;z-inde
       <p>Una <b>correlación cuántica</b> entre qubits: el estado de uno queda ligado al del otro <b>aunque estén lejos</b>. Si medimos uno, sabemos al instante qué vale el otro.</p>
       <ul><li>Imprescindible en algoritmos como Shor y Grover.</li><li>Base de la teleportación cuántica y de comunicaciones seguras.</li></ul>
       <div class="callout"><b>Ejemplo que ejecutaremos en IBM: el estado de Bell.</b> Dos qubits entrelazados son como <b>dos monedas que siempre caen iguales</b>: cada una por separado sale al azar, pero juntas dan <code>00</code> la mitad de las veces y <code>11</code> la otra mitad, y <b>nunca</b> <code>01</code> ni <code>10</code>.</div>
-      <p>🧪 Animación interactiva: <a href="https://entanglementqbits.netlify.app/">entanglementqbits.netlify.app</a></p>
+      <p>🧪 Animación: <a href="https://jc-csl.github.io/animaciones-vr/animaciones/entrelazamiento-cuantico/index.html" target="_blank" rel="noopener"><b>Entrelazamiento cuántico: mide un qubit y el otro colapsa</b></a> (con <a href="https://jc-csl.github.io/animaciones-vr/animaciones/entrelazamiento-cuantico/avanzado.html" target="_blank" rel="noopener">nivel avanzado: test de Bell</a>)</p>
       <figure class="fig"><img src="img/entrelazamiento-fotones.jpg" alt="Par de fotones entrelazados: si el 1 es rojo, el 2 es azul" width="1200" height="965" style="max-height:300px;width:auto"></figure>
     </div>
     <figure class="fig"><video src="img/entrelazamiento-animado.mp4" autoplay muted loop playsinline aria-label="Dos qubits entrelazados en esferas de Bloch"></video><figcaption>Dos qubits entrelazados: al mover uno, el otro responde.</figcaption></figure>
@@ -593,8 +670,25 @@ body.present .pres-ui{display:flex;position:fixed;left:0;right:0;bottom:0;z-inde
       <p>Una partícula cuántica puede <b>atravesar una barrera de energía</b> que clásicamente no podría superar: aparece al otro lado de la montaña <b>sin escalarla</b>.</p>
       <p>En <b>optimización</b> imaginamos las soluciones como un <b>paisaje de montañas y valles</b> (altura = coste). El túnel ayuda a escapar de un <b>valle poco profundo</b> (mínimo local) hacia el <b>más profundo</b> (mínimo global).</p>
       <div class="callout copper"><b>Conexión.</b> Es la base del <b>Quantum Annealing</b> (unidad 3).</div>
+      <p>🧪 Pruébalo abajo con la bolita. En la unidad 3 (<a href="#s3-4">simulador 3.4</a>) la misma bola busca el valle más profundo en un paisaje con muchos valles.</p>
     </div>
     <figure class="fig"><img src="img/tunel-cuantico-vs-salto-termico.png" alt="Curva de coste: el salto térmico sube por encima del pico; el túnel cuántico lo atraviesa" width="717" height="558"><figcaption>Rojo: salto térmico (clásico). Azul: túnel cuántico. Fuente: Wikipedia.</figcaption></figure>
+  </div>
+  <div class="widget" style="margin-top:12px">
+    <div class="wt">Simulador · ¿saltar la montaña o atravesarla?</div>
+    <canvas class="w" id="tuC" width="1100" height="300" aria-label="Paisaje con dos valles separados por una barrera y una bola en el valle poco profundo"></canvas>
+    <div class="ctrl" style="margin-top:.6em">
+      <label for="tuT">Temperatura <input type="range" id="tuT" min="0" max="100" value="30"></label><span class="stat" id="tuTv"></span>
+      <label for="tuW">Anchura de la barrera <input type="range" id="tuW" min="1" max="10" value="4"></label><span class="stat" id="tuWv"></span>
+      <span class="stat" id="tuProb"></span>
+    </div>
+    <div class="ctrl">
+      <button class="btn primary" id="tuSalto" type="button">🔥 Salto térmico</button>
+      <button class="btn primary" id="tuTunel" type="button">⚛️ Túnel cuántico</button>
+      <button class="btn" id="tu20" type="button">20 intentos de cada</button>
+      <span id="tuMsg" style="font-weight:700" aria-live="polite"></span>
+    </div>
+    <p style="font-size:.9em;color:var(--muted);margin:.5em 0 0">Modelo didáctico: el salto térmico depende de la <b>altura</b> de la barrera y de la temperatura; el túnel depende de su <b>anchura</b> (cuanto más estrecha, más fácil) y no de la temperatura.</p>
   </div>
 </section>
 
@@ -628,7 +722,7 @@ body.present .pres-ui{display:flex;position:fixed;left:0;right:0;bottom:0;z-inde
     <span class="kicker">Unidad 2</span>
     <h2>Hardware cuántico y las tres máquinas del curso</h2>
     <p class="lead">Qué máquinas existen, cómo se diferencian y en qué punto real está la tecnología.</p>
-    <ul><li>Tipos de qubits</li><li>Puertas lógicas vs annealing</li><li>Fabricantes y era NISQ (simulador de ruido)</li><li>Modo híbrido, criptografía y SDK</li><li>D-Wave, Fujitsu e IBM, cara a cara</li></ul>
+    <ul><li>Tipos de qubits</li><li>Puertas lógicas vs annealing</li><li>Fabricantes y era NISQ (simulador de ruido)</li><li>Modo híbrido y SDK</li><li>Ciberseguridad cuántica: QKD (BB84), criptografía post-cuántica y la IA como nuevo atacante</li><li>D-Wave, Fujitsu e IBM, cara a cara</li></ul>
   </div>
 </section>
 
@@ -690,7 +784,7 @@ q1: ─────X──M──   ■─X: une q0 con q1</code></pre>
   <span class="kicker">2.4</span>
   <h2>Las máquinas de annealing</h2>
   <div class="cols">
-    <div class="card"><figure class="fig dark" style="margin-bottom:10px"><img src="img/fujitsu-dau-chip.jpg" alt="Chip Digital Annealing Unit de Fujitsu" width="900" height="938" style="max-height:230px;width:auto"></figure>
+    <div class="card"><figure class="fig dark" style="margin-bottom:10px"><img src="img/fujitsu-da-esquema.svg" alt="Esquema del chip Digital Annealer de Fujitsu: bits clásicos que calculan a la vez su cambio de energía y una memoria con los coeficientes del QUBO, todos con todos" width="600" height="600" style="max-height:230px;width:auto"></figure>
       <h3>Fujitsu Digital Annealer</h3><ul><li>Circuitos <b>digitales</b> que imitan el annealing: <b>no usa qubits</b>.</li><li>Funciona a <b>temperatura ambiente</b>.</li><li>Hasta 100.000 variables conectadas <b>todas con todas</b> (all-to-all).</li></ul></div>
     <div class="card"><figure class="fig" style="margin-bottom:10px"><img src="img/dwave-chip.jpg" alt="Procesador cuántico de D-Wave con su cableado" width="275" height="183" style="max-height:230px;width:auto"></figure>
       <h3>D-Wave Advantage2</h3><ul><li>Disponible desde mayo de 2025, <b>4.400+ qubits</b>.</li><li>Topología Zephyr: cada qubit conectado con <b>20</b> (antes 15).</li><li>Acceso por la nube <b>Leap</b>.</li></ul></div>
@@ -705,7 +799,7 @@ q1: ─────X──M──   ■─X: une q0 con q1</code></pre>
     <div class="prose">
       <p><b>NISQ</b> = <i>Noisy Intermediate-Scale Quantum</i>: ordenadores con <b>ruido</b> y tamaño <b>intermedio</b>.</p>
       <ul><li><b>Ruido</b>: los qubits pierden la información muy rápido.</li><li><b>Escala</b>: 100–150 qubits es mucho, pero romper claves o diseñar fármacos exigirá miles o millones de qubits con corrección de errores.</li></ul>
-      <div class="callout"><b>Hoja de ruta IBM.</b> Primeras ventajas cuánticas verificadas hacia finales de 2026; ordenador tolerante a fallos (Starling, 200 qubits lógicos) hacia 2029.</div>
+      <div class="callout"><b>Hoja de ruta IBM.</b> Primeras ventajas cuánticas verificadas hacia finales de 2026: en julio de 2026 anunció la primera, con la Universidad de Chicago, en una tarea de laboratorio que aún se está revisando. Ordenador tolerante a fallos (Starling, 200 qubits lógicos) hacia 2029.</div>
     </div>
     <div class="cols" style="grid-template-columns:1fr 1fr;gap:10px">
       <div class="card tint"><b>Qubit físico</b><p>El qubit real del chip, con errores.</p></div>
@@ -764,10 +858,92 @@ q1: ─────X──M──   ■─X: une q0 con q1</code></pre>
   <h2>Criptografía en la era cuántica</h2>
   <div class="cols3">
     <div class="card" style="border-top:5px solid var(--bad)"><span class="tag" style="background:var(--bad-soft);color:var(--bad)">Amenaza</span><h3>Shor vs RSA</h3><p>Un ordenador cuántico grande y tolerante a fallos podría romper RSA y la criptografía de clave pública actual. <b>Todavía no existe.</b></p></div>
-    <div class="card" style="border-top:5px solid var(--indigo)"><span class="tag">QKD</span><h3>Distribución cuántica de claves</h3><p>Envía claves con fotones (protocolo <b>BB84</b>). Si alguien espía, los fotones cambian (teorema de no clonación) y se detecta. Seguridad basada en <b>leyes físicas</b>; requiere hardware especial.</p></div>
+    <div class="card" style="border-top:5px solid var(--indigo)"><span class="tag">QKD</span><h3>Distribución cuántica de claves</h3><p>Hace el trabajo de <b>Diffie-Hellman</b> (acordar una clave) con fotones: protocolo <b>BB84</b>. Si alguien espía, los fotones cambian (teorema de no clonación) y se detecta. Seguridad basada en <b>leyes físicas</b>; requiere hardware especial.</p></div>
     <div class="card" style="border-top:5px solid var(--ok)"><span class="tag" style="background:var(--ok-soft);color:var(--ok)">PQC</span><h3>Criptografía post-cuántica</h3><p>Algoritmos <b>clásicos</b> resistentes a ataques cuánticos (p. ej. basados en retículos). <b>Se instala por software</b> en servidores y navegadores actuales.</p></div>
   </div>
-  <div class="callout copper"><b>Para un técnico ASIR</b>, PQC es lo más cercano: ya se está desplegando en TLS, VPN y SSH.</div>
+  <div class="callout copper"><b>Para un técnico ASIR</b>, PQC es lo más cercano: ya se está desplegando en TLS, VPN y SSH. Lo vemos en las dos diapositivas siguientes.</div>
+</section>
+<section class="slide" id="s2-7b" data-title="QKD y BB84">
+  <span class="kicker">2.7b · Ciberseguridad cuántica</span>
+  <h2>QKD: acordar una clave con fotones</h2>
+  <div class="cols">
+    <div class="prose">
+      <p><b>Hoy</b>, cuando abres una web HTTPS, una VPN o una sesión SSH, los dos extremos acuerdan una clave secreta con <b>Diffie-Hellman</b> (DH o su versión con curvas elípticas, ECDH) sin enviarla nunca. Su seguridad es <b>matemática</b>: calcular la clave exigiría resolver un problema muy difícil… que el algoritmo de <b>Shor rompe</b>.</p>
+      <div class="callout bad"><b>Guarda ahora, descifra después.</b> Un atacante puede grabar hoy el tráfico cifrado y descifrarlo dentro de unos años, cuando tenga un ordenador cuántico. Por eso el cambio corre prisa para los datos que deben seguir secretos mucho tiempo.</div>
+      <p><b>QKD</b> (<i>Quantum Key Distribution</i>) hace el <b>mismo trabajo que Diffie-Hellman</b>, pero la seguridad la ponen las <b>leyes de la física</b>, que ningún ordenador puede romper:</p>
+      <ul>
+        <li><b>Medir altera</b>: leer un fotón en la base equivocada lo cambia (colapso, unidad 1).</li>
+        <li><b>No se puede copiar</b> un qubit desconocido (teorema de no clonación): el espía no puede quedarse una copia y reenviar el original.</li>
+      </ul>
+      <p>Resultado: si alguien escucha, <b>deja huella</b> en forma de errores, y la clave se tira.</p>
+    </div>
+    <div class="stack">
+      <div class="tw"><table>
+        <tr><th>#</th><th>Protocolo BB84 (1984)</th></tr>
+        <tr><td>1</td><td><b>Alice</b> envía fotones con bits al azar, cada uno en una base al azar: <b>+</b> (↑ = 0, → = 1) o <b>×</b> (↗ = 0, ↘ = 1).</td></tr>
+        <tr><td>2</td><td><b>Bob</b> mide cada fotón en una base elegida al azar.</td></tr>
+        <tr><td>3</td><td>Por un canal público dicen <b>qué base</b> usaron (no el bit) y se quedan con los fotones en que coinciden: ≈ la mitad. Esa es la clave.</td></tr>
+        <tr><td>4</td><td>Comparan en público un trozo de la clave. Sin espía, coincide al 100 %.</td></tr>
+        <tr><td>5</td><td>Si <b>Eve</b> leyó y reenvió los fotones, se equivoca de base la mitad de las veces y aparece un <b>≈ 25 % de errores</b>: se detecta y la clave se descarta.</td></tr>
+      </table></div>
+      <p style="margin:0">🧪 Animación: <a href="https://jc-csl.github.io/animaciones-vr/animaciones/bb84-qkd/index.html" target="_blank" rel="noopener"><b>BB84: distribución cuántica de claves</b></a> (envía fotones, activa a Eve y mira cómo suben los errores).</p>
+      <div class="callout copper"><b>¿Sustituirá QKD a Diffie-Hellman?</b> En enlaces <b>críticos</b> (bancos, gobiernos, centros de datos unidos por fibra o por satélite) ya se usa para eso. Pero necesita <b>hardware especial</b>, fibra dedicada (unos 100 km por tramo) y un canal clásico autenticado. Para Internet en general, el sustituto de Diffie-Hellman será la <b>criptografía post-cuántica</b> (siguiente diapositiva).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s2-7c" data-title="Criptografía post-cuántica">
+  <span class="kicker">2.7c · Ciberseguridad cuántica</span>
+  <h2>Criptografía post-cuántica (PQC): el cambio que ya ha empezado</h2>
+  <p class="lead">Algoritmos <b>clásicos</b>, basados en problemas matemáticos que tampoco sabe resolver un ordenador cuántico (por ejemplo, <b>retículos</b>). Se instalan <b>por software</b>: no hace falta ningún hardware cuántico.</p>
+  <div class="tw"><table>
+    <tr><th>Para qué</th><th>Hoy</th><th>¿Lo rompe un ordenador cuántico?</th><th>Sustituto (estándares NIST, 2024)</th></tr>
+    <tr><td>Acordar la clave de sesión</td><td>Diffie-Hellman, ECDH (X25519), RSA</td><td><span class="pill bad">Sí</span> Shor</td><td><b>ML-KEM</b> (antes Kyber) · FIPS 203</td></tr>
+    <tr><td>Firma digital y certificados</td><td>RSA, ECDSA</td><td><span class="pill bad">Sí</span> Shor</td><td><b>ML-DSA</b> (Dilithium) · FIPS 204 · <b>SLH-DSA</b> (SPHINCS+) · FIPS 205</td></tr>
+    <tr><td>Cifrar los datos</td><td>AES</td><td><span class="pill warn">Debilita</span> Grover</td><td><b>AES-256</b>: basta con usar claves largas</td></tr>
+    <tr><td>Resúmenes (hash)</td><td>SHA-2</td><td><span class="pill warn">Debilita</span> Grover</td><td>SHA-256 / SHA-384 siguen sirviendo</td></tr>
+  </table></div>
+  <div class="cols" style="margin-top:12px">
+    <div class="stack">
+      <div class="callout ok"><b>Ya está en tu equipo.</b> Chrome, Firefox y Cloudflare negocian TLS en <b>modo híbrido</b> (X25519 + ML-KEM): si uno de los dos falla, el otro sigue protegiendo. OpenSSH 10 usa por defecto <code>mlkem768x25519-sha256</code>. Compruébalo:</div>
+<pre><code>ssh -Q kex | grep mlkem          <span class="c"># OpenSSH 9.9 o posterior</span>
+openssl list -kem-algorithms     <span class="c"># OpenSSL 3.5 o posterior</span></code></pre>
+    </div>
+    <div class="tw"><table>
+      <tr><th></th><th>QKD</th><th>PQC</th></tr>
+      <tr><td>Seguridad basada en</td><td>Física</td><td>Matemáticas</td></tr>
+      <tr><td>Necesita</td><td>Fotones, fibra o satélite</td><td>Una actualización de software</td></tr>
+      <tr><td>Alcance</td><td>Enlaces punto a punto</td><td>Toda Internet</td></tr>
+      <tr><td>Coste</td><td>Alto</td><td>Bajo</td></tr>
+      <tr><td>Quién</td><td>Enlaces críticos</td><td>Todos</td></tr>
+    </table></div>
+  </div>
+  <div class="callout copper" style="margin-top:12px"><b>Para un técnico ASIR.</b> Hacer <b>inventario</b> de dónde se usa RSA, DH y ECC (certificados, VPN, SSH, firmas), actualizar a versiones con PQC y diseñar con <b>cripto-agilidad</b> (poder cambiar de algoritmo sin rehacer el sistema). El NIST propone retirar RSA y las curvas elípticas entre <b>2030 y 2035</b>.</div>
+</section>
+
+
+<section class="slide" id="s2-7d" data-title="IA contra la criptografía post-cuántica">
+  <span class="kicker">2.7d · Ciberseguridad cuántica · Noticia</span>
+  <h2>¿Puede la IA romper la criptografía post-cuántica? (diciembre de 2026)</h2>
+  <div class="cols">
+    <div class="prose">
+      <p><b>Qué pasó.</b> El 1 de diciembre de 2026 Anthropic publicó <b>cuatro artículos teóricos</b>: un modelo Claude todavía no publicado encontró una forma <b>nueva</b> de atacar las matemáticas de los <b>retículos estructurados</b>, en las que se basan <b>ML-KEM</b> y <b>ML-DSA</b>, los estándares post-cuánticos de la diapositiva anterior.</p>
+      <div class="tw"><table>
+        <tr><th>Lo que <span class="pill ok">no</span> significa</th><th>Lo que <span class="pill warn">sí</span> significa</th></tr>
+        <tr><td>No se ha roto <b>ninguna clave</b>.</td><td>Es la primera vez que una IA aporta <b>criptoanálisis nuevo</b> contra estos estándares.</td></tr>
+        <tr><td>El ataque necesitaría un <b>ordenador cuántico grande</b> y es muchísimo más lento que los ataques ya conocidos.</td><td>Baja la <b>confianza a largo plazo</b> en los retículos: es una señal de que se podrían encontrar debilidades.</td></tr>
+        <tr><td>Hoy no tiene consecuencias prácticas, según la propia Anthropic.</td><td>La IA acelera la investigación de <b>atacantes y defensores</b>.</td></tr>
+      </table></div>
+      <div class="callout copper"><b>Analogía.</b> En una presa recién construida se descubre una grieta microscópica. No se va a romper mañana, pero los ingenieros la vigilan y preparan un plan B.</div>
+    </div>
+    <div class="stack">
+      <div class="callout warn"><b>¿Por qué se asustaron los mercados?</b> La noche antes circuló un rumor en X, repetido por Elon Musk, de que un laboratorio de IA «había roto RSA-2048». Era <b>falso</b>, pero la banca, el comercio electrónico, las criptomonedas y las actualizaciones de software dependen del cifrado. Si el cifrado cae, cae la confianza. Por eso los inversores corrieron hacia las empresas que venden seguridad: Palo Alto Networks subió un 10 % y Cloudflare un 12 % en un día. También se movieron las empresas cuánticas y la propia Anthropic. Cuando cunde el miedo, los precios suben y bajan mucho en pocos días.</div>
+      <div class="callout ok"><b>Qué se recomienda: seguir migrando.</b> RSA y las curvas elípticas caen con <b>mucho menos</b> que este ataque, así que quedarse en ellos es peor. La NSA pidió actualizar «con urgencia». Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle apoyaron <b>acelerar</b> el paso a los estándares del NIST.</div>
+      <div class="callout"><b>La lección para ASIR: no poner todos los huevos en la misma cesta.</b>
+        <ul style="margin:.3em 0 0"><li><b>Híbrido</b>: X25519 + ML-KEM. Si cae uno, protege el otro.</li><li>Mezclar <b>matemáticas distintas</b>: firmas basadas en <i>hash</i> (SLH-DSA) junto a ML-DSA.</li><li><b>Cripto-agilidad</b>: poder cambiar de algoritmo sin rehacer el sistema.</li></ul></div>
+    </div>
+  </div>
+  <p style="font-size:.85em;color:var(--muted);margin:.6em 0 0">Fuentes (diciembre de 2026): <a href="https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/" target="_blank" rel="noopener">Fortune</a> · <a href="https://www.malwarebytes.com/blog/ai/2026/12/can-ai-break-post-quantum-encryption-heres-what-anthropic-found" target="_blank" rel="noopener">Malwarebytes</a> · <a href="https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html" target="_blank" rel="noopener">CNBC</a> · <a href="https://www.bloomberglinea.com/tecnologia/anthropic-detecta-fallos-en-sistemas-de-cifrado-pero-descarta-una-amenaza-inmediata/" target="_blank" rel="noopener">Bloomberg Línea</a>. Las cifras de bolsa varían entre fuentes.</p>
 </section>
 
 <section class="slide" id="s2-8" data-title="Retos y SDK">
@@ -809,7 +985,7 @@ q1: ─────X──M──   ■─X: une q0 con q1</code></pre>
 </section>
 
 <!-- ═════════════════════════════ UNIDAD 3 ═════════════════════════════ -->
-<section class="slide unit-cover" id="u3" data-title="Unidad 3 · Quantum Annealing" data-unit="3">
+<section class="slide unit-cover" id="u3" data-title="Unidad 3 · Annealing (D-Wave y Fujitsu): teoría" data-unit="3">
   <div class="num">03</div>
   <div>
     <span class="kicker">Unidad 3</span>
@@ -955,12 +1131,38 @@ q1: ─────X──M──   ■─X: une q0 con q1</code></pre>
   </table></div>
   <div class="cols" style="margin-top:14px">
     <div class="callout"><b>Embedding.</b> Si en el chip de D-Wave la variable 1 y la 100 no son vecinas, se usan <b>varios qubits físicos encadenados</b> para una sola variable. De 5.000 qubits físicos, en un problema muy conectado quizá solo se aprovechen unos cientos de variables.</div>
-    <figure class="fig"><img src="img/dwave-vs-fujitsu-flujo.jpg" alt="Infografía comparando el flujo de trabajo D-Wave (capa de matriz) y Fujitsu (capa de modelo)" width="1402" height="1122" style="max-height:330px;width:auto"><figcaption>Flujo de trabajo en cada plataforma (elaborado con IA).</figcaption></figure>
+    <figure class="fig"><img src="img/dwave-vs-fujitsu-flujo.svg" alt="El mismo QUBO A/B en D-Wave (Ising, embedding, annealing cuántico a 15 mK, muestras) y en Fujitsu (escalado a enteros, carga todos con todos, annealing digital, soluciones); las dos dan xA = 1, xB = 0" width="1000" height="720" style="max-height:360px;width:auto"><figcaption>El mismo QUBO, dos caminos (elaboración propia).</figcaption></figure>
   </div>
 </section>
 
 <!-- ═════════════════════════════ UNIDAD 4 ═════════════════════════════ -->
-<section class="slide unit-cover" id="u4" data-title="Unidad 4 · Modelo QUBO" data-unit="4">
+<section class="slide" id="s3-8b" data-title="Simulador: cadenas de qubits">
+  <span class="kicker">3.8b · Simulador</span>
+  <h2>Cadenas de qubits: cuando el chip no tiene el cable que necesitas</h2>
+  <div class="cols">
+    <div class="prose">
+      <p>En el chip de D-Wave cada qubit solo está unido a <b>unos pocos vecinos</b>. Si el problema necesita una conexión que el chip no tiene, una variable se reparte en <b>varios qubits en cadena</b> que deben valer lo mismo (<i>embedding</i>).</p>
+      <p>Ejemplo: Max-Cut de un <b>triángulo</b> (A, B y C, todos unidos). El chip de la derecha es un cuadrado: no tiene triángulos. Solución: A ocupa <b>dos qubits</b> (q0 y q1) unidos por una cadena de fuerza <b>s</b>.</p>
+      <div class="callout copper"><b>Fujitsu no lo necesita.</b> En el Digital Annealer cada variable se conecta con todas (unidad 7): no hay cadenas que se rompan.</div>
+    </div>
+    <div class="widget">
+      <div class="wt">Problema → chip</div>
+      <svg id="emSvg" viewBox="0 0 520 240" role="img" aria-label="Triángulo A B C y chip cuadrado de 4 qubits con la variable A repartida en dos qubits" style="width:100%;height:auto"></svg>
+      <div class="ctrl">
+        <label for="emS">Fuerza de la cadena s <input type="range" id="emS" min="0" max="3" step="0.1" value="0.5"></label><span class="stat" id="emSv"></span>
+        <button class="btn primary" id="emRun" type="button">Muestrear 100 veces</button>
+      </div>
+      <p id="emTxt" style="font-weight:700;margin:.4em 0 0" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="cols3" style="margin-top:12px">
+    <div class="card tint"><b>Prueba 1</b><p>Con s = 0,5 la cadena se rompe casi siempre: q0 y q1 no coinciden y la respuesta no sirve.</p></div>
+    <div class="card tint"><b>Prueba 2</b><p>Sube s poco a poco. ¿A partir de qué valor deja de romperse? Pista: romperla «ahorra» 2 de energía y cuesta 2·s.</p></div>
+    <div class="card tint"><b>Prueba 3</b><p>Una cadena muy fuerte tampoco es gratis: en el chip real obliga a escalar los demás coeficientes y se pierde precisión.</p></div>
+  </div>
+</section>
+
+<section class="slide unit-cover" id="u4" data-title="Unidad 4 · QUBO, común a las tres: teoría" data-unit="4">
   <div class="num">04</div>
   <div>
     <span class="kicker">Unidad 4</span>
@@ -1139,6 +1341,23 @@ offset    = 4</code></pre>
   </div>
 </section>
 
+<section class="slide" id="s4-9b" data-title="Simulador: el valor de P">
+  <span class="kicker">4.5b · Simulador</span>
+  <h2>Mueve P y mira quién gana</h2>
+  <div class="cols">
+    <div class="widget">
+      <div class="wt">QUBO <span style="text-transform:none">H = −3·xA − 2·xB + P·(xA + xB − 1)²</span></div>
+      <div class="ctrl"><label for="ppP">Penalización P <input type="range" id="ppP" min="0" max="10" step="0.5" value="1"></label><span class="stat" id="ppPv"></span></div>
+      <div class="tw"><table id="ppTab"></table></div>
+      <p id="ppTxt" style="font-weight:700;margin:.4em 0 0" aria-live="polite"></p>
+    </div>
+    <div class="stack">
+      <div class="callout warn"><b>Regla:</b> P tiene que ser mayor que lo que se gana incumpliendo. Elegir los dos da 3 + 2 = 5 frente a 3 de A solo: incumplir «gana» 2, así que hace falta <b>P &gt; 2</b>.</div>
+      <div class="callout copper"><b>¿Y un P enorme?</b> La solución sigue siendo correcta, pero la diferencia útil (A frente a B: 1 punto) se vuelve diminuta frente al rango de energías. En el hardware, con precisión limitada, cuesta distinguirlas.</div>
+    </div>
+  </div>
+</section>
+
 <section class="slide" id="s4-10" data-title="Recetario de restricciones">
   <span class="kicker">4.6</span>
   <h2>Recetario de restricciones y reglas de oro</h2>
@@ -1164,7 +1383,7 @@ offset    = 4</code></pre>
 </section>
 
 <!-- ═════════════════════════════ UNIDAD 5 ═════════════════════════════ -->
-<section class="slide unit-cover" id="u5" data-title="Unidad 5 · Programar con dimod" data-unit="5">
+<section class="slide unit-cover" id="u5" data-title="Unidad 5 · D-Wave.dimod: programar (simulación)" data-unit="5">
   <div class="num">05</div>
   <div>
     <span class="kicker">Unidad 5</span>
@@ -1317,7 +1536,7 @@ print(resultado.aggregate().first.num_occurrences)   # 10 → en los 10 intentos
     <tr><td>Simulación en clase</td><td><span class="pill ok">Sí</span></td><td><span class="pill bad">No</span></td><td><span class="pill ok">Sí</span></td></tr>
     <tr><td>Ejecución real gratis</td><td><span class="pill bad">No</span></td><td><span class="pill bad">No</span></td><td><span class="pill ok">Sí</span> plan Open</td></tr>
     <tr><td>Variable</td><td><code>dimod.Binary("A")</code></td><td><code>Term(1, 0)</code></td><td>Un qubit (posición en el circuito)</td></tr>
-    <tr><td>Modelo</td><td><code>BinaryQuadraticModel</code></td><td><code>BinPol</code></td><td><code>SparsePauliOp</code> → circuito <code>QAOAAnsatz</code></td></tr>
+    <tr><td>Modelo</td><td><code>BinaryQuadraticModel</code></td><td><code>BinPol</code></td><td><code>SparsePauliOp</code> → circuito <code>qaoa_ansatz</code></td></tr>
     <tr><td>Simulador local</td><td><code>SimulatedAnnealingSampler</code>, <code>ExactSolver</code></td><td><code>QUBOSolverCPU</code></td><td><code>StatevectorSampler</code> (ideal), <code>AerSimulator</code> + <code>FakeFez</code> (ruido)</td></tr>
     <tr><td>Máquina real</td><td><code>DWaveSampler</code> (Leap)</td><td><code>QUBOSolverDAv4</code></td><td><code>SamplerV2</code> sobre la QPU</td></tr>
     <tr><td>Parámetros clave</td><td><code>num_reads</code>, <code>num_sweeps</code>, <code>beta_range</code></td><td><code>number_runs</code>, <code>number_iterations</code></td><td><code>reps</code> (capas), γ y β, <code>shots</code></td></tr>
@@ -1329,7 +1548,7 @@ print(resultado.aggregate().first.num_occurrences)   # 10 → en los 10 intentos
 </section>
 
 <!-- ═════════════════════════════ UNIDAD 6 ═════════════════════════════ -->
-<section class="slide unit-cover" id="u6" data-title="Unidad 6 · Prácticas D-Wave" data-unit="6">
+<section class="slide unit-cover" id="u6" data-title="Unidad 6 · D-Wave.dimod: prácticas (simulación)" data-unit="6">
   <div class="num">06</div>
   <div>
     <span class="kicker">Unidad 6</span>
@@ -1932,6 +2151,686 @@ plt.show()</code></pre></div></details>
   </div>
 </section>
 
+<!-- ═════════════════════════════ UNIDAD 7 ═════════════════════════════ -->
+<section class="slide unit-cover" id="u7" data-title="Unidad 7 · Fujitsu.DADK: el tercer camino (solo explicación)" data-unit="7">
+  <div class="num">07</div>
+  <div>
+    <span class="kicker">Unidad 7 · Solo explicación</span>
+    <h2>Fujitsu: el tercer camino</h2>
+    <p class="lead">El Digital Annealer resuelve el <b>mismo QUBO</b> con un chip clásico. No lo instalamos (su librería no es pública), pero sí entendemos cómo busca y leemos su código.</p>
+    <ul><li>Un chip clásico que imita el annealing</li><li>El ejemplo A/B en DADK, al lado de dimod</li><li>Cómo se ejecuta en la máquina real: VPN → SSH → Slurm</li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s7-1" data-title="Un chip clásico que imita el annealing">
+  <span class="kicker">7.1</span>
+  <h2>Un chip clásico que imita el annealing</h2>
+  <p class="lead">No tiene qubits ni criostato: es un chip <b>digital</b> (CMOS) a temperatura ambiente, diseñado solo para minimizar QUBO. Hace recocido simulado (unidad 3), pero con tres trucos de hardware.</p>
+  <div class="callout copper"><b>¿Por qué apuesta Fujitsu por esto?</b> Porque la <b>ventaja cuántica</b> en problemas útiles todavía no ha llegado (unidad 1). En lugar de esperar a que los qubits tengan menos ruido, el Digital Annealer usa <b>bits clásicos que imitan el annealing cuántico</b> y ya resuelve hoy problemas de optimización grandes. Fujitsu también investiga ordenadores cuánticos de verdad, pero a la industria le ofrece ya este camino.</div>
+  <div class="cols3">
+    <div class="card"><span class="tag">Paralelismo</span><h3>Muchos exploradores a la vez</h3><p>El recocido normal prueba <b>un</b> cambio de bit y decide. El Digital Annealer calcula <b>a la vez</b> qué pasaría al cambiar cada bit y elige uno de los aceptables: casi nunca pierde un paso.</p></div>
+    <div class="card"><span class="tag">Offset dinámico</span><h3>Subir el suelo para salir del valle</h3><p>Si ningún cambio se acepta, el chip <b>sube poco a poco</b> la energía de referencia hasta que algún bit puede saltar. Así escapa de los mínimos locales sin efecto túnel.</p></div>
+    <div class="card"><span class="tag">Parallel tempering</span><h3>Réplicas a distinta temperatura</h3><p>Lanza varias copias del problema, unas «calientes» (exploran) y otras «frías» (afinan), y las <b>intercambia</b> de vez en cuando.</p></div>
+  </div>
+  <div class="cols" style="margin-top:14px">
+    <div class="callout ok"><b>Su gran ventaja: todos con todos.</b> Cualquier variable se conecta con cualquier otra, así que no hace falta <i>embedding</i>: cada variable es un bit y caben problemas de decenas de miles de variables.</div>
+    <div class="callout warn"><b>Su límite: la precisión.</b> Los coeficientes del QUBO se escalan a <b>números enteros</b> con un número fijo de bits. Si P es enorme frente al resto de coeficientes, los pequeños se pierden.</div>
+  </div>
+</section>
+
+<section class="slide" id="s7-1b" data-title="Simulador: Digital Annealer frente a recocido">
+  <span class="kicker">7.1b · Simulador</span>
+  <h2>Un explorador frente a muchos a la vez</h2>
+  <div class="widget">
+    <div class="wt">El mismo QUBO de 48 variables y 300 pasos para cada uno</div>
+    <canvas class="w" id="daC" width="1100" height="320" aria-label="Energía de la mejor solución encontrada en cada paso por el recocido simulado y por el Digital Annealer"></canvas>
+    <div class="ctrl" style="margin-top:.6em">
+      <button class="btn primary" id="daRun" type="button">▶ Comparar</button>
+      <button class="btn" id="daNew" type="button">Otro problema</button>
+      <span id="daTxt" style="font-weight:700" aria-live="polite"></span>
+    </div>
+  </div>
+  <div class="cols3" style="margin-top:12px">
+    <div class="card tint"><b>Recocido simulado</b><p>En cada paso propone <b>un</b> cambio de bit al azar. Al final, con la temperatura baja, casi todos se rechazan: <b>pasos perdidos</b>.</p></div>
+    <div class="card tint"><b>Digital Annealer</b><p>En cada paso calcula <b>a la vez</b> los 48 cambios posibles y elige uno de los aceptables. Si ninguno lo es, sube el <b>offset</b> hasta que alguno salte.</p></div>
+    <div class="card tint"><b>Prueba</b><p>Pulsa varias veces <i>Comparar</i> y <i>Otro problema</i>. ¿Gana siempre el mismo? ¿Cuántos pasos pierde el recocido?</p></div>
+  </div>
+  <p style="font-size:.9em;color:var(--muted);margin:.5em 0 0">Simulación didáctica en tu navegador. Un «paso» del Digital Annealer evalúa todos los bits porque el chip lo hace en paralelo, en hardware.</p>
+</section>
+
+<section class="slide" id="s7-2" data-title="El ejemplo A/B en DADK">
+  <span class="kicker">7.2 · Leer código</span>
+  <h2>El ejemplo A/B en dimod y en DADK</h2>
+  <div class="cols">
+    <div><h3>D-Wave · dimod (lo ejecutamos)</h3>
+<pre><code><span class="k">import</span> dimod
+<span class="k">from</span> dwave.samplers <span class="k">import</span> SimulatedAnnealingSampler
+
+xA = dimod.<span class="f">Binary</span>(<span class="s">"A"</span>)
+xB = dimod.<span class="f">Binary</span>(<span class="s">"B"</span>)
+H = -<span class="n">3</span>*xA - <span class="n">2</span>*xB + <span class="n">4</span>*(xA + xB - <span class="n">1</span>)**<span class="n">2</span>
+
+sampler = <span class="f">SimulatedAnnealingSampler</span>()
+res = sampler.<span class="f">sample</span>(H, num_reads=<span class="n">10</span>, num_sweeps=<span class="n">100</span>)
+<span class="f">print</span>(res.first.sample, res.first.energy)</code></pre></div>
+    <div><h3>Fujitsu · DADK (solo leemos)</h3>
+<pre><code><span class="k">from</span> dadk.BinPol <span class="k">import</span> Term
+<span class="k">from</span> dadk.QUBOSolverCPU <span class="k">import</span> QUBOSolverCPU
+
+xA = <span class="f">Term</span>(<span class="n">1</span>, <span class="n">0</span>)   <span class="c"># coeficiente 1, variable nº 0</span>
+xB = <span class="f">Term</span>(<span class="n">1</span>, <span class="n">1</span>)   <span class="c"># coeficiente 1, variable nº 1</span>
+H = -<span class="n">3</span>*xA - <span class="n">2</span>*xB + <span class="n">4</span>*(xA + xB - <span class="n">1</span>)**<span class="n">2</span>
+
+solver = <span class="f">QUBOSolverCPU</span>(number_runs=<span class="n">4</span>, number_iterations=<span class="n">100</span>)
+sol = solver.<span class="f">minimize</span>(H).min_solution
+<span class="f">print</span>(sol.configuration, sol.energy)</code></pre></div>
+  </div>
+  <div class="tw" style="margin-top:10px"><table>
+    <tr><th>Paso</th><th>dimod</th><th>DADK</th></tr>
+    <tr><td>Variable</td><td>Por nombre: <code>Binary("A")</code></td><td>Por número: <code>Term(1, 0)</code></td></tr>
+    <tr><td>Hamiltoniano H</td><td colspan="2" class="c"><b>Idéntico</b>: objetivo + P · (restricción)²</td></tr>
+    <tr><td>Resolver</td><td><code>sample(H, num_reads, num_sweeps)</code></td><td><code>minimize(H)</code> con <code>number_runs</code>, <code>number_iterations</code></td></tr>
+    <tr class="best"><td>Resultado</td><td>A = 1, B = 0 · energía −3</td><td>[1, 0] · energía −3</td></tr>
+  </table></div>
+  <p style="font-size:.9em;color:var(--muted);margin-top:.6em">Código completo en <code>practicas/fujitsu/</code> (solo lectura). Compáralo con el ejercicio 1 de la unidad 6.</p>
+</section>
+
+<section class="slide" id="s7-3" data-title="Fujitsu en la máquina real">
+  <span class="kicker">7.3 · La máquina real</span>
+  <h2>De la CPU al Digital Annealer real</h2>
+  <div class="cols wide-r">
+    <div class="prose">
+      <p>Para pasar del emulador al chip real <b>el QUBO no cambia</b>: solo cambia el solver.</p>
+<pre><code><span class="c"># antes: emulación en la CPU</span>
+<span class="c"># solver = QUBOSolverCPU(...)</span>
+<span class="k">from</span> dadk.QUBOSolverDAv4 <span class="k">import</span> QUBOSolverDAv4
+solver = <span class="f">QUBOSolverDAv4</span>(time_limit_sec=<span class="n">1</span>,
+                        num_solution=<span class="n">16</span>,
+                        num_output_solution=<span class="n">5</span>)</code></pre>
+      <p>En lugar de contar iteraciones se le da <b>tiempo</b> (<code>time_limit_sec</code>). La máquina está en un clúster: no se usa desde el portátil, se le <b>envía un trabajo</b>.</p>
+    </div>
+    <div class="stack">
+      <div class="tw"><table>
+        <tr><th>#</th><th>Paso</th><th>Comando</th></tr>
+        <tr><td>1</td><td>Conectarse a la red del laboratorio</td><td>Cliente <b>VPN</b></td></tr>
+        <tr><td>2</td><td>Entrar en el nodo de acceso</td><td><code>ssh usuario@nodo-de-login</code></td></tr>
+        <tr><td>3</td><td>Activar el entorno con DADK</td><td><code>module load pyfjsvda</code></td></tr>
+        <tr><td>4</td><td>Enviar el trabajo a la cola</td><td><code>sbatch submit.sh</code></td></tr>
+        <tr><td>5</td><td>Ver si está en cola o corriendo</td><td><code>squeue -u $USER</code></td></tr>
+        <tr><td>6</td><td>Leer el resultado</td><td><code>tail logs/job.out</code></td></tr>
+      </table></div>
+      <div class="callout"><b>Slurm, como en cualquier centro de datos.</b> <code>submit.sh</code> pide recursos (partición <code>da</code>, tiempo máximo, memoria) y lanza <code>python3 script.py</code>. Es la misma forma de trabajar que con un superordenador: un servicio de administración de sistemas.</div>
+    </div>
+  </div>
+  <div class="callout copper" style="margin-top:12px"><b>¿Por qué no lo usamos en clase?</b> La librería DADK tiene licencia de Fujitsu y el acceso al chip real exige contrato o acceso institucional. Por eso Fujitsu se queda en explicación, D-Wave en simulación e IBM llega hasta el ordenador real (unidades 8–12).</div>
+  <details><summary>Preguntas de repaso</summary><ol>
+    <li>¿Es cuántico el Digital Annealer? → <b>No: es un chip digital clásico que imita el annealing.</b></li>
+    <li>¿Qué usa en lugar del efecto túnel para salir de un valle? → <b>El offset dinámico (sube la energía de referencia) y las réplicas a distinta temperatura.</b></li>
+    <li>¿Por qué no necesita embedding? → <b>Porque conecta todas las variables con todas.</b></li>
+    <li>¿Qué cambia en el código al pasar de la CPU al DA real? → <b>Solo el solver; el QUBO es el mismo.</b></li></ol></details>
+</section>
+
+<!-- ═════════════════════════════ UNIDAD 8 ═════════════════════════════ -->
+<section class="slide unit-cover" id="u8" data-title="Unidad 8 · IBM.Qiskit: QUBO → Ising → Pauli (simulación)" data-unit="8">
+  <div class="num">08</div>
+  <div>
+    <span class="kicker">Unidad 8</span>
+    <h2>Tres idiomas: QUBO → Ising → Pauli</h2>
+    <p class="lead">IBM no entiende de «energías»: solo ejecuta <b>puertas sobre qubits</b>. Para llevarle el ejemplo A/B hay que traducir el QUBO. Cada paso es solo un <b>cambio de idioma</b>: el problema es el mismo.</p>
+    <ul><li>Por qué hace falta traducir</li><li>QUBO → Ising: la regla x = (1 − z)/2</li><li>Ising → Pauli → puertas</li><li>Simulador: el traductor</li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s8-1" data-title="Un problema, cuatro idiomas">
+  <span class="kicker">8.1</span>
+  <h2>Un problema, cuatro idiomas</h2>
+  <p class="lead">El annealer de D-Wave entiende directamente «busca la energía más baja de H». Un ordenador de puertas no: hay que convertir H en <b>instrucciones para el circuito</b>. Es como compilar: el programa (el QUBO) es el mismo; cambia el lenguaje de la máquina.</p>
+  <div class="tw"><table>
+    <tr><th>Idioma</th><th>Variable</th><th>Analogía</th><th>El ejemplo A/B</th></tr>
+    <tr><td><b>QUBO</b></td><td>x ∈ {0, 1}</td><td>Interruptor apagado / encendido</td><td><code>H = 8·xA·xB − 7·xA − 6·xB + 4</code></td></tr>
+    <tr><td><b>Ising</b></td><td>z ∈ {+1, −1}</td><td>Imán o flecha ↑ / ↓</td><td><code>H = 2·zA·zB + 1,5·zA + 1·zB − 0,5</code></td></tr>
+    <tr><td><b>Pauli</b></td><td>operadores Z y X</td><td>Z: «etiqueta» que vale +1 si el qubit da 0 y −1 si da 1 · X: «mezclador» que mueve el qubit entre 0 y 1</td><td><code>H<sub>C</sub> = 2·Z<sub>A</sub>Z<sub>B</sub> + 1,5·Z<sub>A</sub> + 1·Z<sub>B</sub></code> · <code>H<sub>M</sub> = X<sub>A</sub> + X<sub>B</sub></code></td></tr>
+    <tr><td><b>Circuito</b></td><td>puertas</td><td>Cada término se convierte en una puerta</td><td>H, H → RZZ(4γ) → RZ(3γ) en A, RZ(2γ) en B → RX(2β), RX(2β) → medir</td></tr>
+  </table></div>
+  <div class="callout copper" style="margin-top:12px"><b>Lo importante.</b> Las cuatro filas describen <b>el mismo problema</b> y dan <b>las mismas energías</b>. Por eso el QUBO se escribe una sola vez, con dimod, y el ordenador de puertas lo recibe traducido.</div>
+</section>
+
+<section class="slide" id="s8-2" data-title="QUBO → Ising">
+  <span class="kicker">8.2 · Paso 1</span>
+  <h2>De QUBO a Ising: de interruptores a flechas</h2>
+  <div class="cols">
+    <div class="prose">
+      <p>Un qubit, al medirlo, da 0 o 1. Pero la puerta Z (la que «mide la energía») no devuelve 0 o 1, sino <b>+1 o −1</b>. Por eso se cambia de variable con <b>una única regla</b>:</p>
+      <div class="eq big">x = (1 − z) / 2</div>
+      <div class="tw"><table>
+        <tr><th>Qubit medido</th><th>x (QUBO)</th><th>z (Ising)</th></tr>
+        <tr><td>0</td><td>0</td><td>+1 ↑</td></tr>
+        <tr><td>1</td><td>1</td><td>−1 ↓</td></tr>
+      </table></div>
+      <div class="callout warn"><b>Dos errores típicos.</b> 1) IBM escribe las cadenas <b>de derecha a izquierda</b>: <code>01</code> significa A = 1, B = 0. 2) <code>to_ising()</code> de dimod usa el convenio contrario, x = (1 + s)/2, y los términos lineales salen con el signo cambiado. Por eso usamos nuestro propio <code>qubo_a_pauli()</code>.</div>
+    </div>
+    <div class="prose">
+      <p>Se sustituye cada x en el QUBO del A/B y se agrupa:</p>
+      <pre><code><span class="c"># H = 8·xA·xB − 7·xA − 6·xB + 4</span>
+−7·xA      = −3,5 + 3,5·zA
+−6·xB      = −3   + 3·zB
+ 8·xA·xB   =  2   − 2·zA − 2·zB + 2·zA·zB
+ +4        =  4
+<span class="c">──────────────────────────────────────</span>
+H = <span class="k">2</span>·zA·zB + <span class="k">1,5</span>·zA + <span class="k">1</span>·zB <span class="k">− 0,5</span></code></pre>
+      <div class="tw"><table>
+        <tr><th>xA xB</th><th>zA zB</th><th>H QUBO</th><th>H Ising</th><th>IBM mide</th></tr>
+        <tr><td>0 0</td><td>+1 +1</td><td>4</td><td>4</td><td><code>00</code></td></tr>
+        <tr class="best"><td>1 0</td><td>−1 +1</td><td>−3</td><td>−3</td><td><code>01</code> ← la buena</td></tr>
+        <tr><td>0 1</td><td>+1 −1</td><td>−2</td><td>−2</td><td><code>10</code></td></tr>
+        <tr><td>1 1</td><td>−1 −1</td><td>−1</td><td>−1</td><td><code>11</code></td></tr>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s8-3" data-title="Ising → Pauli → puertas">
+  <span class="kicker">8.3 · Paso 2</span>
+  <h2>De Ising a puertas: cada término, una puerta</h2>
+  <div class="cols">
+    <div class="prose">
+      <p>En el idioma de IBM, la variable z del qubit <i>i</i> es el operador <b>Z<sub>i</sub></b>. Cada término del Ising se convierte en una puerta del <b>bloque de coste</b>, y se añade un <b>mezclador</b> con X:</p>
+      <div class="tw"><table>
+        <tr><th>Término</th><th>Puerta</th><th>A/B</th></tr>
+        <tr><td>h · Z<sub>i</sub></td><td>RZ(2·h·γ) en el qubit i</td><td>RZ(3γ) en A · RZ(2γ) en B</td></tr>
+        <tr><td>J · Z<sub>i</sub>Z<sub>j</sub></td><td>RZZ(2·J·γ) entre i y j</td><td>RZZ(4γ)</td></tr>
+        <tr><td>Mezclador X<sub>i</sub></td><td>RX(2·β) en cada qubit</td><td>RX(2β) en A y en B</td></tr>
+        <tr><td>Constante</td><td>ninguna (no cambia qué solución gana)</td><td>−0,5</td></tr>
+      </table></div>
+      <h3 style="margin-top:.8em">¿Por qué hacen falta Z y X?</h3>
+      <ul>
+        <li>Las puertas que vienen de <b>Z</b> (RZ, RZZ) solo <b>marcan</b> cada solución con una fase según su coste. Solas no cambian lo que se mide.</li>
+        <li>Las puertas <b>X</b> (RX, el mezclador) <b>remueven</b> la mezcla: hacen que las marcas <b>interfieran</b> (unidad 1) y las soluciones buenas se refuercen.</li>
+        <li><b>γ</b> regula cuánto marca el coste y <b>β</b> cuánto se mezcla: son las «ruedas» de QAOA (unidad 10).</li>
+      </ul>
+    </div>
+    <div class="prose">
+      <p>En Python, la traducción la hace <code>practicas/ibm/comun/qubo.py</code>, a partir del <b>mismo QUBO</b> que en D-Wave:</p>
+      <pre><code><span class="k">import</span> dimod
+<span class="k">from</span> comun.qubo <span class="k">import</span> qubo_a_pauli, circuito_qaoa
+
+xA, xB = dimod.<span class="f">Binary</span>(<span class="s">"A"</span>), dimod.<span class="f">Binary</span>(<span class="s">"B"</span>)
+H = -<span class="n">3</span>*xA - <span class="n">2</span>*xB + <span class="n">4</span>*(xA + xB - <span class="n">1</span>)**<span class="n">2</span>   <span class="c"># pasos 1-5: igual que en D-Wave</span>
+
+op, cte = <span class="f">qubo_a_pauli</span>(H)        <span class="c"># QUBO → Ising → Pauli</span>
+<span class="f">print</span>(op)    <span class="c"># 2·ZZ + 1,5·IZ + 1·ZI   (la letra de la derecha es A)</span>
+qc = <span class="f">circuito_qaoa</span>(op, [γ], [β])  <span class="c"># Pauli → circuito (qaoa_ansatz de Qiskit)</span></code></pre>
+      <p>Compruébalo tú: <code>.\.venv\Scripts\python.exe practicas\ibm\comun\qubo.py</code> verifica que las 4 energías coinciden en los dos idiomas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s8-4" data-title="Simulador: el traductor">
+  <span class="kicker">8.4 · Simulador</span>
+  <h2>El traductor: escribe un QUBO y míralo en los cuatro idiomas</h2>
+  <div class="widget" id="wTrad">
+    <div class="wt">QUBO de dos variables: H = a·xA + b·xB + c·xA·xB + d</div>
+    <div class="ctrl">
+      <label for="trA">a <input type="number" id="trA" value="-7" step="0.5"></label>
+      <label for="trB">b <input type="number" id="trB" value="-6" step="0.5"></label>
+      <label for="trC">c <input type="number" id="trC" value="8" step="0.5"></label>
+      <label for="trD">d <input type="number" id="trD" value="4" step="0.5"></label>
+    </div>
+    <div class="ctrl">
+      <button class="btn small" type="button" data-tr="-7,-6,8,4">A/B (P = 4)</button>
+      <button class="btn small" type="button" data-tr="-4,-3,2,1">A/B con P = 1</button>
+      <button class="btn small" type="button" data-tr="-1,-1,2,0">Max-Cut: un enlace</button>
+      <button class="btn small" type="button" data-tr="1,1,-2,0">Los dos o ninguno</button>
+    </div>
+    <div class="cols" style="margin-top:.6em">
+      <div class="stack">
+        <div><b>QUBO</b><div class="poly" id="trQubo"></div></div>
+        <div><b>Ising</b> (x = (1 − z)/2)<div class="poly" id="trIsing"></div></div>
+        <div><b>Pauli</b> (etiqueta de Qiskit: la letra de la derecha es A)<div class="poly" id="trPauli"></div></div>
+        <div><b>Circuito</b> (1 capa)<div class="poly" id="trCirc"></div></div>
+      </div>
+      <div class="stack">
+        <div class="tw"><table class="res" id="trTabla"></table></div>
+        <p id="trTxt" style="font-weight:700;margin:0" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <div class="cols3" style="margin-top:12px">
+    <div class="card tint"><b>Prueba 1</b><p>Pulsa <i>A/B con P = 1</i>: ¿cuál es ahora la combinación de menor energía? ¿Por qué ya no sirve (unidad 4)?</p></div>
+    <div class="card tint"><b>Prueba 2</b><p>Pulsa <i>Max-Cut: un enlace</i>: el término lineal desaparece en Ising y solo queda Z·Z. ¿Qué dos cadenas ganan?</p></div>
+    <div class="card tint"><b>Prueba 3</b><p>Cambia solo <b>d</b>: las energías se desplazan pero la ganadora no cambia, y el circuito es <b>idéntico</b>.</p></div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════ UNIDAD 9 ═════════════════════════════ -->
+<section class="slide unit-cover" id="u9" data-title="Unidad 9 · IBM.Qiskit: puertas y Bell (simulación y real)" data-unit="9">
+  <div class="num">09</div>
+  <div>
+    <span class="kicker">Unidad 9</span>
+    <h2>Puertas y el circuito de Bell</h2>
+    <p class="lead">Un programa cuántico es un <b>circuito</b>: una línea por qubit y puertas de izquierda a derecha, como una partitura. Aquí construimos el primero y lo ejecutamos en IBM.</p>
+    <ul><li>Puertas de 1 y 2 qubits</li><li>Simulador de circuitos de 2 qubits</li><li>El estado de Bell paso a paso</li><li>Práctica 5: Bell en simulación y en un ordenador real</li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s9-1" data-title="Las puertas">
+  <span class="kicker">9.1</span>
+  <h2>Las puertas que vamos a usar</h2>
+  <div class="cols">
+    <div class="stack">
+      <pre><code>q0: ──<span class="k">H</span>──■──<span class="s">M</span>──      H: pone q0 en superposición
+         │            ■─⊕: CNOT, conecta q0 con q1
+q1: ─────⊕──<span class="s">M</span>──      M: medida (la moneda cae)</code></pre>
+      <div class="tw"><table>
+        <tr><th>Puerta</th><th>Qubits</th><th>Qué hace (intuición)</th></tr>
+        <tr><td><b>X</b></td><td>1</td><td>La NOT de siempre: cambia 0 ↔ 1.</td></tr>
+        <tr><td><b>H</b> (Hadamard)</td><td>1</td><td>«Lanza la moneda»: 50 % 0 y 50 % 1. Aplicada dos veces, <b>deshace</b> la moneda (interferencia).</td></tr>
+        <tr><td><b>Z</b></td><td>1</td><td>Cambia el signo (la <b>fase</b>) del 1. No se ve al medir… hasta que interfiere.</td></tr>
+        <tr><td><b>RX(θ)</b> · <b>RZ(θ)</b></td><td>1</td><td>Giran el qubit un ángulo θ en la esfera de Bloch. RX(π) = X.</td></tr>
+        <tr><td><b>CNOT</b> (CX)</td><td>2</td><td>NOT controlada: si el primer qubit es 1, invierte el segundo.</td></tr>
+        <tr><td><b>CZ</b></td><td>2</td><td>Cambia el signo si los dos son 1. Es la puerta de 2 qubits que el chip de IBM hace <b>directamente</b>.</td></tr>
+        <tr><td><b>RZZ(θ)</b></td><td>2</td><td>Marca con una fase si dos qubits son iguales o distintos: la puerta de coste de QAOA.</td></tr>
+      </table></div>
+    </div>
+    <div class="stack">
+      <div class="callout warn"><b>Las de 2 qubits son las importantes</b>: crean las relaciones entre qubits (entrelazamiento) y son también las que <b>más fallan</b> en el hardware real (≈ 0,4 % cada una, unidad 2).</div>
+      <div class="callout"><b>Míralas girar.</b> Cada puerta de 1 qubit es un giro del vector en la esfera de Bloch: X da media vuelta, H lo lleva del polo al ecuador.<br>🧪 <a href="https://jc-csl.github.io/animaciones-vr/animaciones/esfera-bloch/index.html" target="_blank" rel="noopener"><b>Animación: qubit en la esfera de Bloch</b></a></div>
+      <div class="callout copper"><b>Como un compilador.</b> El chip solo sabe hacer unas pocas puertas «nativas» (en IBM Heron: CZ, RZ, SX y X). Qiskit traduce el resto antes de enviar el circuito (unidad 11).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s9-2" data-title="Simulador de circuitos">
+  <span class="kicker">9.2 · Simulador</span>
+  <h2>Construye un circuito de 2 qubits</h2>
+  <div class="widget" id="wCirc">
+    <div class="wt">Elige una puerta en cada paso, de izquierda a derecha</div>
+    <div class="ctrl" id="cirSel"></div>
+    <div class="ctrl">
+      <span style="font-weight:600">Ejemplos:</span>
+      <button class="btn small" type="button" data-cir="H0">Superposición</button>
+      <button class="btn small" type="button" data-cir="H0,CX01">Bell</button>
+      <button class="btn small" type="button" data-cir="X1,H0,CX01">Bell «opuesto»</button>
+      <button class="btn small" type="button" data-cir="H0,H0">H·H</button>
+      <button class="btn small" type="button" data-cir="H0,Z0,H0">H·Z·H</button>
+      <button class="btn small" type="button" data-cir="">Vaciar</button>
+    </div>
+    <div class="cols" style="margin-top:.4em">
+      <div class="stack">
+        <svg id="cirSvg" viewBox="0 0 560 130" role="img" aria-label="Dibujo del circuito" style="width:100%;height:auto;background:var(--surface-2);border-radius:10px"></svg>
+        <p id="cirTxt" style="margin:0;font-weight:600" aria-live="polite"></p>
+      </div>
+      <div class="stack">
+        <div class="tw"><table class="res" id="cirTabla"></table></div>
+        <div class="ctrl"><button class="btn primary small" type="button" id="cirMedir">Medir 1000 shots</button><span id="cirShots" class="stat"></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cols3" style="margin-top:12px">
+    <div class="card tint"><b>Reto 1</b><p>Consigue que salga <b>siempre</b> <code>11</code>. ¿Cuántas puertas necesitas?</p></div>
+    <div class="card tint"><b>Reto 2</b><p>Carga <i>H·H</i>: dos «monedas» seguidas devuelven el 0 con certeza. Es <b>interferencia</b>: los caminos hacia el 1 se cancelan.</p></div>
+    <div class="card tint"><b>Reto 3</b><p>Carga <i>H·Z·H</i>: la Z no se ve al medir, pero cambia el resultado. Una <b>fase</b> invisible decide qué sale: así trabaja QAOA.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s9-3" data-title="El estado de Bell">
+  <span class="kicker">9.3</span>
+  <h2>El estado de Bell, paso a paso</h2>
+  <div class="cols">
+    <div class="prose">
+      <figure class="fig"><img src="practicas/ibm/imagenes/circuito_bell.svg" alt="Circuito de Bell: H en q0, CNOT de q0 a q1 y medida de los dos qubits" style="max-height:170px;width:auto"></figure>
+      <div class="tw" style="margin-top:10px"><table>
+        <tr><th>Paso</th><th>Estado (q1 q0)</th><th>Qué ha pasado</th></tr>
+        <tr><td>Inicio</td><td>|00⟩</td><td>Los dos qubits en 0.</td></tr>
+        <tr><td>H en q0</td><td>(|00⟩ + |01⟩)/√2</td><td>q0 es una moneda girando; q1 sigue en 0.</td></tr>
+        <tr><td>CNOT</td><td><b>(|00⟩ + |11⟩)/√2</b></td><td>Si q0 es 1, q1 también: quedan <b>entrelazados</b>.</td></tr>
+        <tr><td>Medir</td><td><code>00</code> o <code>11</code></td><td>50 % cada uno; <b>nunca</b> <code>01</code> ni <code>10</code>.</td></tr>
+      </table></div>
+    </div>
+    <div class="stack">
+      <div class="callout"><b>Dos monedas que caen siempre iguales.</b> Cada qubit por separado sale al azar, pero al compararlos coinciden siempre. Eso es el entrelazamiento (unidad 1).<br>🧪 <a href="https://jc-csl.github.io/animaciones-vr/animaciones/entrelazamiento-cuantico/index.html" target="_blank" rel="noopener"><b>Animación: mide un qubit y el otro colapsa</b></a></div>
+      <p>Resultado real en <code>ibm_marrakesh</code> (5.000 shots, con mitigación de errores). Los <b>valores esperados</b> resumen las correlaciones: ZZ = +1 significa «siempre iguales».</p>
+      <div class="tw"><table>
+        <tr><th>Observable</th><th>Ideal</th><th>Real</th></tr>
+        <tr><td>ZI, IZ (cada qubit solo)</td><td>0</td><td>−0,04 · −0,03</td></tr>
+        <tr class="best"><td>ZZ (¿iguales en 0/1?)</td><td>+1</td><td>+0,98</td></tr>
+        <tr class="best"><td>XX (¿iguales en la otra base?)</td><td>+1</td><td>+1,05</td></tr>
+      </table></div>
+      <p style="font-size:.88em;color:var(--muted)">Un valor por encima de 1 es posible tras la mitigación de errores: es una estimación, no una medida directa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s9-3b" data-title="Simulador: ruido en Bell">
+  <span class="kicker">9.3b · Simulador</span>
+  <h2>¿De dónde salen los 01 y 10 del ordenador real?</h2>
+  <div class="cols">
+    <div class="widget">
+      <div class="wt">Circuito de Bell con ruido (modelo simplificado)</div>
+      <div class="ctrl"><label for="bnE">Error por puerta de 2 qubits <input type="range" id="bnE" min="0" max="5" step="0.1" value="0.4"></label><span class="stat" id="bnEv"></span></div>
+      <div class="ctrl"><label for="bnN">Puertas de 2 qubits <input type="range" id="bnN" min="1" max="60" value="1"></label><span class="stat" id="bnNv"></span></div>
+      <div class="ctrl"><label for="bnR">Error de lectura por qubit <input type="range" id="bnR" min="0" max="5" step="0.1" value="1"></label><span class="stat" id="bnRv"></span></div>
+      <div class="bars" id="bnBars"></div>
+      <p id="bnTxt" style="font-weight:700;margin:.4em 0 0" aria-live="polite"></p>
+    </div>
+    <div class="prose">
+      <p>En un chip real hay dos fuentes de error principales:</p>
+      <ul>
+        <li><b>Puertas</b>: cada puerta de 2 qubits falla ≈ 0,4 % de las veces en un Heron. Si hay que transpilar con SWAP, hay más puertas y más fallos (unidad 11).</li>
+        <li><b>Lectura</b>: al medir, a veces se lee un 0 como 1 o al revés (≈ 1 %).</li>
+      </ul>
+      <div class="callout copper"><b>Compara.</b> Con 1 puerta, 0,4 % y 1 % de lectura sale ZZ ≈ 0,96. El ibm_marrakesh dio <b>+0,98</b> porque usó <b>mitigación de errores</b>, que corrige en parte la lectura.</div>
+      <p>Prueba: sube las puertas a 30 (un circuito largo). ¿Qué queda del entrelazamiento?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s9-4" data-title="Práctica 5 · Bell">
+  <span class="kicker">Práctica 5</span>
+  <h2>Bell en simulación y en un ordenador real</h2>
+  <div class="cols">
+    <div class="prose">
+      <p>Script: <code>practicas/ibm/hello_world/hello_world.py</code>. Desde la carpeta raíz del proyecto:</p>
+      <pre><code><span class="c"># 1. Simulador ideal (gratis)</span>
+.\.venv\Scripts\python.exe practicas\ibm\hello_world\hello_world.py
+<span class="c"># 2. Simulador con el ruido de un chip real (gratis)</span>
+.\.venv\Scripts\python.exe practicas\ibm\hello_world\hello_world.py --modo simulador_ruido
+<span class="c"># 3. Ordenador cuántico REAL (gasta ≈ 2-5 s de cuota; unidad 11)</span>
+.\.venv\Scripts\python.exe practicas\ibm\hello_world\hello_world.py --ibm</code></pre>
+      <p>Cada ejecución crea una carpeta en <code>ejecuciones/</code> con <code>resumen.md</code>, <code>salida.txt</code>, los gráficos y, si se usa un equipo, <code>equipo_cuantico.txt</code>.</p>
+      <p>También hay un notebook, siempre en simulación: <code>hello-world.ipynb</code> (y <code>estado_ghz.ipynb</code> con 3 o más qubits).</p>
+    </div>
+    <div class="stack">
+      <div class="tw"><table>
+        <tr><th>Entrega</th><th>Qué comprobar</th></tr>
+        <tr><td>1. Ideal</td><td><code>00</code> y <code>11</code> ≈ 50 %; <code>01</code> y <code>10</code> = 0.</td></tr>
+        <tr><td>2. Con ruido</td><td>Aparecen algunos <code>01</code> y <code>10</code>: ¿qué porcentaje?</td></tr>
+        <tr><td>3. Real</td><td>Equipo, ID del trabajo, tiempo en cola y tiempo cuántico facturado (<code>equipo_cuantico.txt</code>).</td></tr>
+        <tr><td>4. Conclusión</td><td>¿Cuánto se parece el real al ideal? ¿De dónde vienen los <code>01</code> y <code>10</code>?</td></tr>
+      </table></div>
+      <div class="callout warn"><b>Antes del paso 3</b> hace falta la cuenta de IBM y el archivo <code>.env</code> con tu API key y tu CRN (unidad 11). El script pide confirmación antes de gastar cuota.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════ UNIDAD 10 ═════════════════════════════ -->
+<section class="slide unit-cover" id="u10" data-title="Unidad 10 · IBM.QAOA: QAOA (simulación y real)" data-unit="10">
+  <div class="num">10</div>
+  <div>
+    <span class="kicker">Unidad 10</span>
+    <h2>QAOA: de términos a puertas</h2>
+    <p class="lead">El algoritmo con el que un ordenador de puertas resuelve un QUBO: un circuito con dos «ruedas» que un ordenador clásico va ajustando.</p>
+    <ul><li>La idea: una radio con dos ruedas</li><li>Simulador: el A/B con las ruedas γ y β</li><li>Práctica 1 en IBM: el A/B con QAOA</li><li>Max-Cut: el mismo método con 5 nodos</li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s10-1" data-title="La idea de QAOA">
+  <span class="kicker">10.1</span>
+  <h2>QAOA: una radio con dos ruedas</h2>
+  <div class="cols">
+    <div class="prose">
+      <p><b>QAOA</b> (<i>Quantum Approximate Optimization Algorithm</i>) prepara un circuito con tres bloques:</p>
+      <ol>
+        <li><b>H en todos los qubits</b>: todas las soluciones a la vez, por igual (una moneda por variable).</li>
+        <li><b>Bloque de coste</b> (RZ y RZZ, unidad 8): marca cada solución según su energía. Lo regula la rueda <b>γ</b>.</li>
+        <li><b>Mezclador</b> (RX): hace interferir las soluciones. Lo regula la rueda <b>β</b>.</li>
+      </ol>
+      <p>Los bloques 2 y 3 forman una <b>capa</b> y se pueden repetir <i>p</i> veces. Más capas dan mejor resultado en un ordenador perfecto, pero más puertas y, por tanto, <b>más ruido</b> en uno real.</p>
+      <div class="callout"><b>Analogía.</b> Una radio antigua con dos ruedas: girándolas, la emisora buena (la solución de menor energía) <b>suena cada vez más fuerte</b> y las demás se apagan. Nadie sabe de antemano dónde están las posiciones buenas: hay que probar.</div>
+    </div>
+    <div class="stack">
+      <div class="loop">
+        <div class="box" style="border-color:var(--indigo)"><b>🖥️ Ordenador clásico</b><p style="margin:.3em 0 0">Elige γ y β. Recibe la energía media y propone otros mejores (optimizador COBYLA).</p></div>
+        <div class="arrows"><span>γ, β →</span><span>← energía media</span></div>
+        <div class="box" style="border-color:var(--accent)"><b>⚛️ Ordenador cuántico</b><p style="margin:.3em 0 0">Ejecuta el circuito con esos ángulos y mide muchas veces (<i>shots</i>).</p></div>
+      </div>
+      <div class="callout copper"><b>Truco para gastar poca cuota.</b> Los ángulos se buscan en el <b>simulador</b> (gratis): con pocos qubits se calcula exacto. Al ordenador real solo se envía el <b>circuito final</b>: unos segundos de cuota.</div>
+      <div class="callout warn"><b>¿Por qué «aproximado»?</b> QAOA no garantiza la mejor solución: aumenta mucho su probabilidad. Por eso se mide muchas veces y se elige la cadena de menor energía.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s10-2" data-title="Simulador: las ruedas γ y β">
+  <span class="kicker">10.2 · Simulador</span>
+  <h2>Gira las ruedas: QAOA del ejemplo A/B</h2>
+  <div class="widget" id="wQaoa">
+    <div class="wt">Circuito <span style="text-transform:none">H, H → RZZ(4γ) → RZ(3γ), RZ(2γ) → RX(2β), RX(2β) → medir</span></div>
+    <div class="lab-grid">
+      <div class="stack">
+        <div class="ctrl"><label for="qaG">γ (gamma) <input type="range" id="qaG" min="0" max="6.283" step="0.01" value="0.6"></label><span class="stat" id="qaGv"></span></div>
+        <div class="ctrl"><label for="qaB">β (beta) <input type="range" id="qaB" min="-1.571" max="1.571" step="0.01" value="0.3"></label><span class="stat" id="qaBv"></span></div>
+        <div class="bars" id="qaBars"></div>
+        <p id="qaTxt" style="font-weight:700;margin:0" aria-live="polite"></p>
+        <div class="ctrl">
+          <button class="btn primary small" type="button" id="qaOpt">▶ Optimizar (bucle híbrido)</button>
+          <button class="btn small" type="button" id="qaShots">Medir 1000 shots</button>
+          <button class="btn small" type="button" id="qaAzar">Ángulos al azar</button>
+        </div>
+        <p id="qaLog" style="font:500 .85rem var(--f-mono);margin:0;color:var(--muted)" aria-live="polite"></p>
+      </div>
+      <div class="stack">
+        <canvas class="w" id="qaMap" width="560" height="380" aria-label="Mapa de la energía media para cada pareja de ángulos; pulsa para elegir"></canvas>
+        <p style="font-size:.85rem;color:var(--muted);margin:0">Paisaje de QAOA: cada punto es una pareja (γ, β). <b>Amarillo</b> = energía media baja (bueno) · <b>morado</b> = alta (malo). <b>Pulsa</b> en el mapa para elegir ángulos.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cols3" style="margin-top:12px">
+    <div class="card tint"><b>Prueba 1</b><p>Con γ = 0 el coste no marca nada: sale el 25 % para todas, como al azar. Mueve β: no cambia nada. ¿Por qué?</p></div>
+    <div class="card tint"><b>Prueba 2</b><p>Busca a mano, pulsando en el mapa, la zona más amarilla. ¿Qué probabilidad consigues para <code>01</code>?</p></div>
+    <div class="card tint"><b>Prueba 3</b><p>Pulsa <i>Optimizar</i>: el ordenador clásico prueba ángulos vecinos y se queda con los mejores. Es el <b>bucle híbrido</b>.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="s10-3" data-title="Práctica 1 en IBM">
+  <span class="kicker">Práctica 1 · IBM</span>
+  <h2>El A/B con QAOA: el mismo QUBO que en D-Wave</h2>
+  <div class="cols">
+    <div class="prose">
+      <p>Script: <code>practicas/ibm/beneficio_qaoa/beneficio_qaoa.py</code>. Escribe el QUBO con dimod <b>igual que el ejercicio 1</b> de la unidad 6 y lo lleva a IBM:</p>
+      <pre><code><span class="c"># 1. Simulador ideal</span>
+.\.venv\Scripts\python.exe practicas\ibm\beneficio_qaoa\beneficio_qaoa.py
+<span class="c"># 2. Con el ruido de un chip Heron</span>
+.\.venv\Scripts\python.exe practicas\ibm\beneficio_qaoa\beneficio_qaoa.py --modo simulador_ruido
+<span class="c"># 3. Ordenador REAL (≈ 2-3 s de cuota)</span>
+.\.venv\Scripts\python.exe practicas\ibm\beneficio_qaoa\beneficio_qaoa.py --ibm</code></pre>
+      <p>Qué hace: (1) el QUBO y sus 4 energías, (2) la tabla de traducción QUBO = Pauli, (3) busca γ y β en el simulador, (4) ejecuta el circuito, (5) compara con el azar.</p>
+    </div>
+    <div class="stack">
+      <div class="tw"><table>
+        <tr><th>Cadena</th><th>A</th><th>B</th><th>Energía</th><th>Ideal</th><th>Con ruido (FakeFez)</th></tr>
+        <tr class="best"><td><code>01</code></td><td>1</td><td>0</td><td>−3</td><td>83,0 %</td><td>83,5 %</td></tr>
+        <tr><td><code>10</code></td><td>0</td><td>1</td><td>−2</td><td>14,5 %</td><td>13,5 %</td></tr>
+        <tr><td><code>11</code></td><td>1</td><td>1</td><td>−1</td><td>2,1 %</td><td>1,9 %</td></tr>
+        <tr><td><code>00</code></td><td>0</td><td>0</td><td>4</td><td>0,5 %</td><td>1,1 %</td></tr>
+      </table></div>
+      <p style="margin:0">Con 1 capa la respuesta buena sale <b>≈ 83 %</b> de las veces, frente al <b>25 %</b> al azar. El circuito transpilado solo tiene <b>3 puertas de 2 qubits</b>: el ruido apenas le afecta.</p>
+      <div class="callout"><b>Retos.</b> 1) <code>--capas 2</code>: ¿mejora el ideal? 2) <code>--set P=1</code>: ¿qué cadena gana ahora y por qué? 3) Compara tu ejecución real con estas dos columnas.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s10-4" data-title="Max-Cut con QAOA">
+  <span class="kicker">10.4</span>
+  <h2>Max-Cut: el mismo método con 5 nodos</h2>
+  <div class="cols">
+    <div class="prose">
+      <p>Repartir los nodos de una red en dos grupos cortando el <b>máximo</b> de enlaces (ejercicio 5 de D-Wave). El QUBO es el mismo que en dimod:</p>
+      <div class="eq">H = −Σ (x<sub>i</sub> + x<sub>j</sub> − 2·x<sub>i</sub>·x<sub>j</sub>) &nbsp;→&nbsp; Pauli: Σ 0,5·Z<sub>i</sub>Z<sub>j</sub> − 3</div>
+      <p>Solo quedan términos Z·Z: <b>una RZZ por enlace</b>. Con 5 nodos y 6 enlaces:</p>
+      <div class="tw"><table>
+        <tr><th>red5 · 1 capa</th><th>Al azar</th><th>QAOA ideal</th><th>Con ruido (FakeFez)</th></tr>
+        <tr><td>Probabilidad de un corte óptimo</td><td>12,5 %</td><td>41,5 %</td><td>≈ 40 %</td></tr>
+        <tr><td>Corte medio (de 5)</td><td>3,00</td><td>4,11</td><td>≈ 4,05</td></tr>
+        <tr><td>Puertas de 2 qubits tras transpilar</td><td colspan="3">6 RZZ lógicas → <b>19</b> puertas en el chip</td></tr>
+      </table></div>
+      <pre><code>.\.venv\Scripts\python.exe practicas\ibm\maxcut\maxcut_qaoa.py               <span class="c"># ideal</span>
+.\.venv\Scripts\python.exe practicas\ibm\maxcut\maxcut_qaoa.py --capas 2      <span class="c"># 2 capas</span>
+.\.venv\Scripts\python.exe practicas\ibm\maxcut\maxcut_qaoa.py --modo simulador_ruido</code></pre>
+    </div>
+    <figure class="fig"><img src="practicas/ibm/imagenes/maxcut_paisaje.png" alt="Mapa de calor del corte medio de Max-Cut para cada pareja de ángulos gamma y beta, con la zona amarilla de los mejores ángulos" style="max-height:420px;width:auto"><figcaption>El paisaje de Max-Cut: la misma idea que el simulador 10.2, con 5 qubits. La versión final en un IBM real es la unidad 12.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ═════════════════════════════ UNIDAD 11 ═════════════════════════════ -->
+<section class="slide" id="s10-4b" data-title="Simulador: corta la red">
+  <span class="kicker">10.4b · Simulador</span>
+  <h2>Corta tú la red5: ¿lo haces mejor que QAOA?</h2>
+  <div class="cols">
+    <div class="widget">
+      <div class="wt">Pulsa un nodo para cambiarlo de grupo</div>
+      <svg id="mcSvg" viewBox="0 0 420 330" role="group" aria-label="Red de 5 nodos y 6 enlaces; los enlaces cortados se marcan en rojo" style="width:100%;height:auto"></svg>
+      <div class="ctrl"><button class="btn" id="mcAzar" type="button">Al azar</button><button class="btn" id="mcSol" type="button">Ver un corte óptimo</button></div>
+      <p id="mcTxt" style="font-weight:700;margin:.4em 0 0" aria-live="polite"></p>
+    </div>
+    <div class="prose">
+      <p>Grupo <b style="color:var(--indigo)">azul</b> = bit 0, grupo <b style="color:var(--accent)">naranja</b> = bit 1. Un enlace está <b>cortado</b> (rojo) si une nodos de grupos distintos. Es la misma red5 de <code>maxcut_qaoa.py</code>.</p>
+      <p id="mcInfo"></p>
+      <div class="tw"><table>
+        <tr><th>Método</th><th>Probabilidad de un corte óptimo</th></tr>
+        <tr><td>Al azar</td><td id="mcAz"></td></tr>
+        <tr><td>QAOA ideal, 1 capa</td><td>41,5 %</td></tr>
+        <tr><td>Tú, pensando</td><td>Con 5 nodos, fácil. Con 100 nodos hay 2¹⁰⁰ repartos: por eso se usan QAOA o el annealing.</td></tr>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide unit-cover" id="u11" data-title="Unidad 11 · IBM.Runtime: IBM real (ejecución real)" data-unit="11">
+  <div class="num">11</div>
+  <div>
+    <span class="kicker">Unidad 11</span>
+    <h2>Un ordenador cuántico real de IBM</h2>
+    <p class="lead">IBM ofrece sus ordenadores cuánticos como un <b>servicio en la nube</b>. Para un técnico de sistemas, casi todo resulta familiar: cuenta, instancia, clave de API, colas y facturación por uso.</p>
+    <ul><li>IBM Quantum como servicio cloud</li><li>Cuenta, API key y CRN en <code>.env</code></li><li>Transpilación: del circuito al chip</li><li>Cola, cuota y calculadora</li><li>Ejecución real paso a paso</li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s11-1" data-title="IBM Quantum como servicio cloud">
+  <span class="kicker">11.1</span>
+  <h2>IBM Quantum como servicio cloud</h2>
+  <div class="tw"><table>
+    <tr><th>Concepto IBM</th><th>Qué es</th><th>Equivalente que ya conoces</th></tr>
+    <tr><td><b>IBMid</b></td><td>Tu usuario en IBM Cloud</td><td>Cuenta de un proveedor cloud</td></tr>
+    <tr><td><b>Instancia</b></td><td>Contenedor de recursos con un plan, una cuota y una región</td><td>Suscripción o proyecto</td></tr>
+    <tr><td><b>Plan Open</b></td><td>Plan gratuito con una cuota mensual de tiempo de QPU (del orden de 10 minutos)</td><td>Capa gratuita (<i>free tier</i>)</td></tr>
+    <tr><td><b>CRN</b></td><td>Identificador único de tu instancia (<code>crn:v1:bluemix:…</code>)</td><td>ARN de AWS, ID de suscripción</td></tr>
+    <tr><td><b>API key</b></td><td>Clave secreta para que un programa actúe en tu nombre</td><td>Token de API, clave de acceso</td></tr>
+    <tr><td><b>QPU / backend</b></td><td>El ordenador cuántico concreto (<code>ibm_fez</code>, <code>ibm_kingston</code>…)</td><td>El servidor destino</td></tr>
+    <tr><td><b>Job</b> y <b>cola</b></td><td>Un envío de circuitos; espera su turno. La espera <b>no</b> se cobra</td><td>Un trabajo de Slurm (unidad 7) o de impresión</td></tr>
+    <tr><td><b>Sampler</b></td><td>Mide un circuito y devuelve cuántas veces salió cada cadena</td><td>Una llamada a la API</td></tr>
+  </table></div>
+  <pre style="margin-top:12px"><code>.env (API key + CRN) ──► conectar ──► elegir QPU (la menos ocupada) ──► transpilar para ese chip
+      ──► enviar el job (Sampler) ──► esperar en cola ──► ejecutar <span class="k">(se cobra)</span> ──► recibir los conteos</code></pre>
+</section>
+
+<section class="slide" id="s11-2" data-title="Cuenta, API key y CRN">
+  <span class="kicker">11.2</span>
+  <h2>Cuenta, API key y CRN</h2>
+  <div class="cols">
+    <div class="prose">
+      <ol>
+        <li>Crea tu cuenta <b>IBMid</b> y entra en <a href="https://quantum.cloud.ibm.com/">quantum.cloud.ibm.com</a>. Crea una <b>instancia</b> con el <b>plan Open</b> (gratuito).</li>
+        <li>Crea una <b>API key</b> en <a href="https://cloud.ibm.com/iam/apikeys">IBM Cloud → Claves de API</a>. Se muestra <b>una sola vez</b>: cópiala.</li>
+        <li>Copia el <b>CRN</b> de tu instancia en <a href="https://quantum.cloud.ibm.com/instances">Instances</a> con el botón <i>Copy CRN</i>.</li>
+        <li>En la carpeta raíz del proyecto, crea <code>.env</code> a partir de la plantilla y pega tus dos valores:</li>
+      </ol>
+      <pre><code>Copy-Item .env.example .env        <span class="c"># Linux: cp .env.example .env</span>
+
+<span class="c"># contenido de .env (una línea cada uno, sin espacios ni comillas)</span>
+IBM_QUANTUM_API_KEY=<span class="s">tu_clave</span>
+IBM_QUANTUM_CRN=<span class="s">crn:v1:bluemix:public:quantum-computing:...</span></code></pre>
+      <div class="callout bad"><b>La API key es una contraseña.</b> Quien la tenga puede gastar tu cuota. <code>.gitignore</code> evita que <code>.env</code> se suba a GitHub, pero no lo cifra: no lo compartas ni lo pegues en un chat. Si se expone, <b>revócala</b> y crea otra.</div>
+    </div>
+    <div class="stack">
+      <figure class="fig"><img src="practicas/ibm/imagenes/guia_claves_api_ibm.png" alt="Página Claves de API de IBM Cloud con una clave creada" style="max-height:220px;width:auto"><figcaption>IBM Cloud → Gestionar identidades → Claves de API.</figcaption></figure>
+      <figure class="fig"><img src="practicas/ibm/imagenes/guia_crn_ibm.png" alt="Página Instances de IBM Quantum con el botón Copy CRN de la instancia open-instance" style="max-height:200px;width:auto"><figcaption>Instances → Copy CRN (copia el valor completo, no el texto recortado).</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s11-3" data-title="Transpilación">
+  <span class="kicker">11.3</span>
+  <h2>Transpilar: del circuito al chip</h2>
+  <div class="cols">
+    <div class="prose">
+      <p>El chip Heron solo sabe hacer unas pocas puertas <b>nativas</b> (CZ, RZ, SX, X) y solo entre qubits <b>vecinos</b>: cada qubit está unido a 2 o 3 (red <i>heavy-hex</i>). Antes de enviar, Qiskit <b>transpila</b> el circuito:</p>
+      <ol>
+        <li>Cambia cada puerta por puertas nativas (una RZZ se convierte en 2 CZ y unos giros).</li>
+        <li>Coloca los qubits lógicos sobre qubits físicos del chip.</li>
+        <li>Si dos qubits que deben interactuar no son vecinos, añade <b>SWAP</b> (intercambios), y cada SWAP son 3 CZ más.</li>
+      </ol>
+      <div class="callout copper"><b>Como un compilador.</b> El código fuente (circuito lógico) se traduce al juego de instrucciones de una CPU concreta (el chip). El resultado es <b>más largo</b>, y cada puerta de más es una ocasión de error (simulador de fidelidad, unidad 2).</div>
+    </div>
+    <div class="stack">
+      <div class="widget">
+        <div class="wt">Una RZZ entre dos qubits en una fila de 5 qubits físicos</div>
+        <div class="ctrl"><label for="swA">RZZ entre <select id="swA"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label for="swB">y <select id="swB"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label><button class="btn primary" id="swGo" type="button">▶ Transpilar</button></div>
+        <svg id="swSvg" viewBox="0 0 520 130" role="img" aria-label="Cinco qubits físicos en fila con el qubit lógico que contiene cada uno" style="width:100%;height:auto"></svg>
+        <p id="swTxt" style="font-weight:700;margin:.4em 0 0" aria-live="polite"></p>
+      </div>
+      <div class="tw"><table>
+        <tr><th>Circuito</th><th>Puertas de 2 qubits lógicas</th><th>En el chip (FakeFez)</th></tr>
+        <tr><td>A/B · 2 qubits</td><td>1 RZZ</td><td>3</td></tr>
+        <tr><td>Max-Cut red5 · 5 qubits</td><td>6 RZZ</td><td>19</td></tr>
+        <tr><td>TSP 5 ciudades · 16 qubits</td><td>muchas</td><td><b>496</b>: el ruido borra la señal</td></tr>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s11-4" data-title="Cola, cuota y calculadora">
+  <span class="kicker">11.4 · Simulador</span>
+  <h2>Cola y cuota: ¿cuánto gasta una ejecución?</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="widget" id="wCuota">
+        <div class="wt">Calculadora de cuota (plan Open)</div>
+        <div class="ctrl"><label for="cuS">Shots por trabajo <input type="range" id="cuS" min="100" max="20000" step="100" value="4000"></label><span class="stat" id="cuSv"></span></div>
+        <div class="ctrl"><label for="cuJ">Trabajos <input type="range" id="cuJ" min="1" max="60" value="3"></label><span class="stat" id="cuJv"></span></div>
+        <div class="ctrl"><label for="cuQ">Cuota mensual (min) <input type="number" id="cuQ" value="10" min="1" max="600"></label></div>
+        <div class="bars"><div class="bar"><span>Gastado</span><span class="t"><i id="cuBar"></i></span><span id="cuPct" class="stat"></span></div></div>
+        <p id="cuTxt" style="font-weight:700;margin:0" aria-live="polite"></p>
+        <p style="font-size:.85rem;color:var(--muted);margin:.3em 0 0">Aproximación: unos 2 s fijos por trabajo + 0,3 ms por shot en un Heron. El valor real facturado queda en <code>equipo_cuantico.txt</code>. Consulta tu cuota en la plataforma.</p>
+      </div>
+      <div class="callout"><b>Lo que no se cobra:</b> el tiempo en cola, la transpilación y todo lo que se hace en el simulador. Cancelar un trabajo en cola no cuesta nada. <b>Ctrl+C no cancela</b> el trabajo en IBM.</div>
+    </div>
+    <div class="stack">
+      <figure class="fig"><img src="practicas/ibm/imagenes/colas_qpu_ibm.png" alt="Compute resources de IBM Quantum: lista de QPU con su región, qubits, estado y trabajos pendientes" style="max-height:260px;width:auto"><figcaption>Compute resources: QPU accesibles con tu instancia y sus <b>trabajos pendientes</b> (la cola).</figcaption></figure>
+      <div class="tw"><table>
+        <tr><th>Antes de enviar a un equipo real</th></tr>
+        <tr><td>☐ El mismo ejercicio funciona en <code>simulador</code>.</td></tr>
+        <tr><td>☐ Lo has probado en <code>simulador_ruido</code>.</td></tr>
+        <tr><td>☐ Circuito corto: 1 capa y pocos qubits.</td></tr>
+        <tr><td>☐ Shots razonables: entre 1.000 y 20.000.</td></tr>
+        <tr><td>☐ <code>CONFIRMAR_ENVIO = True</code>: el script pregunta antes de gastar.</td></tr>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s11-5" data-title="Ejecución real paso a paso">
+  <span class="kicker">11.5</span>
+  <h2>Ejecución real paso a paso</h2>
+  <div class="tw"><table class="cmd">
+    <tr><th>Paso</th><th>Comando (desde la carpeta raíz)</th><th>Cuota</th></tr>
+    <tr><td>1. Comprobar la conexión y ver las colas</td><td><code>.\.venv\Scripts\python.exe practicas\ibm\comun\comprobar_conexion.py</code></td><td>0 s</td></tr>
+    <tr><td>2. Bell real (práctica 5)</td><td><code>.\.venv\Scripts\python.exe practicas\ibm\hello_world\hello_world.py --ibm</code></td><td>≈ 2-5 s</td></tr>
+    <tr><td>3. A/B real (práctica 1)</td><td><code>.\.venv\Scripts\python.exe practicas\ibm\beneficio_qaoa\beneficio_qaoa.py --ibm</code></td><td>≈ 2-3 s</td></tr>
+    <tr><td>4. Max-Cut real (práctica 6, unidad 12)</td><td><code>.\.venv\Scripts\python.exe practicas\ibm\maxcut\maxcut_qaoa.py --ibm</code></td><td>≈ 3-5 s</td></tr>
+    <tr><td>5. Comparar</td><td>Ideal · con ruido · real, en la tabla de la unidad 12</td><td>—</td></tr>
+  </table></div>
+  <div class="cols" style="margin-top:12px">
+    <div class="callout"><b>Qué queda guardado.</b> <code>ejecuciones/real_quantum/AAAA-MM-DD_HH-MM-SS_&lt;equipo&gt;_…/</code> con <code>resumen.md</code>, <code>salida.txt</code>, <code>variables_utilizadas.txt</code> (para repetir con <code>--config</code>) y <code>equipo_cuantico.txt</code>: equipo, qubits físicos usados, errores medianos, <b>ID del trabajo</b>, tiempo en cola y <b>tiempo cuántico facturado</b>.</div>
+    <div class="tw"><table>
+      <tr><th>Problema</th><th>Solución</th></tr>
+      <tr><td>Error de autenticación</td><td>Revisa <code>.env</code>: la clave entera y el CRN completo.</td></tr>
+      <tr><td>«No se puede usar 'nombre'»</td><td>Tu instancia no tiene ese equipo: elige uno de la lista.</td></tr>
+      <tr><td>El trabajo no empieza</td><td>Está en cola: consulta su ID en la plataforma.</td></tr>
+      <tr><td>Real mucho peor que simulado</td><td>Es el ruido: menos capas o menos qubits.</td></tr>
+    </table></div>
+  </div>
+</section>
+
 <!-- ═════════════════════════════ GLOSARIO (futura unidad 13) ═════════════════════════════ -->
 <section class="slide" id="glosario" data-title="Unidad 13 · Glosario" data-unit="13">
   <span class="kicker">Unidad 13</span>
@@ -1942,26 +2841,28 @@ plt.show()</code></pre></div></details>
   <div class="gl" id="glList"></div>
 </section>
 
-<section class="slide" id="fuentes" data-title="Fuentes y créditos">
+<section class="slide" id="fuentes" data-title="Fuentes, créditos y uso de IA">
   <span class="kicker">Créditos</span>
-  <h2>Fuentes y créditos</h2>
-  <div class="cols">
-    <ul class="prose">
-      <li>IBM — <a href="https://www.ibm.com/es-es/think/topics/quantum-computing">¿Qué es la computación cuántica?</a></li>
-      <li>D-Wave — <a href="https://docs.dwavequantum.com/en/latest/quantum_research/quantum_annealing_intro.html">Introducción al Quantum Annealing</a></li>
-      <li>D-Wave — <a href="https://www.businesswire.com/news/home/20250520948155/en/">Advantage2 disponible (mayo 2025)</a></li>
-      <li>Fujitsu — <a href="https://global.fujitsu/en-us/local/technology/research/areas/digital-annealer">Digital Annealer</a></li>
-      <li>D-Wave — <a href="https://docs.dwavequantum.com/en/latest/concepts/symbolic_math.html">dimod: matemática simbólica</a> · <a href="https://github.com/dwavesystems/dwave-samplers">dwave-samplers</a></li>
-      <li>Patrick, Alan H. <i>Quantum for Everyone</i> (2025)</li>
-      <li>Imágenes: D-Wave, Fujitsu, Wikipedia, Quantum Fracture y elaboración propia</li>
+  <h2>Fuentes, créditos y declaración de uso de IA</h2>
+  <div class="cols" style="font-size:.9em">
+    <ul class="prose" style="margin:0">
+      <li><b>Conceptos:</b> IBM — <a href="https://www.ibm.com/es-es/think/topics/quantum-computing" target="_blank" rel="noopener">¿Qué es la computación cuántica?</a> · Patrick, A. H. <i>Quantum for Everyone</i> (2025) · Vídeos: <a href="https://youtu.be/d8aE6t_DBW4" target="_blank" rel="noopener">introducción</a>, <a href="https://youtu.be/bkUjjTwluQI" target="_blank" rel="noopener">física cuántica en 25 minutos</a> (<a href="https://www.youtube.com/@QuantumFracture" target="_blank" rel="noopener">Quantum Fracture</a>)</li>
+      <li><b>Animaciones:</b> <a href="https://jc-csl.github.io/animaciones-vr/animaciones/esfera-bloch/index.html" target="_blank" rel="noopener">esfera de Bloch</a> · <a href="https://jc-csl.github.io/animaciones-vr/animaciones/entrelazamiento-cuantico/index.html" target="_blank" rel="noopener">entrelazamiento</a> · <a href="https://jc-csl.github.io/animaciones-vr/animaciones/bb84-qkd/index.html" target="_blank" rel="noopener">BB84</a> (animaciones-vr) · <a href="https://javafxpert.github.io/grok-bloch/" target="_blank" rel="noopener">Grok the Bloch Sphere</a></li>
+      <li><b>D-Wave:</b> <a href="https://docs.dwavequantum.com/en/latest/quantum_research/quantum_annealing_intro.html" target="_blank" rel="noopener">Quantum Annealing</a> · <a href="https://docs.dwavequantum.com/en/latest/concepts/symbolic_math.html" target="_blank" rel="noopener">dimod simbólico</a> · <a href="https://github.com/dwavesystems/dwave-samplers" target="_blank" rel="noopener">dwave-samplers</a> · <a href="https://www.businesswire.com/news/home/20250520948155/en/" target="_blank" rel="noopener">Advantage2 (2025)</a></li>
+      <li><b>Fujitsu:</b> <a href="https://global.fujitsu/en-us/local/technology/research/areas/digital-annealer" target="_blank" rel="noopener">Digital Annealer</a> · tutorial DADK de Fujitsu (solo consulta: no se copia ni se distribuye)</li>
+      <li><b>IBM:</b> <a href="https://quantum.cloud.ibm.com/" target="_blank" rel="noopener">IBM Quantum Platform</a> · <a href="https://github.com/Qiskit/qiskit" target="_blank" rel="noopener">Qiskit</a> · <a href="https://quantum-advantage-tracker.github.io/" target="_blank" rel="noopener">rastreador de ventaja cuántica</a> · <a href="https://dataconomy.com/2026/11/25/ibm-and-university-of-chicago-claim-verified-quantum/" target="_blank" rel="noopener">IBM y U. Chicago (2026)</a></li>
+      <li><b>Ciberseguridad:</b> NIST <a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">FIPS 203</a> · <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">FIPS 204</a> · <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener">FIPS 205</a> · IA y retículos (dic. 2026): <a href="https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/" target="_blank" rel="noopener">Fortune</a>, <a href="https://www.malwarebytes.com/blog/ai/2026/12/can-ai-break-post-quantum-encryption-heres-what-anthropic-found" target="_blank" rel="noopener">Malwarebytes</a>, <a href="https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html" target="_blank" rel="noopener">CNBC</a></li>
+      <li><b>Material de partida:</b> apuntes y prácticas del proyecto ANNEALING (<code>quantum_annealing_dwave_dimod</code>, J. Corrales y J. C. San Román) y manual de IBM Quantum para FP (<code>quantumibm</code>).</li>
+      <li><b>Imágenes:</b> D-Wave, Wikipedia, Quantum Fracture y elaboración propia (diagramas SVG y simuladores).</li>
     </ul>
     <div>
       <p>Proyecto <b>ANNEALING: Computación Cuántica para problemas de Optimización</b>. Viceconsejería de Formación Profesional de Euskadi, curso 2025-26. Autores: Jaime Corrales y Juan Carlos San Román.</p>
       <div class="credits"><div class="main"><img src="img/logo-sanluis.png" alt="Centro San Luis" width="500" height="110"></div>
       <div class="collab"><span>Con la colaboración de</span><img src="img/logo-txurdinaga.png" alt="CIFP Txurdinaga LHII" width="191" height="66"><img src="img/logo-tknika.png" alt="Tknika" width="400" height="89"></div></div>
+      <p style="margin-top:.6em">Licencia <a href="licencia_cc_by_nc_sa_4_0.md"><b>CC BY-NC-SA 4.0</b></a>: puedes compartir y adaptar este material citando a los autores, sin uso comercial y con la misma licencia.</p>
     </div>
   </div>
-  <div class="ia-decl" style="margin:16px 0 0;max-width:none"><img src="img/ia-verde.png" alt="Semáforo de uso de IA: verde, permitido" width="149" height="200"><div><b>Declaración de uso de IA</b> · Guía de uso de la IA en el aula, Centro San Luis (nivel verde). Este material parte de los apuntes propios del profesorado; se ha utilizado IA para la mejora de redacción, el formateo, los gráficos explicativos y los simuladores, con revisión y validación del profesorado.</div></div>
+  <div class="ia-decl" style="margin:14px 0 0;max-width:none"><img src="img/ia-verde.png" alt="Semáforo de uso de IA: verde, permitido" width="149" height="200"><div><b>Declaración de uso de IA</b> · Guía de uso de la IA en el aula, Centro San Luis (<b>nivel verde</b>). El material parte de los apuntes y prácticas propios del profesorado. Se ha usado IA generativa (<b>Claude, de Anthropic</b>, con Claude Code) como asistente para la redacción y el formato, los diagramas, los simuladores interactivos, los notebooks y la búsqueda de noticias recientes, con revisión y validación del profesorado. Los cálculos de los simuladores se comprobaron con Qiskit y dimod, y las noticias citan sus fuentes. Detalle en <a href="DECLARACION_IA.md">DECLARACION_IA.md</a>.</div></div>
 </section>
 
 <footer class="footer"><span>Un problema QUBO, tres máquinas · Cloud, IoT and Quantum Computing · CFGS ASIR</span><span>Centro San Luis · curso 2025-26 · v3 (dic. 2026)</span></footer>
@@ -2240,6 +3141,132 @@ $('#labExact').addEventListener('click',()=>{ if(!LAB) return; const N=LAB.N; if
   labShow(top,'exact'); });
 sel.addEventListener('change',()=>setPreset(sel.value));
 
+/* ── núcleo cuántico de los simuladores (2 qubits; el qubit 0 es el bit de la DERECHA, como en IBM) ── */
+const Cx=(re,im=0)=>({re,im}), cmul=(a,b)=>Cx(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re), cadd=(a,b)=>Cx(a.re+b.re,a.im+b.im), abs2=a=>a.re*a.re+a.im*a.im;
+const S2=Math.SQRT1_2;
+const rx=t=>{ const c=Math.cos(t/2), s=Math.sin(t/2); return [[Cx(c),Cx(0,-s)],[Cx(0,-s),Cx(c)]]; };
+const PUERTA={X:[[Cx(0),Cx(1)],[Cx(1),Cx(0)]], H:[[Cx(S2),Cx(S2)],[Cx(S2),Cx(-S2)]], Z:[[Cx(1),Cx(0)],[Cx(0),Cx(-1)]]};
+const cadena2=k=>(k>>1&1)+''+(k&1);                 // índice -> '10' (qubit 1, qubit 0)
+function aplicar1(psi,U,q){ const o=psi.slice(); for(let k=0;k<psi.length;k++) if(!(k>>q&1)){ const j=k|1<<q;
+  o[k]=cadd(cmul(U[0][0],psi[k]),cmul(U[0][1],psi[j])); o[j]=cadd(cmul(U[1][0],psi[k]),cmul(U[1][1],psi[j])); } return o; }
+function aplicarCX(psi,c,t){ const o=psi.slice(); for(let k=0;k<psi.length;k++) if((k>>c&1)&&!(k>>t&1)){ const j=k|1<<t; o[k]=psi[j]; o[j]=psi[k]; } return o; }
+function aplicarCZ(psi){ const o=psi.slice(); o[3]=Cx(-psi[3].re,-psi[3].im); return o; }
+/* circuito como lista de pasos: 'H0','X1','Z0','CX01' (control 0, objetivo 1), 'CX10', 'CZ' */
+function ejecutarCircuito(pasos){ let psi=[Cx(1),Cx(0),Cx(0),Cx(0)];
+  for(const p of pasos){ if(!p) continue; if(p==='CZ') psi=aplicarCZ(psi); else if(p.startsWith('CX')) psi=aplicarCX(psi,+p[2],+p[3]); else psi=aplicar1(psi,PUERTA[p[0]],+p[1]); }
+  return psi; }
+/* QUBO de 2 variables  H = a·xA + b·xB + c·xA·xB + d  ->  Ising con x = (1 - z)/2 */
+function isingDeQubo(a,b,c,d){ return {hA:-a/2-c/4, hB:-b/2-c/4, J:c/4, k:d+a/2+b/2+c/4}; }
+const zDe=(k,q)=>1-2*(k>>q&1);                       // qubit en 0 -> z = +1 ; en 1 -> z = -1
+const eIsing=(I,k)=>I.J*zDe(k,0)*zDe(k,1)+I.hA*zDe(k,0)+I.hB*zDe(k,1)+I.k;   // A = qubit 0, B = qubit 1
+/* QAOA de 1 capa: H·H, exp(-iγ·H_coste) (RZ y RZZ), RX(2β) en cada qubit */
+function qaoa2(I,g,b){ let psi=[0,1,2,3].map(k=>{ const f=-g*(eIsing(I,k)-I.k); return Cx(Math.cos(f)/2,Math.sin(f)/2); });
+  const R=rx(2*b); return aplicar1(aplicar1(psi,R,0),R,1); }
+/* Grover con N elementos: oráculo (cambia el signo del marcado) + difusión (refleja respecto a la media) */
+function groverPaso(a,m){ const o=a.slice(); o[m]=-o[m]; const media=o.reduce((s,v)=>s+v,0)/o.length; return o.map(v=>2*media-v); }
+function muestrear(p,shots){ const n=p.map(()=>0); for(let s=0;s<shots;s++){ let r=Math.random(),k=0; while(k<p.length-1&&r>=p[k]){ r-=p[k]; k++; } n[k]++; } return n; }
+/* fin del núcleo */
+
+/* ── widget Grover ── */
+const GR={a:[],m:0,paso:0};
+function grReset(){ const N=+$('#grN').value; GR.m=Math.floor(Math.random()*N); GR.paso=0; GR.a=Array(N).fill(1/Math.sqrt(N)); GR.med=null; grDraw(); }
+function grDraw(){ const c=$('#grC'), g=c.getContext('2d'), W=c.width, Hh=c.height, N=GR.a.length, y0=Hh/2+10, esc=(Hh/2-30);
+  g.clearRect(0,0,W,Hh); g.strokeStyle=css('--line'); g.beginPath(); g.moveTo(20,y0); g.lineTo(W-10,y0); g.stroke();
+  const bw=(W-40)/N; g.font='600 11px "JetBrains Mono",monospace'; g.textAlign='center';
+  GR.a.forEach((v,i)=>{ const x=25+i*bw, h=v*esc; g.fillStyle=i===GR.m?css('--ok'):(i===GR.med?css('--bad'):css('--indigo')); g.fillRect(x,h>0?y0-h:y0,bw-6,Math.abs(h));
+    if(N<=16){ g.fillStyle=css('--muted'); g.fillText(i.toString(2).padStart(Math.log2(N),'0'),x+(bw-6)/2,Hh-6); } });
+  const media=GR.a.reduce((s,v)=>s+v,0)/N; g.setLineDash([6,5]); g.strokeStyle=css('--accent'); g.lineWidth=2; g.beginPath(); g.moveTo(20,y0-media*esc); g.lineTo(W-10,y0-media*esc); g.stroke(); g.setLineDash([]); g.lineWidth=1;
+  g.textAlign='left'; g.fillStyle=css('--accent'); g.font='600 12px "Source Sans 3",sans-serif'; g.fillText('media',24,y0-media*esc-6);
+  const p=GR.a[GR.m]**2, opt=Math.round(Math.PI/4*Math.sqrt(N));
+  $('#grTxt').textContent=`Paso ${GR.paso} · probabilidad de medir la clave correcta: ${fmt(p*100,1)} % (al azar: ${fmt(100/N,1)} %). Óptimo: ${opt} paso(s); un PC necesita de media ${N/2} intentos.`+(GR.med!=null?(GR.med===GR.m?' Medida: ¡acierto!':' Medida: fallo, hay que repetir.'):''); }
+$('#grPaso').addEventListener('click',()=>{ GR.a=groverPaso(GR.a,GR.m); GR.paso++; GR.med=null; grDraw(); });
+$('#grRes').addEventListener('click',grReset); $('#grN').addEventListener('change',grReset);
+$('#grMed').addEventListener('click',()=>{ GR.med=muestrear(GR.a.map(v=>v*v),1).indexOf(1); grDraw(); });
+
+/* ── widget traductor QUBO → Ising → Pauli ── */
+const num=v=>fmt(v,Number.isInteger(v)?0:(Number.isInteger(v*2)?1:2));
+const termino=(c,t,primero)=>{ if(Math.abs(c)<1e-12) return ''; const s=c<0?' − ':(primero?'':' + '); return (primero&&c<0?'−':s)+(Math.abs(c)===1&&t?'':num(Math.abs(c))+(t?'·':''))+t; };
+const suma=ts=>{ let out='', primero=true; ts.forEach(([c,t])=>{ const s=termino(c,t,primero); if(s){ out+=s; primero=false; } }); return out||'0'; };
+function trDraw(){ const [a,b,c,d]=['#trA','#trB','#trC','#trD'].map(s=>+$(s).value||0), I=isingDeQubo(a,b,c,d);
+  $('#trQubo').textContent='H = '+suma([[c,'xA·xB'],[a,'xA'],[b,'xB'],[d,'']]);
+  $('#trIsing').textContent='H = '+suma([[I.J,'zA·zB'],[I.hA,'zA'],[I.hB,'zB'],[I.k,'']]);
+  $('#trPauli').textContent='H_C = '+suma([[I.J,'ZZ'],[I.hA,'IZ'],[I.hB,'ZI']])+'   (constante '+num(I.k)+')   ·   mezclador H_M = XI + IX';
+  const g=[]; if(I.J) g.push(`RZZ(${num(2*I.J)}γ)`); if(I.hA) g.push(`RZ(${num(2*I.hA)}γ) en A`); if(I.hB) g.push(`RZ(${num(2*I.hB)}γ) en B`);
+  $('#trCirc').textContent='H, H → '+(g.length?g.join(', '):'(sin puertas de coste)')+' → RX(2β), RX(2β) → medir';
+  const filas=[0,1,2,3].map(k=>{ const xA=k&1, xB=k>>1&1, eq=a*xA+b*xB+c*xA*xB+d; return {k,xA,xB,eq,ei:eIsing(I,k)}; });
+  const min=Math.min(...filas.map(f=>f.eq));
+  $('#trTabla').innerHTML='<tr><th>xA xB</th><th>zA zB</th><th>H QUBO</th><th>H Ising</th><th>IBM mide</th></tr>'+filas.map(f=>
+    `<tr${Math.abs(f.eq-min)<1e-9?' class="best"':''}><td>${f.xA} ${f.xB}</td><td>${f.xA?'−1':'+1'} ${f.xB?'−1':'+1'}</td><td>${num(f.eq)}</td><td>${num(f.ei)}</td><td class="bits">${cadena2(f.k)}</td></tr>`).join('');
+  const ok=filas.every(f=>Math.abs(f.eq-f.ei)<1e-9), gan=filas.filter(f=>Math.abs(f.eq-min)<1e-9).map(f=>cadena2(f.k));
+  $('#trTxt').textContent=(ok?'✔ Las 4 energías coinciden en QUBO e Ising. ':'')+'Menor energía: '+gan.map(s=>`'${s}'`).join(' y ')+` (A = bit de la derecha).`; }
+['#trA','#trB','#trC','#trD'].forEach(s=>$(s).addEventListener('input',trDraw));
+$$('[data-tr]').forEach(bt=>bt.addEventListener('click',()=>{ const v=bt.dataset.tr.split(','); ['#trA','#trB','#trC','#trD'].forEach((s,i)=>$(s).value=v[i]); trDraw(); }));
+
+/* ── widget circuitos de 2 qubits ── */
+const CIR_N=6, CIR_OP=[['','—'],['H0','H en q0'],['H1','H en q1'],['X0','X en q0'],['X1','X en q1'],['Z0','Z en q0'],['Z1','Z en q1'],['CX01','CNOT q0→q1'],['CX10','CNOT q1→q0'],['CZ','CZ']];
+$('#cirSel').innerHTML=[...Array(CIR_N)].map((_,i)=>`<label for="cir${i}">${i+1}<select id="cir${i}" data-cs>${CIR_OP.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`).join('');
+const cirPasos=()=>[...Array(CIR_N)].map((_,i)=>$('#cir'+i).value);
+const camp=a=>{ const r=Math.abs(a.re)<1e-9?0:a.re, i=Math.abs(a.im)<1e-9?0:a.im; if(!r&&!i) return '0'; return i?(r?`${fmt(r,2)} ${i<0?'−':'+'} ${fmt(Math.abs(i),2)}i`:`${fmt(i,2)}i`):fmt(r,2); };
+function cirDraw(){ const pasos=cirPasos(), psi=ejecutarCircuito(pasos), p=psi.map(abs2), sv=$('#cirSvg'), Y=[40,95], X=i=>70+i*72;
+  let s=`<g stroke="var(--muted)" stroke-width="2"><line x1="40" y1="${Y[0]}" x2="540" y2="${Y[0]}"/><line x1="40" y1="${Y[1]}" x2="540" y2="${Y[1]}"/></g>`+
+    `<g font-family="JetBrains Mono,monospace" font-size="15" fill="var(--ink)"><text x="8" y="${Y[0]+5}">q0</text><text x="8" y="${Y[1]+5}">q1</text></g>`;
+  pasos.forEach((op,i)=>{ if(!op) return; const x=X(i);
+    if(op==='CZ') s+=`<line x1="${x}" y1="${Y[0]}" x2="${x}" y2="${Y[1]}" stroke="var(--indigo)" stroke-width="3"/><circle cx="${x}" cy="${Y[0]}" r="7" fill="var(--indigo)"/><circle cx="${x}" cy="${Y[1]}" r="7" fill="var(--indigo)"/>`;
+    else if(op.startsWith('CX')){ const c=Y[+op[2]], t=Y[+op[3]]; s+=`<line x1="${x}" y1="${c}" x2="${x}" y2="${t}" stroke="var(--indigo)" stroke-width="3"/><circle cx="${x}" cy="${c}" r="7" fill="var(--indigo)"/><circle cx="${x}" cy="${t}" r="14" fill="var(--surface)" stroke="var(--indigo)" stroke-width="3"/><line x1="${x-14}" y1="${t}" x2="${x+14}" y2="${t}" stroke="var(--indigo)" stroke-width="3"/><line x1="${x}" y1="${t-14}" x2="${x}" y2="${t+14}" stroke="var(--indigo)" stroke-width="3"/>`; }
+    else { const y=Y[+op[1]]; s+=`<rect x="${x-18}" y="${y-18}" width="36" height="36" rx="6" fill="${op[0]==='H'?'var(--accent)':op[0]==='X'?'var(--indigo)':'var(--ok)'}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#fff">${op[0]}</text>`; } });
+  Y.forEach(y=>{ s+=`<rect x="512" y="${y-15}" width="30" height="30" rx="5" fill="var(--surface)" stroke="var(--ink)"/><text x="527" y="${y+5}" text-anchor="middle" font-size="13" font-family="Archivo,sans-serif" fill="var(--ink)">M</text>`; });
+  sv.innerHTML=s;
+  $('#cirTabla').innerHTML='<tr><th>Cadena (q1 q0)</th><th>Amplitud</th><th>Probabilidad</th><th style="width:40%"></th></tr>'+[0,1,2,3].map(k=>
+    `<tr><td class="bits">${cadena2(k)}</td><td class="bits">${camp(psi[k])}</td><td>${fmt(p[k]*100,1)} %</td><td><div class="bar" style="grid-template-columns:1fr"><span class="t"><i style="width:${p[k]*100}%;background:var(--indigo)"></i></span></div></td></tr>`).join('');
+  const sal=[0,1,2,3].filter(k=>p[k]>1e-9).map(cadena2), d=cmul(psi[0],psi[3]), e=cmul(psi[1],psi[2]), ent=abs2(Cx(d.re-e.re,d.im-e.im))>1e-12;  // separable si a00·a11 = a01·a10
+  $('#cirTxt').textContent=sal.length===1?`Resultado seguro: siempre sale ${sal[0]}.`:`Puede salir ${sal.join(', ')}.`+(ent&&sal.length>1?' Los qubits están entrelazados: el resultado de uno depende del otro.':'');
+  $('#cirShots').textContent=''; }
+$$('[data-cs]').forEach(e=>e.addEventListener('change',cirDraw));
+$$('[data-cir]').forEach(bt=>bt.addEventListener('click',()=>{ const v=bt.dataset.cir?bt.dataset.cir.split(','):[]; for(let i=0;i<CIR_N;i++) $('#cir'+i).value=v[i]||''; cirDraw(); }));
+$('#cirMedir').addEventListener('click',()=>{ const p=ejecutarCircuito(cirPasos()).map(abs2), n=muestrear(p,1000);
+  $('#cirShots').textContent=[0,1,2,3].filter(k=>n[k]).map(k=>`${cadena2(k)}: ${n[k]}`).join(' · '); });
+
+/* ── widget QAOA del A/B ── */
+const QA={I:isingDeQubo(-7,-6,8,4), traza:[], mapa:null};
+const qaE=(g,b)=>{ const p=qaoa2(QA.I,g,b).map(abs2); return {p, E:p.reduce((s,v,k)=>s+v*eIsing(QA.I,k),0)}; };
+const VIR=[[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]];
+const viridis=t=>{ t=Math.max(0,Math.min(1,t))*4; const i=Math.min(3,Math.floor(t)), f=t-i, a=VIR[i], b=VIR[i+1]; return `rgb(${a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')})`; };
+const QG=[0,2*Math.PI], QB=[-Math.PI/2,Math.PI/2];
+function qaMapa(){ const c=$('#qaMap'), W=c.width, Hh=c.height, NG=90, NB=60, img=document.createElement('canvas'); img.width=NG; img.height=NB; const g=img.getContext('2d');
+  const E=[]; for(let j=0;j<NB;j++) for(let i=0;i<NG;i++) E.push(qaE(QG[0]+(i+.5)/NG*(QG[1]-QG[0]),QB[1]-(j+.5)/NB*(QB[1]-QB[0])).E);
+  const lo=Math.min(...E), hi=Math.max(...E); E.forEach((e,n)=>{ g.fillStyle=viridis((hi-e)/(hi-lo)); g.fillRect(n%NG,Math.floor(n/NG),1,1); }); QA.mapa=img; }
+const qaXY=(g,b)=>{ const c=$('#qaMap'); return [40+(g-QG[0])/(QG[1]-QG[0])*(c.width-50), 10+(QB[1]-b)/(QB[1]-QB[0])*(c.height-40)]; };
+function qaDraw(){ const g=+$('#qaG').value, b=+$('#qaB').value, {p,E}=qaE(g,b); $('#qaGv').textContent=fmt(g,2); $('#qaBv').textContent=fmt(b,2);
+  const nom={'00':'ninguno','01':'solo A','10':'solo B','11':'A y B'};
+  $('#qaBars').innerHTML=[1,2,3,0].map(k=>`<div class="bar" style="grid-template-columns:110px 1fr 64px"><span class="bits"><b>${cadena2(k)}</b> ${nom[cadena2(k)]}</span><span class="t"><i style="width:${p[k]*100}%;background:${k===1?css('--ok'):css('--indigo')}"></i></span><span class="stat">${fmt(p[k]*100,1)} %</span></div>`).join('');
+  $('#qaTxt').textContent=`'01' (proyecto A) sale el ${fmt(p[1]*100,1)} % de las veces (al azar 25 %). Energía media ⟨H⟩ = ${fmt(E,2)} (mínimo posible −3).`;
+  const c=$('#qaMap'), x=c.getContext('2d'), W=c.width, Hh=c.height; if(!QA.mapa) qaMapa(); x.clearRect(0,0,W,Hh); x.imageSmoothingEnabled=true; x.drawImage(QA.mapa,40,10,W-50,Hh-40);
+  x.fillStyle=css('--muted'); x.font='600 12px "Source Sans 3",sans-serif'; x.textAlign='center'; ['0','π/2','π','3π/2','2π'].forEach((t,i)=>x.fillText(t,40+i/4*(W-50),Hh-14)); x.fillText('γ',W/2+20,Hh-1);
+  x.textAlign='right'; [['π/2',QB[1]],['0',0],['−π/2',QB[0]]].forEach(([t,v])=>x.fillText(t,34,qaXY(0,v)[1]+4)); x.save(); x.translate(10,Hh/2); x.rotate(-Math.PI/2); x.textAlign='center'; x.fillText('β',0,0); x.restore();
+  if(QA.traza.length){ x.strokeStyle='#fff'; x.lineWidth=2; x.beginPath(); QA.traza.forEach(([tg,tb],i)=>{ const [px,py]=qaXY(tg,tb); i?x.lineTo(px,py):x.moveTo(px,py); }); x.stroke(); }
+  const [px,py]=qaXY(g,b); x.beginPath(); x.arc(px,py,8,0,7); x.fillStyle=css('--bad'); x.fill(); x.strokeStyle='#fff'; x.lineWidth=2; x.stroke(); }
+['#qaG','#qaB'].forEach(s=>$(s).addEventListener('input',()=>{ QA.traza=[]; qaDraw(); }));
+$('#qaMap').addEventListener('click',e=>{ const c=$('#qaMap'), r=c.getBoundingClientRect(), mx=(e.clientX-r.left)*c.width/r.width, my=(e.clientY-r.top)*c.height/r.height;
+  $('#qaG').value=QG[0]+(mx-40)/(c.width-50)*(QG[1]-QG[0]); $('#qaB').value=QB[1]-(my-10)/(c.height-40)*(QB[1]-QB[0]); QA.traza=[]; qaDraw(); });
+$('#qaAzar').addEventListener('click',()=>{ $('#qaG').value=Math.random()*QG[1]; $('#qaB').value=QB[0]+Math.random()*(QB[1]-QB[0]); QA.traza=[]; qaDraw(); });
+$('#qaShots').addEventListener('click',()=>{ const n=muestrear(qaE(+$('#qaG').value,+$('#qaB').value).p,1000); $('#qaLog').textContent='1000 shots → '+[1,2,3,0].map(k=>`${cadena2(k)}: ${n[k]}`).join(' · ')+'. Se elige la cadena de menor energía que haya salido.'; });
+let qaTimer=null;
+$('#qaOpt').addEventListener('click',()=>{ clearInterval(qaTimer); let g=+$('#qaG').value, b=+$('#qaB').value, paso=0.4, ronda=0, E=qaE(g,b).E; QA.traza=[[g,b]];
+  // búsqueda por patrones: el clásico prueba 4 vecinos; si ninguno mejora, reduce el paso
+  qaTimer=setInterval(()=>{ ronda++; let mejor=null;
+    for(const [dg,db] of [[paso,0],[-paso,0],[0,paso],[0,-paso]]){ const ng=Math.min(QG[1],Math.max(QG[0],g+dg)), nb=Math.min(QB[1],Math.max(QB[0],b+db)), ne=qaE(ng,nb).E; if(ne<E-1e-6&&(!mejor||ne<mejor[2])) mejor=[ng,nb,ne]; }
+    if(mejor){ [g,b,E]=mejor; QA.traza.push([g,b]); } else paso/=2;
+    $('#qaG').value=g; $('#qaB').value=b; qaDraw();
+    $('#qaLog').textContent=`Ronda ${ronda}: el clásico propone γ = ${fmt(g,2)}, β = ${fmt(b,2)} → el cuántico mide ⟨H⟩ = ${fmt(E,3)}`;
+    if(paso<0.005||ronda>80){ clearInterval(qaTimer); $('#qaLog').textContent+=' · Fin: ya no mejora.'; } }, RM?0:120); });
+
+/* ── widget cuota ── */
+function cuDraw(){ const s=+$('#cuS').value, j=+$('#cuJ').value, q=Math.max(1,+$('#cuQ').value||10)*60, t=j*(2+s*0.0003), pct=t/q*100;
+  $('#cuSv').textContent=s.toLocaleString('es-ES'); $('#cuJv').textContent=j;
+  $('#cuBar').style.width=Math.min(100,pct)+'%'; $('#cuBar').style.background=pct<50?css('--ok'):pct<100?css('--warn'):css('--bad'); $('#cuPct').textContent=fmt(pct,1)+' %';
+  $('#cuTxt').textContent=`≈ ${fmt(t,1)} s de QPU (${fmt(2+s*0.0003,1)} s por trabajo). Con tu cuota caben unos ${Math.floor(q/(2+s*0.0003))} trabajos como este al mes.`+(pct>100?' ¡Te pasas de la cuota!':''); }
+['#cuS','#cuJ','#cuQ'].forEach(s=>$(s).addEventListener('input',cuDraw));
+
 /* ── glosario ── */
 const GL=[
 ['Fundamentos','Computación cuántica','Paradigma que usa superposición, entrelazamiento e interferencia para resolver ciertos problemas inabordables para un ordenador clásico.'],
@@ -2254,7 +3281,7 @@ const GL=[
 ['Fundamentos','Túnel cuántico','Atravesar una barrera de energía sin superarla. Ayuda a salir de mínimos locales.'],
 ['Fundamentos','Qubit físico / lógico','Físico: el del chip, con errores. Lógico: fiable, hecho con varios físicos y corrección de errores.'],
 ['Fundamentos','NISQ','Noisy Intermediate-Scale Quantum: la era actual, con ruido y tamaño medio.'],
-['Fundamentos','Ventaja cuántica','Resolver un problema mejor, más rápido o más barato que cualquier método clásico conocido.'],
+['Fundamentos','Ventaja cuántica','Resolver un problema mejor, más rápido o más barato que cualquier método clásico conocido. En 2026 hay anuncios en tareas de laboratorio, pero no en problemas útiles como la optimización.'],
 ['Fundamentos','QPU','Quantum Processing Unit: procesador cuántico.'],
 ['Fundamentos','Shot','Una ejecución + medida del circuito. Se hacen miles para obtener las probabilidades.'],
 ['Fundamentos','Puerta cuántica','Operación sobre uno o dos qubits (H, X, CNOT…). Las de 2 qubits son las que más fallan.'],
@@ -2276,10 +3303,11 @@ const GL=[
 ['Annealing','Iteraciones','Pasos de búsqueda dentro de una ejecución.'],
 ['Annealing','Runs','Ejecuciones independientes del solver sobre el mismo problema.'],
 ['Annealing','Frecuencia','Runs que acabaron en la misma solución.'],
+['Annealing','Offset dinámico','Truco del Digital Annealer: si ningún cambio de bit se acepta, sube la energía de referencia para escapar del valle.'],
+['Annealing','Parallel tempering','Varias réplicas del problema a distinta temperatura que se intercambian: unas exploran y otras afinan.'],
 ['Annealing','Híbrido','CPU clásica + QPU trabajando juntas en bucle.'],
 ['Annealing','QAOA / VQE','Algoritmos híbridos de puertas para optimización (QAOA) y química (VQE).'],
 ['QUBO','QUBO','Quadratic Unconstrained Binary Optimization: minimizar una función cuadrática de variables binarias.'],
-['QUBO','Modelo Ising','Equivalente a QUBO con variables {−1, +1}.'],
 ['QUBO','Variable binaria','Decisión SÍ/NO (0 o 1). Cumple x² = x.'],
 ['QUBO','Función objetivo','Lo que se optimiza: coste, distancia, −beneficio…'],
 ['QUBO','Penalización','P·(restricción)²: suma energía a las soluciones que incumplen.'],
@@ -2292,10 +3320,47 @@ const GL=[
 ['QUBO','Factible','Solución que cumple todas las restricciones (penalización 0).'],
 ['Software','DADK','Digital Annealer Development Kit: librería Python de Fujitsu.'],
 ['Software','BinPol / Term','Clases de DADK para polinomios binarios y monomios.'],
+['Ciberseguridad','Diffie-Hellman','Método con el que dos equipos acuerdan una clave secreta sin enviarla (TLS, VPN, SSH). El algoritmo de Shor lo rompe.'],
+['Ciberseguridad','QKD','Quantum Key Distribution: acordar una clave con fotones. La seguridad la dan las leyes físicas: espiar introduce errores detectables.'],
+['Ciberseguridad','BB84','Primer protocolo de QKD (1984): bits en dos bases al azar; si un espía mide y reenvía, aparece ≈ 25 % de errores.'],
+['Ciberseguridad','No clonación','Teorema cuántico: no se puede copiar un qubit desconocido. Impide que un espía se quede con una copia de la clave.'],
+['Ciberseguridad','Retículo (lattice)','Problema matemático en el que se basan ML-KEM y ML-DSA. En diciembre de 2026 una IA encontró un ataque teórico nuevo, todavía muy lejos de ser práctico.'],
+['Ciberseguridad','Cripto-agilidad','Diseñar los sistemas para poder cambiar de algoritmo criptográfico sin rehacerlos. Se combina con esquemas híbridos (X25519 + ML-KEM).'],
+['Ciberseguridad','PQC','Criptografía post-cuántica: algoritmos clásicos que resisten a los ordenadores cuánticos. Se instala por software.'],
+['Ciberseguridad','ML-KEM / ML-DSA','Estándares PQC del NIST (2024): ML-KEM sustituye a Diffie-Hellman para acordar claves; ML-DSA, a RSA/ECDSA para firmar.'],
+['Ciberseguridad','Guarda ahora, descifra después','Grabar hoy tráfico cifrado para descifrarlo cuando haya ordenadores cuánticos. Motivo para migrar ya a PQC.'],
+['QUBO','Modelo Ising','Equivalente a QUBO con variables z = +1/−1. Se pasa de uno a otro con x = (1 − z)/2.'],
+['IBM','Operador de Pauli','Z (vale +1 si el qubit da 0 y −1 si da 1) y X (mezclador). El QUBO traducido es una suma de Z y Z·Z.'],
+['IBM','Puerta H','Hadamard: «lanza la moneda» (50 % 0, 50 % 1). Dos seguidas se anulan: interferencia.'],
+['IBM','CNOT / CZ','Puertas de 2 qubits. CNOT invierte el segundo si el primero es 1; CZ es la nativa del chip Heron.'],
+['IBM','RZ / RZZ / RX','Giros: RZ y RZZ forman el bloque de coste de QAOA (vienen de Z y Z·Z); RX es el mezclador.'],
+['IBM','Estado de Bell','(|00⟩ + |11⟩)/√2: dos qubits entrelazados que al medir dan siempre lo mismo.'],
+['IBM','γ y β','Los dos ángulos («ruedas») de cada capa de QAOA: γ para el coste y β para el mezclador.'],
+['IBM','Bucle híbrido','El ordenador clásico elige γ y β, el cuántico ejecuta y mide, y se repite hasta que no mejora.'],
+['IBM','Transpilar','Traducir el circuito a las puertas nativas del chip (CZ, RZ, SX, X) y a sus qubits vecinos, añadiendo SWAP.'],
+['IBM','SWAP','Intercambio de dos qubits para acercarlos en el chip. Cuesta 3 puertas CZ: más ruido.'],
+['IBM','Heavy-hex','Forma de conectar los qubits en los chips de IBM: cada uno con 2 o 3 vecinos.'],
+['IBM','Plan Open','Plan gratuito de IBM Quantum con una cuota mensual de tiempo de QPU.'],
+['IBM','CRN / API key','CRN: identificador de tu instancia. API key: la clave secreta para usarla. Van en .env y nunca a GitHub.'],
+['IBM','Job y cola','Trabajo enviado a una QPU; espera turno en la cola. Solo se cobra el tiempo de ejecución.'],
+['Fundamentos','Amplificación (Grover)','Cada paso de Grover sube la amplitud de la respuesta buena reflejando respecto a la media.'],
 ['Software','QUBOSolverCPU','Solver de DADK que emula el Digital Annealer en la CPU.'],
+['Software','QUBOSolverDAv4','Solver de DADK que envía el QUBO al Digital Annealer real (4ª generación); se controla con time_limit_sec.'],
+['Software','Slurm','Gestor de colas de un clúster: sbatch envía un trabajo, squeue muestra la cola y scancel lo cancela.'],
 ['Software','Ocean SDK','Librerías Python de D-Wave: dimod, dwave-samplers, dwave-system…'],
 ['Software','dimod','Librería de D-Wave para definir modelos BQM, QUBO, Ising y CQM.'],
 ['Software','BQM / CQM','Binary Quadratic Model / Constrained Quadratic Model (restricciones explícitas).'],
+['Annealing','Cadena (chain)','Grupo de qubits de D-Wave que representan una sola variable. Si sus qubits no coinciden, la cadena «se rompe» y la respuesta no sirve (simulador 3.8b).'],
+['QUBO','Max-Cut','Repartir los nodos de una red en dos grupos cortando el máximo de enlaces. Problema de prueba del curso en D-Wave e IBM.'],
+['IBM','Mitigación de errores','Técnicas que corrigen en parte, por software, los errores de un ordenador cuántico real (por ejemplo, de lectura). No es corrección de errores completa.'],
+['IBM','Error de lectura','Al medir, el chip lee a veces un 0 como 1 o al revés (≈ 1 %).'],
+['IBM','FakeFez','Copia local de un chip Heron de IBM con su modelo de ruido: permite simular «como en el real» sin gastar cuota.'],
+['Software','dimod.Binary','Variable binaria simbólica: se suma, multiplica y eleva al cuadrado como en papel.'],
+['Software','ExactSolver','Fuerza bruta de dimod: prueba las 2ⁿ combinaciones. Solo para problemas pequeños.'],
+['Software','SimulatedAnnealingSampler','Recocido simulado de dwave-samplers: num_reads runs de num_sweeps iteraciones.'],
+['Software','QAOA','Quantum Approximate Optimization Algorithm: capas de coste + mezclador cuyos ángulos ajusta un ordenador clásico.'],
+['Software','SamplerV2 (Qiskit)','Mide un circuito y devuelve cuántas veces salió cada cadena de bits (conteos).'],
+['Software','qubo_a_pauli()','Función del curso (practicas/ibm/comun/qubo.py) que traduce un QUBO de dimod a operadores de Pauli para IBM.'],
 ['Software','Sampler','Objeto que resuelve un modelo: ExactSolver, SimulatedAnnealingSampler, DWaveSampler…'],
 ['Software','SampleSet','Resultado de un sampler: soluciones, energías y apariciones.'],
 ['Software','Jupyter Notebook','Cuaderno (.ipynb) que mezcla código, texto, fórmulas y resultados.'],
@@ -2308,9 +3373,146 @@ function glDraw(){ const q=$('#glQ').value.trim().toLowerCase(); const L=GL.filt
   $('#glList').innerHTML=L.map(([c,t,d])=>`<div class="card"><small>${c}</small><b>${t}</b><p style="margin:.2em 0 0">${d}</p></div>`).join('')||'<p>No hay términos con esa búsqueda.</p>'; }
 $('#glQ').addEventListener('input',glDraw);
 
+
+/* ══ F4b: más simuladores ══ */
+/* ── 1.10 túnel: saltar o atravesar ── */
+const TU={xa:0.24,xb:0.77,pos:null,dash:false,anim:null};
+function tuE(x){ const sg=0.012+0.008*+$('#tuW').value, g=(c,w)=>Math.exp(-((x-c)**2)/(2*w*w)); return 1.2*g(0.5,sg)-0.45*g(0.24,0.08)-1.1*g(0.77,0.09)+1.2*(2*x-1)**4; }
+function tuProb(){ const T=0.05+(+$('#tuT').value)/100, w=+$('#tuW').value; return {T,w,pt:Math.exp(-(tuE(0.5)-tuE(TU.xa))/T),pq:Math.exp(-0.5*w)}; }
+function tuDraw(){ const c=$('#tuC'), g=c.getContext('2d'), W=c.width, H=c.height, xs=[...Array(300)].map((_,i)=>i/299), es=xs.map(tuE); g.clearRect(0,0,W,H);
+  const mn=Math.min(...es), mx=Math.max(...es), X=x=>20+x*(W-40), Y=e=>H-34-(e-mn)/(mx-mn)*(H-84);
+  g.beginPath(); g.moveTo(X(0),H); xs.forEach((x,i)=>g.lineTo(X(x),Y(es[i]))); g.lineTo(X(1),H); g.closePath(); g.fillStyle=css('--indigo-soft'); g.fill();
+  g.beginPath(); xs.forEach((x,i)=>i?g.lineTo(X(x),Y(es[i])):g.moveTo(X(x),Y(es[i]))); g.strokeStyle=css('--ink'); g.lineWidth=3; g.stroke();
+  g.font='600 15px "Source Sans 3",sans-serif'; g.textAlign='center';
+  g.fillStyle=css('--muted'); g.fillText('valle poco profundo (mínimo local)',X(TU.xa),H-10); g.fillText('barrera',X(0.5),Y(tuE(0.5))-12);
+  g.fillStyle=css('--ok'); g.fillText('valle profundo (mínimo global)',X(TU.xb),H-10);
+  const p=TU.pos||[TU.xa,tuE(TU.xa)], dentro=tuE(p[0])>p[1]+0.01;
+  if(TU.dash){ g.setLineDash([7,6]); g.beginPath(); g.moveTo(X(TU.xa),Y(tuE(TU.xa))-12); g.lineTo(X(p[0]),Y(p[1])-12); g.strokeStyle=css('--indigo'); g.lineWidth=2; g.stroke(); g.setLineDash([]); }
+  g.beginPath(); g.arc(X(p[0]),Y(p[1])-12,11,0,7); g.fillStyle=css('--accent'); g.globalAlpha=dentro?.5:1; g.fill(); g.globalAlpha=1;
+  const q=tuProb(); $('#tuTv').textContent=fmt(q.T,2); $('#tuWv').textContent=q.w;
+  $('#tuProb').textContent=`Por intento: salto ${fmt(q.pt*100,1)} % · túnel ${fmt(q.pq*100,1)} %`; }
+function tuMsg(t,ok){ $('#tuMsg').textContent=t; $('#tuMsg').style.color=ok?css('--ok'):css('--bad'); }
+function tuGo(tunel){ cancelAnimationFrame(TU.anim); const q=tuProb(), ok=Math.random()<(tunel?q.pq:q.pt), xa=TU.xa, ea=tuE(xa), N=70; let xr=xa;
+  if(!ok){ if(tunel) while(tuE(xr)<ea+0.2&&xr<0.5) xr+=0.002; else xr=xa+(0.5-xa)*(0.45+0.45*Math.random()); }
+  const pt=t=>{ if(ok){ const x=xa+(TU.xb-xa)*t; return [x, tunel&&!(x>0.5&&tuE(x)<ea)?ea:tuE(x)]; } const x=xa+(xr-xa)*Math.sin(Math.PI*t); return [x,tuE(x)]; };
+  let k=0; TU.dash=tunel&&ok; $('#tuMsg').textContent='';
+  (function fr(){ TU.pos=pt(k/N); tuDraw(); if(++k<=N&&!RM) TU.anim=requestAnimationFrame(fr);
+    else { TU.pos=pt(1); TU.dash=false; tuDraw();
+      tuMsg(tunel?(ok?'✓ La atravesó sin subirla: efecto túnel.':'✗ Rebotó contra la barrera. Inténtalo otra vez.'):(ok?'✓ Tenía energía para pasar por encima.':'✗ Le faltó energía: vuelve al valle.'),ok); } })(); }
+$('#tuSalto').addEventListener('click',()=>tuGo(false)); $('#tuTunel').addEventListener('click',()=>tuGo(true));
+$('#tu20').addEventListener('click',()=>{ const q=tuProb(); let a=0,b=0; for(let i=0;i<20;i++){ if(Math.random()<q.pt) a++; if(Math.random()<q.pq) b++; }
+  TU.pos=null; tuDraw(); tuMsg(`20 intentos → salto térmico: ${a} · túnel: ${b}`,a+b>0); });
+['#tuT','#tuW'].forEach(i=>$(i).addEventListener('input',()=>{ cancelAnimationFrame(TU.anim); TU.pos=null; TU.dash=false; $('#tuMsg').textContent=''; tuDraw(); }));
+
+/* ── 3.8b cadenas de qubits ── */
+const EM={z:null, J:s=>[[1,2,1],[0,3,1],[2,3,1],[0,1,-s]]};   // E = Σ w·zp·zq ; q0-q1 es la cadena de A
+function emMuestra(s){ const J=EM.J(s), z=[0,1,2,3].map(()=>Math.random()<.5?1:-1), a=(0.05/3)**(1/100); let T=3;
+  for(let k=0;k<100;k++){ for(let i=0;i<4;i++){ let f=0; J.forEach(([p,q,w])=>{ if(p===i) f+=w*z[q]; if(q===i) f+=w*z[p]; }); const d=-2*z[i]*f; if(d<=0||Math.random()<Math.exp(-d/T)) z[i]=-z[i]; } T*=a; }
+  return z; }
+function emDraw(){ $('#emSv').textContent=fmt(+$('#emS').value,1); const z=EM.z, roto=z&&z[0]!==z[1];
+  const col=v=>!z?'var(--muted)':v>0?'var(--indigo)':'var(--accent)', T='font-family="Source Sans 3,sans-serif"';
+  const n=(x,y,v,t,sub)=>`<circle cx="${x}" cy="${y}" r="22" fill="${col(v)}"/><text x="${x}" y="${y+6}" text-anchor="middle" fill="#fff" font-weight="700" font-size="17" ${T}>${t}</text>`+(sub?`<text x="${x}" y="${y+40}" text-anchor="middle" font-size="13" fill="var(--muted)" ${T}>${sub}</text>`:'');
+  const l=(a,b,c,w,d)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}"${d?' stroke-dasharray="7 5"':''}/>`;
+  const A=[90,60],B=[35,170],C=[145,170], q=[[300,60],[460,60],[460,170],[300,170]];
+  $('#emSvg').innerHTML=`<text x="90" y="22" text-anchor="middle" font-size="14" fill="var(--muted)" ${T}>Problema: todos unidos</text><text x="380" y="22" text-anchor="middle" font-size="14" fill="var(--muted)" ${T}>Chip: cada qubit, 2 vecinos</text>`
+    +l(A,B,'var(--line)',3)+l(A,C,'var(--line)',3)+l(B,C,'var(--line)',3)+l(q[1],q[2],'var(--line)',3)+l(q[2],q[3],'var(--line)',3)+l(q[3],q[0],'var(--line)',3)
+    +l(q[0],q[1],roto?'var(--bad)':'var(--ok)',roto?4:9,roto)+`<text x="380" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="${roto?'var(--bad)':'var(--ok)'}" ${T}>${roto?'cadena rota':'cadena de A'}</text>`
+    +n(...A,roto?0:z&&z[0],'A')+n(...B,z&&z[2],'B')+n(...C,z&&z[3],'C')
+    +n(...q[0],z&&z[0],'A','q0')+n(...q[1],z&&z[1],'A','q1')+n(...q[2],z&&z[2],'B','q2')+n(...q[3],z&&z[3],'C','q3')
+    +`<text x="260" y="232" text-anchor="middle" font-size="13" fill="var(--muted)" ${T}>${z?'Última muestra · azul y naranja = los dos grupos':'Pulsa «Muestrear»'}</text>`; }
+$('#emRun').addEventListener('click',()=>{ const s=+$('#emS').value; let rotas=0, buenas=0, z;
+  for(let k=0;k<100;k++){ z=emMuestra(s); if(z[0]!==z[1]) rotas++; else if((z[0]!==z[2])+(z[0]!==z[3])+(z[2]!==z[3])===2) buenas++; }
+  EM.z=z; emDraw(); $('#emTxt').textContent=`${rotas} de 100 muestras con la cadena rota (q0 ≠ q1): no sirven. Válidas y con el corte máximo (2): ${buenas}.`;
+  $('#emTxt').style.color=rotas>50?css('--bad'):rotas>5?css('--warn'):css('--ok'); });
+$('#emS').addEventListener('input',()=>{ EM.z=null; $('#emTxt').textContent=''; emDraw(); });
+
+/* ── 4.5b penalización P ── */
+function ppDraw(){ const P=+$('#ppP').value; $('#ppPv').textContent=fmt(P,1); const nom=['ninguno','solo A','solo B','A y B'];
+  const F=[[0,0],[1,0],[0,1],[1,1]].map(([a,b])=>({a,b,h:-3*a-2*b+P*(a+b-1)**2,ok:a+b===1,n:nom[a+2*b]}));
+  const hs=F.map(f=>f.h), mn=Math.min(...hs), mx=Math.max(...hs), gana=F.filter(f=>f.h===mn);
+  $('#ppTab').innerHTML='<tr><th>xA xB</th><th>Qué significa</th><th class="c">H</th><th class="c">¿Solo uno?</th></tr>'+F.map(f=>`<tr${f.h===mn?' style="background:var(--ok-soft)"':''}><td><code>${f.a} ${f.b}</code></td><td>${f.n}</td><td class="c"><b>${fmt(f.h,1)}</b></td><td class="c"><span class="pill ${f.ok?'ok':'bad'}">${f.ok?'sí':'no'}</span></td></tr>`).join('');
+  const t=$('#ppTxt');
+  if(gana.length>1){ t.textContent=`Empate entre «${gana.map(f=>f.n).join('» y «')}»: el solver puede devolver cualquiera. P está justo en el límite.`; t.style.color=css('--warn'); }
+  else if(gana[0].ok){ t.textContent=`✓ Gana «${gana[0].n}» (H = ${fmt(mn,1)}) y cumple la restricción. Diferencia útil frente a «solo B»: 1 de un rango de ${fmt(mx-mn,1)}.`; t.style.color=css('--ok'); }
+  else { t.textContent=`✗ Gana «${gana[0].n}» (H = ${fmt(mn,1)}), que no cumple «solo uno»: P es demasiado pequeño.`; t.style.color=css('--bad'); } }
+$('#ppP').addEventListener('input',ppDraw);
+
+/* ── 7.1b Digital Annealer frente a recocido ── */
+const DA={seed:1,res:null,anim:null,m:null};
+function daRng(s){ return ()=>{ s=s+0x6D2B79F5|0; let t=Math.imul(s^s>>>15,1|s); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function daProblema(seed){ const r=daRng(seed), n=48, h=[], J=[...Array(n)].map(()=>new Array(n).fill(0));
+  for(let i=0;i<n;i++){ h.push(r()*2-1); for(let j=i+1;j<n;j++) if(r()<0.25) J[i][j]=J[j][i]=r()<.5?-1:1; } return {n,h,J}; }
+function daCorrer({n,h,J}){ const S=300, a=(0.05/2)**(1/S), r=Math.random, x0=[...Array(n)].map(()=>r()<.5?1:0);
+  const E=x=>{ let e=0; for(let i=0;i<n;i++) if(x[i]){ e+=h[i]; for(let j=i+1;j<n;j++) if(x[j]) e+=J[i][j]; } return e; };
+  const dE=(x,i)=>{ let f=h[i]; for(let j=0;j<n;j++) if(j!==i&&x[j]) f+=J[i][j]; return (1-2*x[i])*f; };
+  const sa={x:[...x0],e:E(x0),rech:0,curva:[]}, da={x:[...x0],e:E(x0),off:0,curva:[]}; sa.best=da.best=sa.e; let T=2;
+  for(let k=0;k<S;k++){
+    const i=Math.floor(r()*n), d=dE(sa.x,i); if(d<=0||r()<Math.exp(-d/T)){ sa.x[i]^=1; sa.e+=d; } else sa.rech++;
+    const ds=[], ok=[]; for(let j=0;j<n;j++){ ds.push(dE(da.x,j)); const q=ds[j]-da.off; if(q<=0||r()<Math.exp(-q/T)) ok.push(j); }
+    if(ok.length){ const j=ok[Math.floor(r()*ok.length)]; da.x[j]^=1; da.e+=ds[j]; da.off=0; } else da.off+=0.3;   // offset dinámico
+    sa.best=Math.min(sa.best,sa.e); da.best=Math.min(da.best,da.e); sa.curva.push(sa.best); da.curva.push(da.best); T*=a; }
+  return {sa,da,S}; }
+function daDraw(){ const c=$('#daC'), g=c.getContext('2d'), W=c.width, H=c.height, R=DA.res; g.clearRect(0,0,W,H); if(!R) return;
+  const all=[...R.sa.curva,...R.da.curva], mn=Math.min(...all), mx=Math.max(...all), m=DA.m??R.S, X=k=>60+k/(R.S-1)*(W-90), Y=e=>30+(mx-e)/((mx-mn)||1)*(H-70);
+  g.strokeStyle=css('--line'); g.lineWidth=1; g.beginPath(); g.moveTo(60,20); g.lineTo(60,H-40); g.lineTo(W-30,H-40); g.stroke();
+  g.font='600 15px "Source Sans 3",sans-serif'; g.fillStyle=css('--muted'); g.textAlign='left'; g.fillText('energía de la mejor solución (más abajo = mejor)',70,18); g.textAlign='right'; g.fillText('pasos →',W-30,H-14);
+  [[R.sa.curva,'--accent','Recocido simulado: 1 bit por paso'],[R.da.curva,'--indigo','Digital Annealer: todos los bits a la vez']].forEach(([cv,col,lab],k)=>{
+    g.beginPath(); cv.slice(0,m).forEach((e,i)=>i?g.lineTo(X(i),Y(e)):g.moveTo(X(i),Y(e))); g.strokeStyle=css(col); g.lineWidth=3; g.stroke();
+    g.fillStyle=css(col); g.fillRect(W-370,42+k*24,14,14); g.textAlign='left'; g.fillText(lab,W-350,54+k*24); }); }
+function daRun(){ cancelAnimationFrame(DA.anim); DA.res=daCorrer(daProblema(DA.seed)); const R=DA.res; DA.m=0; $('#daTxt').textContent='';
+  (function fr(){ DA.m=Math.min(R.S,DA.m+6); daDraw(); if(DA.m<R.S&&!RM) DA.anim=requestAnimationFrame(fr); else { DA.m=null; daDraw();
+    $('#daTxt').textContent=`Tras ${R.S} pasos → recocido: ${fmt(R.sa.best,1)} (rechazó el ${Math.round(R.sa.rech/R.S*100)} % de sus pasos) · Digital Annealer: ${fmt(R.da.best,1)}`; } })(); }
+$('#daRun').addEventListener('click',daRun); $('#daNew').addEventListener('click',()=>{ DA.seed++; daRun(); });
+
+/* ── 9.3b ruido en Bell ── */
+function bnDraw(){ const e=+$('#bnE').value/100, n=+$('#bnN').value, r=+$('#bnR').value/100, ok=(1-e)**n;
+  $('#bnEv').textContent=fmt(e*100,1)+' %'; $('#bnNv').textContent=n; $('#bnRv').textContent=fmt(r*100,1)+' %';
+  const p0=[ok/2+(1-ok)/4,(1-ok)/4,(1-ok)/4,ok/2+(1-ok)/4];   // 00 01 10 11: si falla alguna puerta, sale cualquier cosa
+  const p=[0,1,2,3].map(k=>[0,1,2,3].reduce((s,j)=>{ const d=k^j; return s+p0[j]*((d&1)?r:1-r)*((d&2)?r:1-r); },0)), zz=p[0]+p[3]-p[1]-p[2];
+  $('#bnBars').innerHTML=['00','01','10','11'].map((b,k)=>`<div class="bar"><span><b>${b}</b></span><span class="t"><i style="width:${p[k]*100}%;background:${k%3?'var(--bad)':'var(--indigo)'}"></i></span><span class="stat">${fmt(p[k]*100,1)} %</span></div>`).join('');
+  $('#bnTxt').textContent=`Salen 01 o 10 el ${fmt((p[1]+p[2])*100,1)} % de las veces (ideal 0 %). ZZ = ${fmt(zz,2)} (ideal +1).`; }
+['#bnE','#bnN','#bnR'].forEach(i=>$(i).addEventListener('input',bnDraw));
+
+/* ── 10.4b Max-Cut interactivo (red5 de maxcut_qaoa.py) ── */
+const MC={E:[[0,1],[0,2],[0,4],[1,2],[2,3],[3,4]], P:[[210,50],[70,160],[190,280],[350,270],[360,120]], x:[0,0,0,0,0]};
+MC.corte=x=>MC.E.filter(([i,j])=>x[i]!==x[j]).length;
+MC.todos=[...Array(32)].map((_,k)=>[0,1,2,3,4].map(i=>k>>i&1)); MC.max=Math.max(...MC.todos.map(MC.corte)); MC.opt=MC.todos.filter(x=>MC.corte(x)===MC.max);
+function mcDraw(){ const x=MC.x, c=MC.corte(x), T='font-family="Archivo,sans-serif"';
+  $('#mcSvg').innerHTML=MC.E.map(([i,j])=>{ const cut=x[i]!==x[j]; return `<line x1="${MC.P[i][0]}" y1="${MC.P[i][1]}" x2="${MC.P[j][0]}" y2="${MC.P[j][1]}" stroke="${cut?'var(--bad)':'var(--line)'}" stroke-width="${cut?6:3}"${cut?' stroke-dasharray="10 6"':''}/>`; }).join('')
+    +MC.P.map(([px,py],i)=>`<g data-i="${i}" tabindex="0" role="button" aria-label="Nodo ${i}, grupo ${x[i]?'naranja':'azul'}" style="cursor:pointer"><circle cx="${px}" cy="${py}" r="28" fill="${x[i]?'var(--accent)':'var(--indigo)'}"/><text x="${px}" y="${py+7}" text-anchor="middle" fill="#fff" font-weight="700" font-size="20" ${T}>${i}</text></g>`).join('');
+  $('#mcTxt').textContent=`Enlaces cortados: ${c} de ${MC.E.length} · cadena IBM (q4…q0): ${[...x].reverse().join('')}`+(c===MC.max?' · ✓ ¡Corte máximo!':'');
+  $('#mcTxt').style.color=c===MC.max?css('--ok'):css('--ink'); }
+$('#mcSvg').addEventListener('click',e=>{ const g=e.target.closest('[data-i]'); if(g){ MC.x[+g.dataset.i]^=1; mcDraw(); $(`#mcSvg [data-i="${g.dataset.i}"]`).focus(); } });
+$('#mcSvg').addEventListener('keydown',e=>{ const g=e.target.closest('[data-i]'); if(g&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); MC.x[+g.dataset.i]^=1; mcDraw(); $(`#mcSvg [data-i="${g.dataset.i}"]`).focus(); } });
+$('#mcAzar').addEventListener('click',()=>{ MC.x=MC.x.map(()=>Math.random()<.5?1:0); mcDraw(); });
+$('#mcSol').addEventListener('click',()=>{ MC.x=[...MC.opt[Math.floor(Math.random()*MC.opt.length)]]; mcDraw(); });
+$('#mcInfo').textContent=`El corte máximo es ${MC.max}. Lo consiguen ${MC.opt.length} de los 32 repartos posibles.`;
+$('#mcAz').textContent=`${MC.opt.length} de 32 = ${fmt(MC.opt.length/32*100,1)} %`;
+
+/* ── 11.3 SWAP animado ── */
+const SW={m:[0,1,2,3,4],hl:null,t:null};   // m[físico] = qubit lógico
+function swDraw(){ const a=+$('#swA').value, b=+$('#swB').value; let s='<line x1="60" y1="55" x2="460" y2="55" stroke="var(--line)" stroke-width="6"/>';
+  SW.m.forEach((l,f)=>{ const x=60+f*100, on=l===a||l===b, hl=SW.hl&&SW.hl.includes(f);
+    s+=`<circle cx="${x}" cy="55" r="26" fill="${on?'var(--accent)':'var(--indigo)'}" stroke="${hl?'var(--bad)':'none'}" stroke-width="5"/><text x="${x}" y="62" text-anchor="middle" fill="#fff" font-weight="700" font-size="19" font-family="Archivo,sans-serif">q${l}</text><text x="${x}" y="112" text-anchor="middle" font-size="13" fill="var(--muted)" font-family="Source Sans 3,sans-serif">físico ${f}</text>`; });
+  $('#swSvg').innerHTML=s; }
+function swReset(){ clearTimeout(SW.t); SW.m=[0,1,2,3,4]; SW.hl=null; swDraw(); $('#swTxt').textContent='Cada qubit físico solo habla con sus vecinos. Pulsa «Transpilar».'; $('#swTxt').style.color=css('--ink'); }
+function swGo(){ swReset(); const a=+$('#swA').value, b=+$('#swB').value; if(a===b){ $('#swTxt').textContent='Elige dos qubits distintos.'; return; } let n=0;
+  const paso=()=>{ const pa=SW.m.indexOf(a), pb=SW.m.indexOf(b);
+    if(Math.abs(pa-pb)===1){ SW.hl=[pa,pb]; swDraw(); $('#swTxt').textContent=n?`${n} SWAP × 3 CZ + 2 CZ de la RZZ = ${3*n+2} puertas CZ (entre vecinos serían 2). Cada una puede fallar.`:'Ya son vecinos: la RZZ son solo 2 puertas CZ.'; $('#swTxt').style.color=n?css('--bad'):css('--ok'); return; }
+    const d=pb>pa?1:-1; [SW.m[pa],SW.m[pa+d]]=[SW.m[pa+d],SW.m[pa]]; SW.hl=[pa,pa+d]; n++; swDraw(); $('#swTxt').textContent=`SWAP ${n}: intercambia los físicos ${Math.min(pa,pa+d)} y ${Math.max(pa,pa+d)}`; SW.t=setTimeout(paso,RM?0:800); };
+  SW.t=setTimeout(paso,RM?0:300); }
+$('#swGo').addEventListener('click',swGo); ['#swA','#swB'].forEach(i=>$(i).addEventListener('change',swReset));
+
+/* ── plataforma y modo junto a cada título (unidades 3-11) ── */
+const PLAT={3:['D-Wave · Fujitsu','teoría'],4:['QUBO · común a las tres','teoría'],5:['D-Wave.dimod','simulación'],6:['D-Wave.dimod','simulación'],
+  7:['Fujitsu.DADK','solo explicación'],8:['IBM.Qiskit','simulación'],9:['IBM.Qiskit','simulación y real'],10:['IBM.QAOA','simulación y real'],11:['IBM.Runtime','ejecución real']};
+{ let u=null; $$('#main>section.slide').forEach(sl=>{ if(sl.dataset.unit) u=sl.dataset.unit;
+    const p=PLAT[u], k=sl.querySelector('.kicker'); if(p&&k) k.insertAdjacentHTML('beforeend',` <span class="plat">${p[0]} <i>· ${p[1]}</i></span>`); }); }
 /* ── arranque ── */
-function redrawAll(){ qDraw(); waveDraw(); fidDraw(); anParams(); anDraw(null); if(LAB) labQ(); }
+function redrawAll(){ qDraw(); waveDraw(); fidDraw(); anParams(); anDraw(null); if(LAB) labQ(); grDraw(); cirDraw(); qaDraw(); cuDraw(); tuDraw(); emDraw(); ppDraw(); daDraw(); bnDraw(); mcDraw(); swDraw(); }
 qDraw(); nDraw(); nTick(); waveDraw(); fidDraw(); anParams(); anDraw(null); setPreset(1); glDraw();
+grReset(); trDraw(); $('#cir0').value='H0'; $('#cir1').value='CX01'; cirDraw(); qaDraw(); cuDraw();
+tuDraw(); emDraw(); ppDraw(); DA.res=daCorrer(daProblema(DA.seed)); daDraw(); bnDraw(); mcDraw(); $('#swB').value='4'; swReset();
 if(location.hash){ const el=document.getElementById(location.hash.slice(1)); if(el) setTimeout(()=>el.scrollIntoView({block:'start'}),50); }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
 })();

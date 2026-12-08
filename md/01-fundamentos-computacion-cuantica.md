@@ -18,6 +18,8 @@ La computación cuántica es un **paradigma de computación distinto** al de la 
 
 Su ventaja **no** es ser "más rápido en todo". Es que, para algunos problemas (optimización, simulación química, criptografía…), puede encontrar la solución de una forma a la que un ordenador clásico no tiene acceso, y que a este le llevaría muchísimo tiempo.
 
+> ⚠️ **¿Ya ganan a los clásicos? Solo en tareas de laboratorio.** Se llama **ventaja cuántica** al momento en que un ordenador cuántico resuelve un problema mejor, más rápido o más barato que el mejor superordenador (**HPC**). **Estado a finales de 2026:** IBM y la Universidad de Chicago anunciaron en julio una ventaja **verificada** con 70 qubits lógicos (unos 15 minutos), y la comunidad la sigue revisando. Pero son tareas hechas a medida para ser difíciles, **no problemas útiles**. Un [rastreador público](https://quantum-advantage-tracker.github.io/) lista cada candidato y lo marca como «superado» si un algoritmo clásico lo alcanza: en **optimización** (QAOA y similares) no hay ninguno activo. En problemas reales (optimización, logística, química) **todavía no se ha demostrado**.
+
 > **Analogía: una GPU.** Un ordenador cuántico no sirve para navegar, compilar ni montar un servidor web. Es un **acelerador especializado**: el programa corre en un PC normal y solo envía al chip cuántico la parte del cálculo para la que es bueno, igual que se envían los gráficos a la tarjeta gráfica.
 
 > 🎬 Vídeo recomendado: [FÍSICA CUÁNTICA: los conceptos básicos en 25 minutos](https://youtu.be/bkUjjTwluQI)
@@ -87,6 +89,8 @@ Es la forma "visual" de representar un qubit: una **esfera de radio 1**.
 
 ![Esfera de Bloch](../img/esfera-bloch.png)
 
+🧪 **Animación:** [Qubit — esfera de Bloch](https://jc-csl.github.io/animaciones-vr/animaciones/esfera-bloch/index.html) (animación propia del módulo).
+
 🧪 **Simulador interactivo:** [Grok the Bloch Sphere](https://javafxpert.github.io/grok-bloch/) — mueve el vector y observa las probabilidades.
 
 ---
@@ -135,6 +139,10 @@ El modelo atómico antiguo (Bohr) dibujaba electrones girando en órbitas como p
 
 > **¿Por qué un simulador solo llega a unos 30 qubits?** Simular n qubits exige guardar los 2ⁿ números (16 bytes cada uno). **Cada qubit más duplica la memoria.** Por eso hace falta el hardware real.
 
+> **¿Cabe en la RAM de un superordenador?** No. Guardar los 10¹⁵ estados de 50 qubits (16 bytes cada uno) exige unos **16 PB (petabytes)**. 1 PB = 1.000 TB = **1 millón de GB**: serían 16 millones de GB, la RAM de **un millón de portátiles** de 16 GB. Los mayores superordenadores del mundo tienen menos de 10 PB de memoria en total.
+>
+> **¿Y los átomos?** 10¹⁵ aún es «poco»: solo la Tierra tiene unos 10⁵⁰ átomos. Pero con unos **270 qubits** hay más estados (2²⁷⁰ ≈ 10⁸¹) que **átomos en todo el universo observable** (≈ 10⁸⁰): ningún ordenador clásico podría ni siquiera escribirlos.
+
 ---
 
 ## 1.6 Medición y colapso
@@ -165,11 +173,46 @@ La superposición **sola no basta**. La verdadera ventaja aparece cuando el algo
 
 **Analogía de los exploradores:** 1.000 exploradores (qubits en superposición) salen a la vez por todo el terreno. Cuando están en valles poco profundos sus señales de radio se cancelan; cuando encuentran el valle más profundo, se suman y atraen a los demás. Al final casi todos están en el valle más profundo: esa es la respuesta que medimos.
 
-### Algoritmos famosos que usan interferencia
-| Algoritmo | Qué hace | Ventaja |
+### Shor: el algoritmo que rompería RSA
+
+**RSA** (y también Diffie-Hellman y las curvas elípticas) se basa en un problema **fácil en un sentido y dificilísimo al revés**: 61 × 53 = 3.233 es fácil; averiguar que 3.233 = 61 × 53 es difícil. Con dos primos de unas 300 cifras cada uno (clave **RSA-2048**), multiplicar es instantáneo, pero deshacer la multiplicación es imposible en la práctica. La clave pública es el producto; la privada, los dos primos.
+
+**Cómo lo hace Shor.** Convierte «buscar los factores» en «buscar el **ritmo** con que se repite una secuencia de números». Los qubits prueban todas las posiciones de la secuencia a la vez y la **interferencia** hace que solo «suene» el ritmo correcto. Con ese ritmo, un PC calcula los factores en un momento.
+
+| Romper una clave RSA-2048 | Tiempo estimado |
+|---|---|
+| El mayor RSA roto hasta hoy con ordenadores clásicos: RSA-250 (829 bits, 2020) | ≈ 2.700 años de CPU, repartidos en miles de procesadores |
+| RSA-2048 con el mejor algoritmo clásico y un superordenador | **Miles de millones de años** (más que la edad del universo) |
+| RSA-2048 con Shor en un ordenador cuántico futuro (≈ 1.400 qubits lógicos ≈ 1 millón de físicos) | **Menos de una semana** (estimación de Google, 2025) |
+| Ordenadores cuánticos de hoy | No pueden: el mayor número factorizado con Shor es de juguete (21 = 3 × 7) |
+
+> ⚠️ **¿Es «mil qubits» suficiente?** Ya hay chips con más de 1.000 qubits físicos, pero con ruido. Shor necesita unos **1.400 qubits lógicos** (sin errores), y cada uno se fabrica con cientos de qubits físicos y corrección de errores: en total, **≈ 1 millón de qubits físicos**.
+
+> 🔴 **Por eso es urgente.** Shor da una mejora **exponencial**: no basta con alargar la clave. RSA, Diffie-Hellman y las curvas elípticas (con las que se **acuerdan las claves** y se **firman y autentican** webs, correos y actualizaciones) hay que **sustituirlos** por criptografía post-cuántica (unidad 2).
+
+### Grover: buscar más rápido, pero «solo» al cuadrado
+
+Busca un dato en una lista **sin ningún orden**. Un PC tiene que probar uno a uno: de media, la mitad. Grover usa la interferencia para ir «subiendo el volumen» de la respuesta correcta en cada paso y lo consigue en unos **√N pasos**: con 1.000.000 de opciones, un PC necesita ≈ 500.000 intentos y Grover ≈ 1.000.
+
+**Ejemplo práctico: la fuerza bruta contra el cifrado simétrico.** Con **AES** se cifran los datos (discos con BitLocker, Wi-Fi WPA2/3, el tráfico de HTTPS y VPN una vez acordada la clave). Para romperlo sin la clave hay que probar todas las claves posibles:
+
+| Clave | Combinaciones | Fuerza bruta clásica | Con Grover | Seguridad que queda |
+|---|---|---|---|---|
+| AES-128 | 2¹²⁸ | ≈ 2¹²⁷ intentos | ≈ 2⁶⁴ pasos | 64 bits: justo |
+| **AES-256** | 2²⁵⁶ | ≈ 2²⁵⁵ intentos | ≈ 2¹²⁸ pasos | **128 bits: de sobra** |
+
+2¹²⁸ pasos, aunque fueran mil billones por segundo, llevarían más de 10¹⁵ años.
+
+> ✅ **Solución fácil: duplicar la clave.** Grover reduce los intentos a su raíz cuadrada, es decir, **divide a la mitad los bits de seguridad**. Pasando de AES-128 a **AES-256** se vuelve a estar como antes. Con los resúmenes (hash) pasa lo mismo: SHA-256 o SHA-384.
+
+| | Shor | Grover |
 |---|---|---|
-| **Shor** | Factoriza números enormes en primos | Exponencial. Rompería RSA… cuando existan ordenadores cuánticos mucho mayores que los actuales |
-| **Grover** | Busca un dato en una lista desordenada | Cuadrática: √N pasos en vez de N (1.000.000 datos → ~1.000 pasos) |
+| Mejora | **Exponencial** | Cuadrática (√N) |
+| Ataca a | Clave pública: RSA, Diffie-Hellman, curvas elípticas (acordar claves, **firmar y autenticar**) | Cifrado simétrico (AES) y hash (SHA) |
+| Defensa | **Cambiar de algoritmo**: criptografía post-cuántica | **Alargar la clave**: AES-256 |
+| Urgencia | **Alta**: «guarda ahora, descifra después» | Baja: AES-256 ya es lo habitual |
+
+**En resumen:** Shor obliga a **cambiar las cerraduras**; Grover solo obliga a usar una **llave más larga**.
 
 ---
 
@@ -181,7 +224,7 @@ Es una **correlación cuántica** entre qubits: el estado de uno queda ligado al
 |---|---|
 | *Si el fotón 1 es rojo, el 2 es azul (y viceversa)* | *Simulación interactiva de dos qubits entrelazados* |
 
-🧪 Animación interactiva: <https://entanglementqbits.netlify.app/>
+🧪 **Animación:** [Entrelazamiento cuántico: mide un qubit y el otro colapsa](https://jc-csl.github.io/animaciones-vr/animaciones/entrelazamiento-cuantico/index.html) · [nivel avanzado: test de Bell](https://jc-csl.github.io/animaciones-vr/animaciones/entrelazamiento-cuantico/avanzado.html)
 
 Para qué sirve:
 - Crear relaciones fuertes entre qubits (imprescindible en Shor y Grover).
@@ -218,6 +261,8 @@ Una partícula cuántica puede **atravesar una barrera de energía** que, clási
 ![Túnel cuántico vs salto térmico](../img/tunel-cuantico-vs-salto-termico.png)
 
 *Fuente: Wikipedia*
+
+🧪 **Simulador en la web (1.10):** [¿saltar la montaña o atravesarla?](https://jc-csl.github.io/Apuntes_interactivos_Quantum_Computing/#s1-12). Una bolita en el valle poco profundo intenta pasar al profundo por **salto térmico** (depende de la altura de la barrera y de la temperatura) o por **túnel** (depende de la anchura de la barrera, no de la temperatura). En la unidad 3 ([simulador 3.4](https://jc-csl.github.io/Apuntes_interactivos_Quantum_Computing/#s3-4)) la misma bola recorre un paisaje con muchos valles.
 
 En **optimización** imaginamos las soluciones como un **paisaje de montañas y valles** (energía = coste). El efecto túnel ayuda a escapar de un **valle poco profundo (mínimo local)** para llegar al **valle más profundo (mínimo global)**. Es la base del **Quantum Annealing** (unidad 3).
 
