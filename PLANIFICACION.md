@@ -2,13 +2,13 @@
 
 **Autor:** Juan Carlos San Román Otegi · Centro San Luis
 **Módulo:** Cloud, IoT and Quantum Computing · CFGS ASIR
-**Repositorio:** `D:\quantum_computing_apuntes` (nuevo)
+**Repositorio:** `D:\quantum_computing_apuntes` · GitHub (público): https://github.com/jc-csl/quantum_computing_apuntes · Web: https://jc-csl.github.io/quantum_computing_apuntes/
 
 Fuentes que se reutilizan (todas en `D:\`):
 
 | Repositorio | Qué aporta | Cómo se usa |
 |---|---|---|
-| `quantum_computing` | Web con modo presentación, analogías, animaciones, simuladores, QUBO explicado (ejemplo A/B) y ejercicios con dimod | **Base del curso**. Se copia y amplía. Nota de coautoría: J. Corrales (proyecto ANNEALING, CC BY-NC-SA) |
+| `quantum_annealing_dwave_dimod` (antes `quantum_computing`; privado) | Web con modo presentación, analogías, animaciones, simuladores, QUBO explicado (ejemplo A/B) y ejercicios con dimod | **Base del curso**. Se copia y amplía. Nota de coautoría: J. Corrales (proyecto ANNEALING, CC BY-NC-SA) |
 | `quantum_fujitsu_dadk-tutorial` | Manuales y ejercicios propios con DADK (CPU y DAv4) | **Solo teoría y código para leer**. No se instala DADK. No se copia `Tutorial (fujitsu)/` (licencia Fujitsu) ni el token de GitLab |
 | `quantumibm` | Scripts Qiskit (Bell, Max-Cut, TSP), ruido FakeFez, credenciales `.env`, ejecuciones reales en `ibm_fez` | Prácticas de puertas, en simulación y **en real** |
 
@@ -180,7 +180,7 @@ Un único entorno: **Python 3.12** con un solo `requirements.txt`.
 | # | Unidad | Origen | Qué hay que hacer |
 |---|---|---|---|
 | 0 | Portada, **vídeo** https://youtu.be/d8aE6t_DBW4 y mapa «un problema, tres máquinas» | Nuevo | Incrustar el vídeo |
-| 1 | Conceptos básicos | `quantum_computing` U1 | Se reutiliza (simuladores, animaciones) |
+| 1 | Conceptos básicos | `quantum_annealing_dwave_dimod` U1 | Se reutiliza (simuladores, animaciones) |
 | 2 | Hardware y **tres máquinas** (tabla 2.1) | U2 + Fujitsu + IBM | Ampliar |
 | 3 | Annealing: cuántico frente a digital | U3 + manuales Fujitsu | Las figuras de Fujitsu se redibujan |
 | 4 | Modelo QUBO (A/B) | U4 | Se reutiliza: es la base de todo |

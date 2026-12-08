@@ -10,7 +10,7 @@ El plan completo, las tablas comparativas y las fases de trabajo están en [PLAN
 - **IBM**: simulación y real (plan Open de cada alumno). Es el eje de las prácticas porque es el único con ejecución real gratuita.
 - IBM parte del mismo QUBO de dimod: QUBO → Ising (x = (1 − z)/2) → Pauli (Z, X) → circuito QAOA → transpilación.
 - Estilo: analogías, simuladores, gráficos y práctica; nada de física compleja.
-- Lo reutilizado de `D:\quantum_computing` lleva la nota de coautoría de J. Corrales (proyecto ANNEALING, CC BY-NC-SA).
+- Lo reutilizado de `D:\quantum_annealing_dwave_dimod` (antes `quantum_computing`) lleva la nota de coautoría de J. Corrales (proyecto ANNEALING, CC BY-NC-SA).
 
 ## Entorno
 - Python 3.12, un solo `.venv` en la raíz: `.\preparar_entorno.ps1` o `.venv\Scripts\python.exe -m pip install -r requirements.txt`.
