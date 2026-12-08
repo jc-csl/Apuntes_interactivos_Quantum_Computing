@@ -1,4 +1,4 @@
-# 7 · Prácticas: preparar el entorno y resolver QUBO con dimod
+# 6 · Prácticas D-Wave: preparar el entorno y resolver QUBO con dimod
 
 > **Objetivo:** montar un entorno de programación Python con D-Wave Ocean, ejecutar un solver QUBO en local y resolver 5 ejercicios guiados y 1 de ampliación.
 >
@@ -49,7 +49,7 @@ Python es interpretado: **no se compila**, se ejecuta directamente con `python a
 | Jupyter (opcional) | `pip install jupyter ipykernel` → `jupyter notebook` | igual |
 | Desactivar entorno | `deactivate` | `deactivate` |
 
-> Con el entorno activado el prompt muestra `(qubo)` delante. Dentro del entorno, `python` y `pip` son siempre los del entorno, en Windows y en Linux.
+> Con el entorno activado el prompt muestra `(.venv)` delante. Dentro del entorno, `python` y `pip` son siempre los del entorno, en Windows y en Linux.
 
 ### Paso 4 · Prueba de funcionamiento
 

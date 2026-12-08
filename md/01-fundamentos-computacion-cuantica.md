@@ -18,6 +18,8 @@ La computación cuántica es un **paradigma de computación distinto** al de la 
 
 Su ventaja **no** es ser "más rápido en todo". Es que, para algunos problemas (optimización, simulación química, criptografía…), puede encontrar la solución de una forma a la que un ordenador clásico no tiene acceso, y que a este le llevaría muchísimo tiempo.
 
+> **Analogía: una GPU.** Un ordenador cuántico no sirve para navegar, compilar ni montar un servidor web. Es un **acelerador especializado**: el programa corre en un PC normal y solo envía al chip cuántico la parte del cálculo para la que es bueno, igual que se envían los gráficos a la tarjeta gráfica.
+
 > 🎬 Vídeo recomendado: [FÍSICA CUÁNTICA: los conceptos básicos en 25 minutos](https://youtu.be/bkUjjTwluQI)
 
 ## 1.2 Mecánica cuántica en una frase
@@ -42,8 +44,15 @@ Principios clave que veremos:
 |---|
 | *Un bit está en 0 o en 1. Un qubit puede estar en cualquier punto de la esfera: una mezcla de 0 y 1.* |
 
-- Un **bit clásico** es como un **interruptor**: apagado (0) o encendido (1).
-- Un **qubit** puede comportarse como un bit, pero también puede ser una **combinación ponderada de 0 y 1 a la vez**.
+- Un **bit clásico** es como una **moneda apoyada en la mesa**: cara o cruz, 0 o 1.
+- Un **qubit** se parece a una **moneda girando** en el aire: mientras gira no es ni cara ni cruz, sino una **combinación ponderada de 0 y 1 a la vez**. Al medir, la moneda **cae**.
+
+| | Bit clásico · moneda apoyada | Qubit · moneda girando |
+|---|---|---|
+| Mientras se calcula | 0 **o** 1 | Mezcla de 0 **y** 1 (superposición) |
+| Al leerlo | Lo que vale | 0 o 1 **al azar**, con ciertas probabilidades |
+| ¿Se puede leer sin cambiarlo? | Sí | **No**: medir lo deja en el valor obtenido |
+| Notación | `0`, `1` | \|0⟩, \|1⟩ («ket cero», «ket uno») |
 
 Matemáticamente:
 
@@ -114,14 +123,17 @@ El modelo atómico antiguo (Bohr) dibujaba electrones girando en órbitas como p
 
 ![Crecimiento 2^n](../img/crecimiento-2n.png)
 
-| Qubits | Estados simultáneos |
-|---:|---:|
-| 1 | 2 |
-| 3 | 8 |
-| 10 | 1.024 |
-| 20 | ≈ 1 millón |
-| 50 | ≈ 10¹⁵ (mil billones) |
-| 100 | ≈ 10³⁰ (más que estrellas en el universo observable) |
+| Qubits | Estados simultáneos | Memoria para simularlo en un PC |
+|---:|---:|---|
+| 1 | 2 | |
+| 3 | 8 | |
+| 10 | 1.024 | 16 KB |
+| 20 | ≈ 1 millón | 16 MB |
+| 30 | ≈ 1.000 millones | **16 GB**: el límite de un PC |
+| 50 | ≈ 10¹⁵ (mil billones) | 16 PB: ningún superordenador |
+| 100 | ≈ 10³⁰ (más que estrellas en el universo observable) | imposible |
+
+> **¿Por qué un simulador solo llega a unos 30 qubits?** Simular n qubits exige guardar los 2ⁿ números (16 bytes cada uno). **Cada qubit más duplica la memoria.** Por eso hace falta el hardware real.
 
 ---
 
@@ -133,6 +145,10 @@ Al **medir** un qubit, su superposición **colapsa** a un valor clásico: 0 (con
 - Al medir obtenemos **un único resultado**. Por eso los algoritmos cuánticos se diseñan para que la respuesta correcta sea **la más probable** en el momento de medir.
 
 > ⚠️ Idea errónea frecuente: "el ordenador cuántico prueba todas las soluciones y las lee todas a la vez". **Falso:** solo leemos una. El truco está en la interferencia.
+
+Como cada medida es aleatoria, el circuito se ejecuta **muchas veces** y se cuentan los resultados. Cada repetición es un **shot**: con 4.000 shots se obtiene algo como «`0` salió 2.010 veces y `1`, 1.990».
+
+> 💡 **Idea clave:** un ordenador cuántico no devuelve «la respuesta»: devuelve **muestras**. El algoritmo tiene que conseguir que la respuesta buena salga muchas más veces que las malas.
 
 ---
 
@@ -171,6 +187,8 @@ Para qué sirve:
 - Crear relaciones fuertes entre qubits (imprescindible en Shor y Grover).
 - Teleportación cuántica y comunicaciones seguras.
 
+> **Ejemplo que ejecutaremos en IBM: el estado de Bell.** Dos qubits entrelazados son como **dos monedas que siempre caen iguales**: cada una por separado sale al azar, pero juntas dan `00` la mitad de las veces y `11` la otra mitad, y **nunca** `01` ni `10`.
+
 ---
 
 ## 1.9 Decoherencia
@@ -181,6 +199,15 @@ Es la **pérdida del comportamiento cuántico**: el qubit deja de estar en super
 - O **por accidente**: calor, vibraciones, radiación, campos electromagnéticos…
 
 Los estados cuánticos son **extremadamente frágiles**. La lucha contra la decoherencia (aislamiento, frío extremo, **corrección de errores**) es el gran reto para construir ordenadores cuánticos útiles.
+
+| Error del hardware real | Qué pasa | Analogía |
+|---|---|---|
+| **Decoherencia T1** | El qubit en 1 «se cae» a 0 (≈ 150 µs) | Una peonza que se para |
+| **Decoherencia T2** | La superposición se estropea (≈ 90 µs) | La moneda deja de girar limpia |
+| **Error de puerta** | Una operación sale algo distinta (2 qubits: ≈ 0,4 %) | Una errata al copiar |
+| **Error de lectura** | Se lee 1 cuando era 0, o al revés (≈ 1 %) | Leer mal un dígito |
+
+*Cifras orientativas de un chip IBM Heron. En la unidad 2 calculamos cómo se acumulan.*
 
 ---
 
@@ -211,7 +238,7 @@ En **optimización** imaginamos las soluciones como un **paisaje de montañas y 
 |---|---|---|
 | **Qubit** | 0, 1 o mezcla de ambos | Unidad de información cuántica |
 | **Superposición** | n qubits → 2ⁿ estados a la vez | Explorar muchas soluciones |
-| **Medición** | Colapsa a 0 o 1 con cierta probabilidad | Obtener el resultado |
+| **Medición** | Colapsa a 0 o 1 con cierta probabilidad; se repite en miles de *shots* | Obtener el resultado (muestras) |
 | **Interferencia** | Sumar lo correcto, cancelar lo incorrecto | Que la buena respuesta sea la más probable |
 | **Entrelazamiento** | Qubits correlacionados | Algoritmos potentes, comunicaciones seguras |
 | **Decoherencia** | Pérdida de lo cuántico por ruido | El enemigo a combatir |
@@ -222,8 +249,10 @@ En **optimización** imaginamos las soluciones como un **paisaje de montañas y 
 2. Si |α|² = 0,25, ¿qué probabilidad hay de medir 1?
 3. ¿Por qué decimos que la superposición "no basta" para tener ventaja cuántica?
 4. ¿Qué relación tiene el efecto túnel con los problemas de optimización?
+5. ¿Por qué un circuito cuántico se ejecuta miles de veces (shots)?
+6. ¿Por qué un PC no puede simular 60 qubits?
 
 <details><summary>Soluciones</summary>
 
-1. 2⁸ = 256 estados. 2. 0,75 (75 %). 3. Porque al medir solo leemos un resultado; hace falta interferencia para que ese resultado sea el correcto. 4. Permite pasar de un mínimo local a otro mejor sin "subir" la barrera de energía.
+1. 2⁸ = 256 estados. 2. 0,75 (75 %). 3. Porque al medir solo leemos un resultado; hace falta interferencia para que ese resultado sea el correcto. 4. Permite pasar de un mínimo local a otro mejor sin "subir" la barrera de energía. 5. Porque cada medida es aleatoria; repitiendo se obtienen las probabilidades. 6. Tendría que guardar 2⁶⁰ ≈ 10¹⁸ números: mucha más memoria de la que existe.
 </details>

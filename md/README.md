@@ -1,4 +1,4 @@
-# Introducción a la Computación Cuántica · Quantum Annealing y modelo QUBO
+# Introducción a la Computación Cuántica · Un problema QUBO, tres máquinas
 
 **Módulo:** Cloud, IoT and Quantum Computing · **Ciclo:** CFGS Administración de Sistemas Informáticos en Red (ASIR)
 
@@ -12,13 +12,15 @@
 
 | # | Unidad | Contenido |
 |---|---|---|
-| 1 | [Conceptos básicos de computación cuántica](01-fundamentos-computacion-cuantica.md) | Qubit, esfera de Bloch, superposición, medición, interferencia, entrelazamiento, decoherencia, efecto túnel |
-| 2 | [Hardware cuántico y estado actual](02-hardware-y-estado-actual.md) | Tipos de qubits, puertas vs annealing, fabricantes, NISQ, modo híbrido, criptografía, SDK |
+| 0 | [Un problema QUBO, tres máquinas](00-un-problema-tres-maquinas.md) | Vídeo, mapa del curso (D-Wave, Fujitsu, IBM) y el ejemplo A/B |
+| 1 | [Conceptos básicos de computación cuántica](01-fundamentos-computacion-cuantica.md) | Qubit (moneda girando), esfera de Bloch, superposición, medición y *shots*, interferencia, entrelazamiento (Bell), decoherencia y errores, efecto túnel |
+| 2 | [Hardware cuántico y las tres máquinas](02-hardware-y-estado-actual.md) | Tipos de qubits, puertas vs annealing, fabricantes, NISQ y fidelidad, modo híbrido, criptografía, SDK, D-Wave · Fujitsu · IBM cara a cara |
 | 3 | [Quantum Annealing](03-quantum-annealing.md) | Paisaje de energía, clásico vs cuántico, temperatura, iteraciones y runs, D-Wave vs Fujitsu |
 | 4 | [El modelo QUBO](04-modelo-qubo.md) | Vocabulario, receta de formulación, ejemplo paso a paso, matriz Q, penalizaciones |
-| 5 | [Programar con D-Wave Ocean (dimod)](05-programacion-dimod.md) | dimod.Binary, BinaryQuadraticModel, SimulatedAnnealingSampler, ExactSolver, parámetros |
-| 6 | [Glosario](06-glosario.md) | Términos clave |
-| 7 | [Prácticas](07-practicas.md) | Entorno (tabla de comandos Windows/Linux), simulador web, método de 7 pasos, 5 ejercicios guiados + 1 de ampliación con código comentado |
+| 5 | [Programar con D-Wave Ocean (dimod)](05-programacion-dimod.md) | dimod.Binary, BinaryQuadraticModel, SimulatedAnnealingSampler, ExactSolver, parámetros, piedra Rosetta dimod · DADK · Qiskit |
+| 6 | [Prácticas D-Wave](06-practicas-dwave.md) | Entorno (tabla de comandos Windows/Linux), simulador web, método de 7 pasos, 5 ejercicios guiados + 1 de ampliación con código comentado |
+| 7–12 | *En preparación* | Fujitsu, tres idiomas (QUBO → Ising → Pauli), puertas y Bell, QAOA, IBM real, Max-Cut final |
+| 13 | [Glosario](13-glosario.md) | Términos clave (se completa con cada unidad) |
 
 ## Material descargable (`practicas/dwave/`)
 
@@ -37,8 +39,8 @@
 
 | Sesión | Contenido | Material |
 |---|---|---|
-| 1 | Unidad 1: conceptos cuánticos (simuladores de qubit, 2ⁿ e interferencia) | Web, modo presentación |
-| 2 | Unidad 2: hardware y estado actual | Web |
+| 1 | Unidad 0 (vídeo y mapa) y unidad 1: conceptos cuánticos (simuladores de qubit, 2ⁿ e interferencia) | Web, modo presentación |
+| 2 | Unidad 2: hardware, simulador de fidelidad y las tres máquinas | Web |
 | 3 | Unidad 3: annealing (simulador de recocido) | Web |
 | 4 | Unidad 4: modelo QUBO, ejemplo A/B a mano y en el simulador web | Web, laboratorio QUBO |
 | 5 | Unidad 5 + Práctica 0: instalar entorno y ejecutar `prueba_entorno.py` | Tabla de comandos |

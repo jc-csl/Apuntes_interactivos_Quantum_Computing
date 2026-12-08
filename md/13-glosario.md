@@ -1,6 +1,6 @@
-# 6 · Glosario
+# 13 · Glosario
 
-Ordenado por bloques. Las definiciones están simplificadas para el nivel del ciclo.
+Se completa a medida que avanzan las unidades. Ordenado por bloques. Las definiciones están simplificadas para el nivel del ciclo.
 
 ## A. Fundamentos cuánticos
 
@@ -20,6 +20,13 @@ Ordenado por bloques. Las definiciones están simplificadas para el nivel del ci
 | **NISQ** | *Noisy Intermediate-Scale Quantum*: era actual de ordenadores cuánticos con ruido y tamaño medio. |
 | **Ventaja cuántica** | Resolver un problema mejor, más rápido o más barato que cualquier método clásico conocido. |
 | **QPU** | *Quantum Processing Unit*: procesador cuántico. |
+| **Shot** | Una ejecución + medida del circuito. Se hacen miles para obtener las probabilidades. |
+| **Puerta cuántica** | Operación sobre uno o dos qubits (H, X, CNOT…). Las de 2 qubits son las que más fallan. |
+| **Circuito** | Secuencia de puertas sobre unos qubits, leída como una partitura y terminada en medidas. |
+| **Ruido** | Conjunto de errores del hardware real: decoherencia, errores de puerta y de lectura. |
+| **T1 / T2** | Tiempos de decoherencia: T1, el 1 se cae a 0 (peonza que se para); T2, se estropea la superposición. |
+| **Fidelidad** | Probabilidad estimada de que un circuito salga sin errores: (1 − error)^nº de puertas. |
+| **Simulador con ruido** | Simulador que añade en el PC los errores medidos en un chip real. Sirve para practicar sin gastar cuota. |
 
 ## B. Annealing y hardware
 

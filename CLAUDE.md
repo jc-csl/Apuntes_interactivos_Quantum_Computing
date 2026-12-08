@@ -1,4 +1,4 @@
-# quantum_computing_apuntes
+# Apuntes_interactivos_Quantum_Computing
 
 Apuntes de introducción a la computación cuántica para el aula (CFGS ASIR, Centro San Luis). Autor: Juan Carlos San Román Otegi.
 El plan completo, las tablas comparativas y las fases de trabajo están en [PLANIFICACION.md](PLANIFICACION.md): **léelo antes de cambiar nada**.

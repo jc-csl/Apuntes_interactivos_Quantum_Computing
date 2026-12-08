@@ -2,7 +2,7 @@
 
 **Autor:** Juan Carlos San Román Otegi · Centro San Luis
 **Módulo:** Cloud, IoT and Quantum Computing · CFGS ASIR
-**Repositorio:** `D:\quantum_computing_apuntes` · GitHub (público): https://github.com/jc-csl/quantum_computing_apuntes · Web: https://jc-csl.github.io/quantum_computing_apuntes/
+**Repositorio:** `D:\Apuntes_interactivos_Quantum_Computing` · GitHub (público): https://github.com/jc-csl/Apuntes_interactivos_Quantum_Computing · Web: https://jc-csl.github.io/Apuntes_interactivos_Quantum_Computing/
 
 Fuentes que se reutilizan (todas en `D:\`):
 
@@ -232,7 +232,7 @@ Pasos de la ejecución real en IBM: cuenta IBMid → instancia plan Open → API
 ## 8. Estructura del repositorio
 
 ```text
-quantum_computing_apuntes/
+Apuntes_interactivos_Quantum_Computing/
 ├── index.html · img/ · md/ · web/
 ├── practicas/
 │   ├── 00_comparativa/   un_problema_tres_maquinas.ipynb
@@ -249,13 +249,35 @@ quantum_computing_apuntes/
 | Fase | Trabajo | Resultado |
 |---|---|---|
 | F0 ✅ | Entorno Python 3.12 (dimod + qiskit); copiar contenido; ejecutar todos los scripts heredados | Todo funciona en un solo `.venv` (hecho el 2026-12-08: 9 scripts de D-Wave + Bell, Max-Cut y TSP en simulación ideal y con ruido) |
-| F1 | Web U0–U6: reutilizar y añadir vídeo y tablas 2.1–2.2 | Primera parte publicable |
-| F2 | U7 Fujitsu (explicación) | |
+| F1 ✅ | Web U0–U6 (y su espejo en `md/`): reutilizar, añadir vídeo, mapa y tablas 2.1–2.2, e integrar las explicaciones didácticas del manual de IBM (detalle en 9.1) | Primera parte publicable (hecho el 2026-12-08) |
+| F2 | U7 Fujitsu (explicación) y redibujo de las figuras de Fujitsu de U3 | |
 | F3 | `qubo_a_pauli()`, `beneficio_qaoa`, Max-Cut que parte del QUBO; comprobar que `QAOAAnsatz` da el mismo circuito que el actual | Scripts IBM unificados |
 | F4 | U8–U11 + 3 simuladores web (traductor, circuitos, QAOA A/B) | |
 | F5 | Notebooks (D-Wave, IBM, comparativa) | |
 | F6 | Ejecuciones reales P5, P1 y P6; completar la tabla 2.4 con los resultados | Datos reales en la web |
 | F7 | U12–U13, glosario, guía docente, README, licencia CC BY-NC-SA y declaración de uso de IA | Versión final |
+
+### 9.1 F1 replanteada: integrar el manual de IBM en U0–U6
+
+Fuente: `quantumibm/docs/apuntes_fp_computacion_cuantica.md` (copia en `practicas/ibm/docs/`). Sus explicaciones son más sencillas y cercanas a ASIR. Criterio: si el concepto ya existe en U1–U6, la explicación del manual **se añade** como analogía o ejemplo junto a la actual (no la sustituye); si el concepto es de IBM (puertas, QAOA, cuenta, credenciales), **se reserva** para U8–U11 (F4) y aquí solo se anticipa en una línea.
+
+| Unidad · diapositiva | Qué se añade | Origen en el manual |
+|---|---|---|
+| U0 (nueva) | Portada con el título del curso «Un problema QUBO, tres máquinas»; vídeo incrustado; mapa gráfico de las tres máquinas; hoja de ruta U0–U13 con las unidades futuras marcadas | Plan §1 |
+| U1 · 1.1 | «No es un PC más rápido: es un **acelerador**, como una GPU» | §1 |
+| U1 · 1.2 | Moneda **apoyada** (bit) frente a moneda **girando** (qubit) y tabla bit/qubit (¿se puede leer sin cambiarlo?) | §2 |
+| U1 · 1.4 | **Shots**: el ordenador cuántico devuelve **muestras**, no «la respuesta»; el simulador mide 100 *shots* | §2 |
+| U1 · 1.6 | Por qué un PC solo simula ~30 qubits: 2ⁿ números, cada qubit **duplica la memoria** (columna de memoria) | §3 |
+| U1 · 1.8 | Estado de Bell como ejemplo: `00` o `11` al 50 %, **nunca** `01` ni `10` (dos monedas que caen siempre iguales) | §5 |
+| U1 · 1.9 | Tabla de errores del hardware real con analogías: T1 (peonza que se para), T2 (moneda que deja de girar limpia), puerta (errata al copiar), lectura (leer mal un dígito) | §6 |
+| U2 · 2.2 | El circuito como **partitura**: una línea por qubit y puertas de izquierda a derecha | §4 |
+| U2 · 2.5 | **Simulador de fidelidad**: (1 − error)^nº de puertas; 42 puertas CZ al 0,4 % → 84 % | §6 |
+| U2 · 2.6 | El bucle híbrido de QAOA (el clásico elige γ, β; el cuántico ejecuta y mide), solo como anticipo de U10 | §7.3 |
+| U2 · 2.9 (nueva) | **Tres máquinas**: tabla 2.1 y por qué IBM es el eje de las prácticas | Plan §2.1 |
+| U5 · 5.5 (nueva) | **Piedra Rosetta**: tabla 2.2 (dimod · DADK · Qiskit) y la idea clave del límite de simulación | Plan §2.2 |
+| U6 | Las prácticas D-Wave pasan a ser la **unidad 6**; el glosario pasa al final (futura U13) con los términos nuevos: *shot*, ruido, fidelidad, T1/T2, puerta, circuito | §10 |
+
+Fuera de F1: §4 (puertas en detalle), §7 (QAOA), §8 (IBM como servicio cloud) y §9 (credenciales) van a U9–U11 en F4.
 
 ## 10. Pendiente de verificar
 

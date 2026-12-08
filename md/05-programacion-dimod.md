@@ -169,3 +169,23 @@ La librería de Fujitsu, **DADK**, sigue exactamente la misma idea con otros nom
 
 1. Una variable binaria (un modelo de una sola variable) que se puede sumar y multiplicar. 2. Prueba todas las combinaciones (2ⁿ): exacto pero inviable a partir de unas 20–25 variables. 3. `num_reads` = número de intentos independientes; `num_sweeps` = pasos (barridos) dentro de cada intento. `seed` fija los números aleatorios para repetir el mismo resultado. 4. La solución incumple una restricción: no es factible.
 </details>
+
+---
+
+## 5.8 Piedra Rosetta: el mismo QUBO en tres librerías
+
+| | **D-Wave Ocean (dimod)** | **Fujitsu DADK** | **IBM Qiskit (QAOA)** |
+|---|---|---|---|
+| Licencia | Libre, `pip install` | Propietaria: **no es pública** | Libre, `pip install` |
+| Simulación en clase | ✅ | ✗ | ✅ |
+| Ejecución real gratis | ✗ | ✗ | ✅ plan Open |
+| Variable | `dimod.Binary("A")` | `Term(1, 0)` | Un qubit (posición en el circuito) |
+| Modelo | `BinaryQuadraticModel` | `BinPol` | `SparsePauliOp` → circuito `QAOAAnsatz` |
+| Simulador local | `SimulatedAnnealingSampler`, `ExactSolver` | `QUBOSolverCPU` | `StatevectorSampler` (ideal), `AerSimulator` + `FakeFez` (ruido) |
+| Máquina real | `DWaveSampler` (Leap) | `QUBOSolverDAv4` | `SamplerV2` sobre la QPU |
+| Parámetros clave | `num_reads`, `num_sweeps`, `beta_range` | `number_runs`, `number_iterations` | `reps` (capas), γ y β, `shots` |
+| Qué devuelve | `SampleSet`: muestras + energía + nº de veces | `SolutionList`: soluciones + energía + frecuencia | `counts`: cadenas de bits + nº de veces |
+| La mejor solución | `resultado.first` | `solution_list.min_solution` | La cadena de menor energía entre las más medidas |
+| **Límite en un PC del aula** | Miles de variables | Miles de variables | **≈ 25–28 qubits** (30 qubits ≈ 16 GB) |
+
+> 💡 **Idea clave del límite:** simular un annealer es fácil, porque es un algoritmo clásico que busca. Simular un ordenador de puertas es **exponencialmente caro**: cada qubit duplica la memoria (unidad 1). Por eso para IBM hace falta el hardware real.

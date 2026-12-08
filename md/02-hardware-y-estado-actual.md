@@ -1,6 +1,6 @@
-# 2 · Hardware cuántico y estado actual
+# 2 · Hardware cuántico y las tres máquinas del curso
 
-> **Objetivo de la unidad:** conocer los tipos de qubits, los dos grandes modelos de ordenador cuántico (**puertas lógicas** y **annealing**), los fabricantes principales y en qué punto real está la tecnología hoy.
+> **Objetivo de la unidad:** conocer los tipos de qubits, los dos grandes modelos de ordenador cuántico (**puertas lógicas** y **annealing**), los fabricantes principales, en qué punto real está la tecnología hoy y cómo son las tres máquinas del curso: **D-Wave, Fujitsu e IBM**.
 
 ---
 
@@ -27,6 +27,14 @@ Los qubits se fabrican con sistemas físicos que muestran comportamiento cuánti
 | Qubits hoy | Decenas o cientos de alta calidad | Miles |
 | Sensibilidad al ruido | Muy alta: un error estropea el cálculo | Más robusto |
 | Ejemplos | IBM, Google, Quantinuum, IonQ | **D-Wave** (cuántico) · **Fujitsu Digital Annealer** (digital, inspirado en lo cuántico) |
+
+Un circuito de puertas se lee como una **partitura**: una línea por qubit y las puertas, como notas, de izquierda a derecha. Al final se mide.
+
+```text
+q0: ──H──■──M──   H: lanza la moneda (superposición)
+         │
+q1: ─────X──M──   ■─X: une q0 con q1 (entrelazamiento)
+```
 
 ### ¿Por qué el annealing tiene muchos más qubits?
 - **Tarea más simple:** solo busca el valle más bajo de un paisaje de energía; no tiene que ejecutar cualquier algoritmo.
@@ -81,6 +89,26 @@ Los ordenadores de puertas actuales pertenecen a la era **NISQ** (*Noisy Interme
 
 IBM prevé las primeras ventajas cuánticas verificadas hacia **finales de 2026** y un ordenador **tolerante a fallos** (IBM Quantum Starling, 200 qubits lógicos) hacia **2029**.
 
+### El ruido se acumula: la fidelidad
+
+Cada puerta tiene una pequeña probabilidad de fallar (tabla de errores de la unidad 1). Una estimación sencilla de la probabilidad de que el circuito salga **sin ningún error** (**fidelidad**) es multiplicar (1 − error) de todas sus puertas:
+
+```text
+fidelidad ≈ (1 − error) ^ nº de puertas
+```
+
+| Circuito | Puertas de 2 qubits (error 0,4 %) | Fidelidad |
+|---|---:|---:|
+| Estado de Bell | 1 | 99,6 % |
+| Max-Cut de 5 nodos | 42 | ≈ 84 % |
+| Viajante de 5 ciudades | 496 | ≈ 14 % |
+
+- **Cuanto más largo el circuito, peor:** los errores se acumulan.
+- **Compara siempre con el ideal y con el azar.** Si el resultado real se parece al azar, el ruido ha borrado la señal.
+- Para practicar sin gastar cuota existe el **simulador con ruido**: simula en el PC con los errores medidos en un chip real.
+
+🧪 En la web hay un simulador para mover el número de puertas y el error y ver cómo cae la fidelidad.
+
 ---
 
 ## 2.5 El modo híbrido: cómo se usa hoy
@@ -101,7 +129,7 @@ Hoy no se espera que el ordenador cuántico lo haga todo. Se **reparte el trabaj
 3. **Iteración:** la CPU analiza el resultado, ajusta y vuelve a preguntar.
 
 En los ordenadores de puertas se usan algoritmos híbridos equivalentes:
-- **QAOA** (*Quantum Approximate Optimization Algorithm*): optimización (rutas, logística, finanzas). Es "el QUBO de los ordenadores de puertas".
+- **QAOA** (*Quantum Approximate Optimization Algorithm*): optimización (rutas, logística, finanzas). Es "el QUBO de los ordenadores de puertas". El clásico elige dos ángulos, γ y β (las dos **ruedas de una radio**); el cuántico ejecuta el circuito y mide; se repite hasta que la respuesta buena «suena» más fuerte. Lo haremos en la unidad 10.
 - **VQE** (*Variational Quantum Eigensolver*): química, energía de moléculas.
 
 ### ¿Hay aplicaciones reales?
@@ -152,9 +180,30 @@ Sí, con matices:
 | D-Wave | **Ocean SDK** (dimod, dwave-samplers, dwave-system) | Annealing / híbrido | Python |
 | Fujitsu | **DADK** (Digital Annealer Development Kit) | Digital Annealer | Python |
 
-En este módulo programamos con **D-Wave Ocean (dimod)**: es software libre, se instala con `pip` y permite escribir el modelo QUBO como una fórmula. La misma formulación serviría para el Digital Annealer de Fujitsu con su librería DADK.
+En este módulo usamos **D-Wave Ocean (dimod)** para aprender a escribir el QUBO (software libre, se instala con `pip`) y **Qiskit** para llevarlo a un ordenador de IBM. De **DADK** (Fujitsu) solo leemos código: no es pública.
 
 ![D-Wave vs Fujitsu: flujo de trabajo](../img/dwave-vs-fujitsu-flujo.jpg)
+
+---
+
+## 2.9 Las tres máquinas del curso, cara a cara
+
+| | **D-Wave Advantage / Advantage2** | **Fujitsu Digital Annealer** | **IBM Quantum System Two (Heron)** |
+|---|---|---|---|
+| Familia | Annealer **cuántico** | Annealer **digital**, inspirado en la cuántica | Ordenador cuántico **universal de puertas** |
+| ¿Es cuántico? | Sí | **No**: chip clásico (CMOS) que imita el annealing | Sí |
+| Unidad de cálculo | Qubit superconductor (5.000+ · 4.400+) | Bit digital (decenas de miles) | Qubit superconductor (156 en Heron r2) |
+| Conectividad | Limitada (15–20 vecinos): el problema se «incrusta» con cadenas de qubits | **Todos con todos** | Limitada (2–3 vecinos): el compilador añade puertas SWAP |
+| Temperatura | ≈ 15 mK (criostato) | Ambiente | ≈ 15 mK (criostato) |
+| Idioma nativo | Ising (h, J) | QUBO | Circuitos de puertas (Pauli) |
+| Para qué sirve | Optimización | Optimización | **Cualquier algoritmo**: QAOA, química, Grover, Shor… |
+| Principal problema | Ruido, cadenas rotas | Precisión de los coeficientes | **Ruido y decoherencia**: cuantas más puertas, más error |
+| Acceso | Nube (Leap) | Nube o clúster | Nube IBM Quantum Platform |
+| ¿Ejecución real gratis? | ✗ Solo simulación | ✗ Contrato o acceso institucional | ✅ Plan Open de cada alumno |
+| ¿Software público? | ✅ Ocean | ✗ DADK tiene licencia de Fujitsu | ✅ Qiskit |
+| **En este curso** | ▶ Simulación: base para aprender QUBO | 📖 Solo explicación | ▶ Simulación + ▶ **real**: eje de las prácticas |
+
+> **¿Por qué las prácticas se centran en IBM?** Es la única de las tres que permite una **ejecución real gratuita**. D-Wave se usa en simulación para aprender a formular el QUBO (librería libre y muy clara), Fujitsu se explica sin instalar nada, e IBM lleva el mismo QUBO hasta un ordenador cuántico real.
 
 ---
 
