@@ -1223,8 +1223,8 @@ pip install matplotlib networkx</code></pre></div><p style="font-size:.9em;color
     <tr><td>Comprobar Python</td><td><code>python --version</code></td><td><code>python3 --version</code></td></tr>
     <tr><td>Instalar Python si falta</td><td>python.org (marcar <i>Add to PATH</i>)</td><td><code>sudo apt install python3 python3-venv python3-pip</code></td></tr>
     <tr><td>Carpeta del proyecto</td><td><code>mkdir quantum-annealing; cd quantum-annealing</code></td><td><code>mkdir quantum-annealing &amp;&amp; cd quantum-annealing</code></td></tr>
-    <tr><td>Crear entorno virtual</td><td><code>python -m venv qubo</code></td><td><code>python3 -m venv qubo</code></td></tr>
-    <tr><td><b>Activar</b> entorno</td><td><code>.\qubo\Scripts\Activate.ps1</code> · CMD: <code>qubo\Scripts\activate.bat</code></td><td><code>source qubo/bin/activate</code></td></tr>
+    <tr><td>Crear entorno virtual</td><td><code>python -m venv .venv</code></td><td><code>python3 -m venv .venv</code></td></tr>
+    <tr><td><b>Activar</b> entorno</td><td><code>..venv\Scripts\Activate.ps1</code> · CMD: <code>.venv\Scripts\activate.bat</code></td><td><code>source .venv/bin/activate</code></td></tr>
     <tr><td>Si PowerShell lo bloquea</td><td><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></td><td>—</td></tr>
     <tr><td>Actualizar pip</td><td colspan="2"><code>python -m pip install --upgrade pip</code></td></tr>
     <tr><td><b>Instalar librerías</b></td><td colspan="2"><code>pip install dimod dwave-samplers matplotlib networkx</code></td></tr>

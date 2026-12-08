@@ -37,8 +37,8 @@ Python es interpretado: **no se compila**, se ejecuta directamente con `python a
 | Comprobar Python | `python --version` | `python3 --version` |
 | Instalar Python (si falta) | Descargar de python.org (marcar *Add to PATH*) | `sudo apt install python3 python3-venv python3-pip` |
 | Crear carpeta del proyecto | `mkdir quantum-annealing; cd quantum-annealing` | `mkdir quantum-annealing && cd quantum-annealing` |
-| Crear entorno virtual | `python -m venv qubo` | `python3 -m venv qubo` |
-| **Activar** entorno | `.\qubo\Scripts\Activate.ps1` (CMD: `qubo\Scripts\activate.bat`) | `source qubo/bin/activate` |
+| Crear entorno virtual | `python -m venv .venv` | `python3 -m venv .venv` |
+| **Activar** entorno | `.\.venv\Scripts\Activate.ps1` (CMD: `.venv\Scripts\activate.bat`) | `source .venv/bin/activate` |
 | Si PowerShell bloquea la activación | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` | — |
 | Actualizar pip | `python -m pip install --upgrade pip` | `python -m pip install --upgrade pip` |
 | **Instalar librerías** | `pip install dimod dwave-samplers matplotlib networkx` | `pip install dimod dwave-samplers matplotlib networkx` |
