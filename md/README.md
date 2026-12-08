@@ -31,7 +31,7 @@
 | `ejercicio4_particion.py` | Equilibrar VMs entre dos hosts (4 variables) |
 | `ejercicio5_maxcut.py` | Max-Cut de una red de 7 equipos (7 variables) |
 | `ejercicio6_maxcut_n_nodos.py` | Ampliación: Max-Cut de N nodos |
-| `extra-profesorado/` | **Solo profesorado**: ejercicios avanzados (mochila con holgura, TSP) y script Max-Cut original |
+| `ejercicios_extra_dwave_dimod/` | Ejercicios extra con D-Wave/dimod (simulación): mochila con holgura, TSP y Max-Cut de N nodos |
 
 ## Guía rápida para el profesorado
 
@@ -50,8 +50,8 @@ Decisión de diseño: se usa **un único simulador**, el `SimulatedAnnealingSamp
 
 ## Correcciones respecto a los documentos originales
 - Ejemplo A/B (unidad 4): el texto decía "escoger el proyecto **B** que tiene beneficio 3"; es el **A**. La matriz Q correcta es **Q₁₁ = −7, Q₂₂ = −6, Q₁₂ = 8** (constante +4), coherente con H = 8x₁x₂ − 7x₁ − 6x₂ + 4.
-- Notebook original, ejercicio de la mochila (ahora en `extra-profesorado`): el óptimo es **Switch + Punto de acceso + Cableado = 15**, no Router + Switch = 14.
-- Notebook original, ejercicio TSP (ahora en `extra-profesorado`): la distancia óptima es **14** (A→B→C→D→A), no 18.
+- Notebook original, ejercicio de la mochila (ahora en `ejercicios_extra_dwave_dimod`): el óptimo es **Switch + Punto de acceso + Cableado = 15**, no Router + Switch = 14.
+- Notebook original, ejercicio TSP (ahora en `ejercicios_extra_dwave_dimod`): la distancia óptima es **14** (A→B→C→D→A), no 18.
 - Glosario: el D-Wave Advantage tiene **5.000+** qubits y el Advantage2 **4.400+** (no 2.048, que correspondía al antiguo D-Wave 2000Q).
 
 ## Bibliografía y enlaces

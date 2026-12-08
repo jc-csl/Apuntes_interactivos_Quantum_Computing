@@ -239,7 +239,7 @@ quantum_computing_apuntes/
 │   ├── dwave/            ej1..6 .py + .ipynb
 │   ├── fujitsu/          código DADK de referencia (solo lectura, no se ejecuta)
 │   └── ibm/              comun/ (ejecucion.py, qubo_a_pauli), hello_world/, beneficio_qaoa/, maxcut/
-├── extra-profesorado/
+├── ejercicios_extra_dwave_dimod/
 ├── requirements.txt · preparar_entorno.ps1/.sh · .env.example
 └── .gitignore            .env, .venv, ejecuciones/
 ```
