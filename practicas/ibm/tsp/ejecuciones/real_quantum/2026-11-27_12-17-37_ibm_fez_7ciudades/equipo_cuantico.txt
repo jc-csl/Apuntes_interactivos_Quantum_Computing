@@ -1,0 +1,36 @@
+ORDENADOR CUÁNTICO UTILIZADO
+
+Equipo: ibm_fez
+Qubits del procesador: 156
+Procesador: Heron r2
+Región: us-east
+Instancia: open-instance (plan open)
+Versión del equipo: 1.3.37
+Trabajos en cola del equipo al enviar: 1
+Puertas nativas: cz, id, measure_2, measure_reset, measure_reset_2, reset_2, rz, sx, x, xslow
+Error mediano de la puerta CZ (2 qubits): 2.46e-03
+Error mediano de lectura: 1.06e-02
+T1 mediano (µs): 142
+T2 mediano (µs): 99
+Qubits físicos usados: 133, 109, 89, 79, 90, 119, 103, 87, 83, 128, 110, 129, 86, 97, 96, 127, 112, 118, 85, 93, 105, 106, 115, 91, 88, 94, 108, 107, 99, 92, 114, 131, 111, 95, 98, 113
+Circuito transpilado: profundidad: 1272
+Circuito transpilado: puertas de 2 qubits: 2165
+Circuito transpilado: puertas totales: 8626
+
+OPCIONES DE EJECUCIÓN
+
+Shots: 20000
+Nivel de transpilación: 3
+Desacoplamiento dinámico: XY4
+Twirling de puertas: sí
+Estrategia de ángulos: optimizar_simulador
+Capas QAOA: 1
+Mezclador: xy
+
+TRABAJOS ENVIADOS
+
+Trabajo 1: dc4n9rdhdvas73bq1as0
+  Creado: 2026-11-27 12:17:49 UTC   Inicio: 2026-11-27 12:17:51 UTC   Fin: 2026-11-27 12:18:26 UTC
+  Tiempo en cola: 1.9 s   Tiempo cuántico facturado: 9 s   Espera total en este ordenador: 38.8 s
+
+Tiempo cuántico total facturado: 9 s en 1 trabajo(s)

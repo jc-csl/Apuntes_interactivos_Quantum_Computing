@@ -1,0 +1,109 @@
+PROBLEMA DEL VIAJERO CON QAOA
+Fecha y hora: 2026-11-27 12:07:11
+Carpeta de resultados: tsp/ejecuciones/real_quantum/2026-11-27_12-07-11_ibm_fez_5ciudades
+Parámetros leídos de: tsp/parametros.txt.realquantum  (--config: sustituye a tsp/parametros.txt)
+Ciudades: 5 -> qubits = (5-1)^2 = 16
+Tipo de ejecución: ORDENADOR CUÁNTICO REAL: ibm_fez
+
+1. PROBLEMA
+-----------
+Ciudades: 5 (A, B, C, D, E). Salida: A.
+Recorrido: ciclo, vuelve a A al final.
+Órdenes de visita posibles: 24
+Qubits necesarios: 16
+
+Distancias en km:
+           A     B     C     D     E
+     A     0    69    33    62    46
+     B    69     0    80    97    24
+     C    33    80     0    30    64
+     D    62    97    30     0    87
+     E    46    24    64    87     0
+
+2. SOLUCIÓN CLÁSICA EXACTA (fuerza bruta)
+-----------------------------------------
+Órdenes evaluados: 24 en 0.14 ms
+Ruta óptima: A -> C -> D -> B -> E -> A
+Distancia:   33 + 30 + 97 + 24 + 46 = 230 km
+
+3. MODELO CUÁNTICO (QAOA)
+-------------------------
+Mezclador: XY   Capas p: 1   Penalización: 2.0   CVaR alfa: 0.5
+Hamiltoniano: 76 términos de Pauli (60 de tipo ZZ)
+Circuito lógico: 16 qubits, profundidad 27, 100 puertas de 2 qubits (profundidad de 2 qubits 25)
+Preparando el simulador exacto...
+Simulador exacto listo: 256 estados en 0 s
+Estrategia para los ángulos: optimizar_simulador
+Estimación: 0.2 ms por evaluación × hasta 1500 evaluaciones (5 arranques × 300) -> como máximo ≈ 0 s
+Optimización en el simulador exacto: 363 evaluaciones en 0.7 s (CVaR final 1.0182)
+Ángulos: gamma = [1.0648]  beta = [-0.2651]
+Predicción ideal sin ruido: 47.46 % rutas válidas, 4.23 % ruta óptima
+
+4. EJECUCIÓN
+------------
+Equipo: ibm_fez (156 qubits)  <- ORDENADOR CUÁNTICO REAL
+Circuito transpilado en 0.1 s: 156 qubits, profundidad 506, 496 puertas de 2 qubits (profundidad de 2 qubits 165)
+Trabajo enviado. ID: dc4n4tlhdvas73bq1560
+Esperando resultados (puede haber cola)...
+Tiempo de espera del trabajo final: 55.3 s
+  de ellos en cola: 7.8 s
+Tiempo cuántico facturado: 0 s en el trabajo final; 0 s en 1 trabajo(s)
+
+ORDENADOR CUÁNTICO UTILIZADO
+----------------------------
+Equipo: ibm_fez
+Qubits del procesador: 156
+Procesador: Heron r2
+Versión del equipo: 1.3.37
+Región: us-east
+Instancia: open-instance (plan open)
+Puertas nativas: cz, id, measure_2, measure_reset, measure_reset_2, reset_2, rz, sx, x, xslow
+Error mediano de la puerta CZ (2 qubits): 2.46e-03
+Error mediano de lectura: 1.06e-02
+T1 mediano (µs): 142
+T2 mediano (µs): 99
+Qubits físicos usados: 93, 110, 112, 88, 79, 109, 111, 97, 90, 108, 98, 87, 92, 107, 91, 89
+Circuito transpilado: profundidad: 506
+Circuito transpilado: puertas de 2 qubits: 496
+Circuito transpilado: puertas totales: 2189
+
+5. RESULTADOS
+-------------
+Mediciones totales: 10000
+
+                                          QAOA       al azar
+Rutas válidas                           0.93 %      0.0366 %
+Ruta óptima                           0.0600 %      0.0031 %
+Ruta óptima entre las válidas           6.45 %        8.33 %
+Amplificación de la ruta óptima frente al azar: x20
+
+Mejores recorridos medidos, de menor a mayor distancia (cada recorrido incluye su sentido contrario):
+  Nº  Ruta                          km  diferencia      medida
+  1   A -> E -> B -> D -> C -> A   230      óptima    0.0600 %
+  2   A -> E -> B -> C -> D -> A   242      +12 km    0.0700 %
+  3   A -> C -> D -> E -> B -> A   243      +13 km      0.10 %
+  4   A -> B -> E -> C -> D -> A   249      +19 km      0.13 %
+  5   A -> D -> B -> E -> C -> A   280      +50 km      0.11 %
+  6   A -> D -> E -> B -> C -> A   286      +56 km    0.0700 %
+  7   A -> E -> C -> D -> B -> A   306      +76 km    0.0600 %
+  8   A -> E -> D -> C -> B -> A   312      +82 km      0.10 %
+  9   A -> E -> D -> B -> C -> A   343     +113 km    0.0600 %
+  10  A -> D -> B -> C -> E -> A   349     +119 km    0.0500 %
+  ... y 2 recorridos más.
+
+6. CONCLUSIÓN
+-------------
+Mejor ruta encontrada por QAOA: A -> E -> B -> D -> C -> A
+Distancia: 46 + 24 + 97 + 30 + 33 = 230 km (medida 0.0600 %)
+Óptimo exacto: 230 km
+Resultado: ÓPTIMO ENCONTRADO
+Tiempo total: 62.7 s
+
+Archivos generados en la carpeta de resultados:
+  equipo_cuantico.txt
+  mejores_rutas.png
+  probabilidades.png
+  problema.png
+  resumen.md
+  salida.txt
+  variables_utilizadas.txt

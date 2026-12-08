@@ -1,0 +1,107 @@
+PROBLEMA DEL VIAJERO CON QAOA
+Fecha y hora: 2026-11-27 12:17:37
+Carpeta de resultados: tsp/ejecuciones/real_quantum/2026-11-27_12-17-37_ibm_fez_7ciudades
+Parámetros leídos de: tsp/parametros.txt.realquantum  (--config: sustituye a tsp/parametros.txt)
+Ciudades: 7 -> qubits = (7-1)^2 = 36
+Tipo de ejecución: ORDENADOR CUÁNTICO REAL: ibm_fez
+
+1. PROBLEMA
+-----------
+Ciudades: 7 (A, B, C, D, E, F, G). Salida: A.
+Recorrido: ciclo, vuelve a A al final.
+Órdenes de visita posibles: 720
+Qubits necesarios: 36
+
+Distancias en km:
+           A     B     C     D     E     F     G
+     A     0    69    33    62    46    70    36
+     B    69     0    80    97    24    48    43
+     C    33    80     0    30    64    60    38
+     D    62    97    30     0    87    62    57
+     E    46    24    64    87     0    53    30
+     F    70    48    60    62    53     0    34
+     G    36    43    38    57    30    34     0
+
+2. SOLUCIÓN CLÁSICA EXACTA (fuerza bruta)
+-----------------------------------------
+Órdenes evaluados: 720 en 3.84 ms
+Ruta óptima: A -> C -> D -> F -> B -> E -> G -> A
+Distancia:   33 + 30 + 62 + 48 + 24 + 30 + 36 = 263 km
+
+3. MODELO CUÁNTICO (QAOA)
+-------------------------
+Mezclador: XY   Capas p: 1   Penalización: 2.0   CVaR alfa: 0.5
+Hamiltoniano: 276 términos de Pauli (240 de tipo ZZ)
+Circuito lógico: 36 qubits, profundidad 53, 336 puertas de 2 qubits (profundidad de 2 qubits 51)
+Preparando el simulador exacto...
+Simulador exacto listo: 46,656 estados en 0 s
+Estrategia para los ángulos: optimizar_simulador
+Estimación: 7.3 ms por evaluación × hasta 1500 evaluaciones (5 arranques × 300) -> como máximo ≈ 11 s
+Optimización en el simulador exacto: 1005 evaluaciones en 9.0 s (CVaR final 1.0764)
+Ángulos: gamma = [-1.7989]  beta = [0.2497]
+Predicción ideal sin ruido: 17.51 % rutas válidas, 0.0552 % ruta óptima
+
+4. EJECUCIÓN
+------------
+Equipo: ibm_fez (156 qubits)  <- ORDENADOR CUÁNTICO REAL
+Fidelidad estimada del circuito (sin ningún error): 0.0251 %
+Circuito transpilado en 0.6 s: 156 qubits, profundidad 1272, 2165 puertas de 2 qubits (profundidad de 2 qubits 455)
+Trabajo enviado. ID: dc4n9rdhdvas73bq1as0
+Esperando resultados (puede haber cola)...
+Tiempo de espera del trabajo final: 38.8 s
+  de ellos en cola: 1.9 s
+Tiempo cuántico facturado: 9 s en el trabajo final; 9 s en 1 trabajo(s)
+
+ORDENADOR CUÁNTICO UTILIZADO
+----------------------------
+Equipo: ibm_fez
+Qubits del procesador: 156
+Procesador: Heron r2
+Región: us-east
+Instancia: open-instance (plan open)
+Versión del equipo: 1.3.37
+Trabajos en cola del equipo al enviar: 1
+Puertas nativas: cz, id, measure_2, measure_reset, measure_reset_2, reset_2, rz, sx, x, xslow
+Error mediano de la puerta CZ (2 qubits): 2.46e-03
+Error mediano de lectura: 1.06e-02
+T1 mediano (µs): 142
+T2 mediano (µs): 99
+Qubits físicos usados: 133, 109, 89, 79, 90, 119, 103, 87, 83, 128, 110, 129, 86, 97, 96, 127, 112, 118, 85, 93, 105, 106, 115, 91, 88, 94, 108, 107, 99, 92, 114, 131, 111, 95, 98, 113
+Circuito transpilado: profundidad: 1272
+Circuito transpilado: puertas de 2 qubits: 2165
+Circuito transpilado: puertas totales: 8626
+
+5. RESULTADOS
+-------------
+Mediciones totales: 20000
+
+                                          QAOA       al azar
+Rutas válidas                         0.0000 %     1.0e-06 %
+Ruta óptima                           0.0000 %     2.9e-09 %
+
+No se ha medido ninguna ruta válida.
+
+6. INDICADORES DE FUNCIONAMIENTO (ruido y errores)
+--------------------------------------------------
+Indicador                                         Medido       Ideal     Al azar
+Rutas válidas                                   0.0000 %     17.51 %   1.0e-06 %
+Ruta óptima                                     0.0000 %    0.0552 %   2.9e-09 %
+Respetan «una ciudad por posición»              0.0000 %    100.00 %   6.8e-05 %
+Fidelidad estimada del circuito (probabilidad de ejecutarse sin ningún error): 0.0251 %
+Señal ideal conservada: 0.0000 % (medido - azar) / (ideal - azar) de las rutas válidas
+Funcionamiento: se conserva el 0.0000 % de la señal ideal de rutas válidas (el ruido domina: el resultado es indistinguible del azar).
+(El circuito XY ideal siempre deja una ciudad por posición: el porcentaje que no lo cumple mide directamente el ruido.)
+
+7. CONCLUSIÓN
+-------------
+Resultado: no se ha medido ninguna ruta válida.
+Tiempo total: 51.4 s
+
+Archivos generados en la carpeta de resultados:
+  equipo_cuantico.txt
+  mejores_rutas.png
+  probabilidades.png
+  problema.png
+  resumen.md
+  salida.txt
+  variables_utilizadas.txt

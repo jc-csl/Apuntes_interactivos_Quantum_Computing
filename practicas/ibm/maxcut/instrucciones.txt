@@ -1,0 +1,114 @@
+MAX-CUT CON QAOA - INSTRUCCIONES DE EJECUCIÓN
+=============================================
+
+El problema: dividir una red (nodos unidos por enlaces) en dos grupos, A y B,
+cortando el máximo número de enlaces. Cada nodo es un qubit: 0 = grupo A, 1 = grupo B.
+
+Contenido de esta carpeta (practicas/ibm/maxcut/)
+  maxcut_qaoa.py               script: simulador ideal, simulador con ruido u ordenador cuántico real
+  parametros.txt               variables del ejercicio (VARIABLE = valor  # mín | máx | normal | ayuda)
+  parametros.txt.simulacion    plantilla recomendada para simular
+  parametros.txt.realquantum   plantilla recomendada para un ordenador cuántico real
+  maxcut_qaoa.ipynb            notebook didáctico paso a paso, SIEMPRE en modo simulación
+  instrucciones.txt            este archivo
+  ejecuciones/
+    simulacion/                ejecuciones en simulador (ideal o con ruido)
+    real_quantum/              ejecuciones en ordenadores cuánticos reales de IBM
+
+Guion de la práctica (FP/ASIR), paso a paso: docs/practica_fp_maxcut.md
+Apuntes con los conceptos mínimos:          docs/apuntes_fp_computacion_cuantica.md
+Guía rápida para ejecutar en IBM y qué es el modo ruido: docs/guia_rapida_ibm_quantum.md
+
+
+1. PREPARACIÓN (una sola vez)
+-----------------------------
+Desde la carpeta raíz del proyecto, en PowerShell:
+
+  .\preparar_entorno.ps1 -Aer          (Codespaces: bash preparar_entorno.sh --aer)
+
+Solo para el ordenador cuántico real: crea .env en la carpeta raíz.
+  - Profesor (claves reales guardadas FUERA del workspace, nunca van a GitHub):
+      Copy-Item ..\quantumibm_api_key\.env.example .env
+  - Alumno: copia la plantilla y cambia CAMBIAR_POR_TU_API_KEY y CAMBIAR_POR_TU_CRN
+    por tu API key y tu CRN (ver docs/guia_rapida_ibm_quantum.md, apartado 3):
+      Copy-Item .env.example .env
+
+Todos los comandos siguientes se lanzan desde la carpeta raíz del proyecto.
+IMPORTANTE: los ejemplos están escritos para Windows (PowerShell).
+En el Codespace (bash), Linux o macOS cambia .\.venv\Scripts\python.exe por
+.venv/bin/python y las barras \ por /. Por ejemplo:
+  Windows:     .\.venv\Scripts\python.exe practicas\ibm\maxcut\maxcut_qaoa.py
+  Codespaces:  .venv/bin/python practicas/ibm/maxcut/maxcut_qaoa.py
+
+
+2. CONFIGURACIÓN
+----------------
+Qubits = número de nodos del grafo:
+  anillo6 -> 6 qubits   red5 -> 5 qubits   red8 -> 8 qubits   aleatorio -> NUM_NODOS (3-12)
+
+Edita practicas/ibm/maxcut/parametros.txt (se crea solo la primera vez que ejecutas el script)
+o usa una plantilla con --config. Los argumentos tienen prioridad sobre el archivo:
+
+  --grafo G            red5 | anillo6 | red8 | aleatorio
+  --capas P            CAPAS_QAOA (1-4)
+  --shots S            SHOTS
+  --ibm                MODO = ibm (ordenador cuántico real)
+  --modo M             simulador | simulador_ruido | ibm
+  --backend NOMBRE     NOMBRE_BACKEND
+  --set VAR=valor      cualquier variable (se puede repetir), p. ej. --set NUM_NODOS=8
+  --config ARCHIVO     usar otro archivo de parámetros EN LUGAR de parametros.txt
+
+
+3. MODO SIMULACIÓN (sin credenciales, sin coste)
+------------------------------------------------
+Ejercicio base (red de 5 nodos, 1 capa):
+  .\.venv\Scripts\python.exe practicas\ibm\maxcut\maxcut_qaoa.py
+
+Anillo de 6 nodos (compruébalo a mano):
+  .\.venv\Scripts\python.exe practicas\ibm\maxcut\maxcut_qaoa.py --grafo anillo6
+
+Más capas (mejor resultado ideal, circuito más largo):
+  .\.venv\Scripts\python.exe practicas\ibm\maxcut\maxcut_qaoa.py --capas 2
+
+Grafo aleatorio de 8 nodos:
+  .\.venv\Scripts\python.exe practicas\ibm\maxcut\maxcut_qaoa.py --grafo aleatorio --set NUM_NODOS=8 --set SEMILLA=3
+
+Con la plantilla de simulación:
+  .\.venv\Scripts\python.exe practicas\ibm\maxcut\maxcut_qaoa.py --config practicas\ibm\maxcut\parametros.txt.simulacion
+
+Simulación con el ruido de un procesador Heron real (requiere qiskit-aer):
+  .\.venv\Scripts\python.exe practicas\ibm\maxcut\maxcut_qaoa.py --modo simulador_ruido
+
+
+4. MODO --ibm (ORDENADOR CUÁNTICO REAL; CONSUME CUOTA)
+------------------------------------------------------
+Los ángulos se optimizan en tu ordenador: a IBM se envía UN solo trabajo.
+El script pide confirmación antes de enviar (CONFIRMAR_ENVIO = True).
+COSTE: solo se cobra el tiempo cuántico, no la cola: ~0,3 ms por shot + unos
+segundos fijos. 4000 shots ≈ 3-5 s de cuota.
+
+  .\.venv\Scripts\python.exe practicas\ibm\maxcut\maxcut_qaoa.py --config practicas\ibm\maxcut\parametros.txt.realquantum
+
+En un equipo concreto (p. ej. el IBM Quantum System Two de Donostia):
+  .\.venv\Scripts\python.exe practicas\ibm\maxcut\maxcut_qaoa.py --config practicas\ibm\maxcut\parametros.txt.realquantum --backend ibm_basquecountry
+
+
+5. RESULTADOS
+-------------
+Cada ejecución crea una carpeta nueva en practicas\ibm\maxcut\ejecuciones\simulacion\ o
+maxcut\ejecuciones\real_quantum\. Abre su resumen.md (Ctrl+Shift+V en VS Code):
+
+  grafo.png                 la red y su mejor división (fuerza bruta)
+  paisaje.png               mapa de calor: corte medio para cada pareja de ángulos (1 capa)
+  resultados.png            divisiones más medidas y la mejor dibujada sobre la red
+  resumen.md                imágenes y tabla: azar / QAOA ideal / medido
+  salida.txt                todo lo que se mostró en pantalla
+  variables_utilizadas.txt  parámetros usados (sirve para repetir la ejecución)
+  equipo_cuantico.txt       (solo con equipo) ordenador usado, errores, ID del trabajo,
+                            tiempo en cola y tiempo cuántico facturado
+
+Cómo leer una cadena medida: el nodo 0 es el bit de la DERECHA.
+  01101 -> nodo0=1 (B), nodo1=0 (A), nodo2=1 (B), nodo3=1 (B), nodo4=0 (A)
+
+Repetir exactamente una ejecución anterior:
+  .\.venv\Scripts\python.exe practicas\ibm\maxcut\maxcut_qaoa.py --config practicas\ibm\maxcut\ejecuciones\simulacion\<carpeta>\variables_utilizadas.txt

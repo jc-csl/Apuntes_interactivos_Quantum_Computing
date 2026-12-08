@@ -1,0 +1,48 @@
+# PARÁMETROS DEL EJERCICIO: PROBLEMA DEL VIAJERO CON QAOA
+#
+# Formato: VARIABLE = valor   # mín | máx | normal (valor por defecto) | explicación
+# Cambia solo el valor; lo que va detrás de # es un comentario.
+# Los argumentos de la línea de comandos (--ciudades, --ibm, --set ...) tienen prioridad.
+# ATENCIÓN: --config ARCHIVO lee ese archivo EN LUGAR de este (este se ignora por completo).
+#
+# Niveles recomendados (A es la salida; qubits = (N-1)^2):
+#   Nivel 1  NUM_CIUDADES = 4 ->  9 qubits,   6 órdenes. Funciona bien incluso en QPU real.
+#   Nivel 2  NUM_CIUDADES = 5 -> 16 qubits,  24 órdenes. En QPU usa CAPAS_QAOA = 1.
+#   Nivel 3  NUM_CIUDADES = 6 -> 25 qubits, 120 órdenes. Reto para un QPU real como el
+#            IBM Quantum System Two de Donostia: CAPAS_QAOA = 1, SHOTS = 20000.
+
+# ---------------- PROBLEMA ----------------
+NUM_CIUDADES = 8                    # mín: 3 (4 qubits) | máx: 8 (49 qubits) | normal: 4 (9 qubits) | ciudades incluida la salida A. Fórmula: qubits = (N-1)^2 (una por pareja ciudad-posición; A queda fija). 3 -> 4 qubits, 4 -> 9, 5 -> 16, 6 -> 25, 7 -> 36, 8 -> 49. Simulación: 4-6 en segundos, 7 ~20 s, 8 ~8 min. Nivel 1 = 4, nivel 2 = 5, nivel 3 = 6 (reto QPU)
+SEMILLA = 7                         # mín: 0 | máx: 99999 | normal: 7 | cambia el mapa aleatorio de forma reproducible
+VOLVER_AL_ORIGEN = True             # opciones: True, False | normal: True | True: ciclo que termina en A; False: camino abierto
+CIUDADES_REALES = False             # opciones: True, False | normal: False | True: Donostia (A), Bilbao, Vitoria-Gasteiz, Pamplona, Baiona, Eibar, Tolosa, Zarautz en línea recta
+
+# ---------------- EJECUCIÓN ----------------
+MODO = simulador                    # opciones: simulador, simulador_ruido, ibm | normal: simulador | simulador = ideal local; simulador_ruido = ruido de un Heron (pip install qiskit-aer, solo 4 ciudades); ibm = QPU real, consume cuota (equivale a --ibm)
+NOMBRE_BACKEND = None               # texto o None | normal: None | None = el equipo menos ocupado de tu instancia. Donostia: comprueba el nombre en quantum.cloud.ibm.com/computers (p. ej. ibm_basquecountry)
+BACKEND_FALSO = FakeFez             # opciones: FakeFez, FakeMarrakesh, FakeKingston, FakeAachen, FakeTorino | normal: FakeFez | equipo simulado para simulador_ruido (FakeFez = Heron r2 de 156 qubits)
+SHOTS = 4000                        # mín: 100 | máx: 100000 | normal: 4000 | mediciones del circuito final. En QPU real cada shot cuesta ~0,3 ms de tiempo cuántico + unos segundos fijos por trabajo: 4000 ≈ 5 s, 10000 ≈ 5-10 s, 20000 ≈ 10-20 s. Para ahorrar cuota usa --shots 10000 o menos
+NIVEL_TRANSPILACION = 3             # mín: 0 | máx: 3 | normal: 3 | optimización del transpilador; 3 = menos puertas
+CONFIRMAR_ENVIO = True              # opciones: True, False | normal: True | pedir confirmación antes de enviar trabajos a IBM
+USAR_SESION = False                 # opciones: True, False | normal: False | Session de Runtime para optimizar_qpu (no disponible en el plan Open)
+
+# ---------------- ALGORITMO QAOA ----------------
+MEZCLADOR = xy                      # opciones: xy, x | normal: xy | xy = estado W + mezclador XY (recomendado); x = QAOA de libro (solo hasta 5 ciudades)
+CAPAS_QAOA = 2                      # mín: 1 | máx: 5 | normal: 2 | capas p; más capas = mejor ideal pero más ruido. En QPU real usa 1 con 5 o más ciudades
+ESTRATEGIA_PARAMETROS = auto        # opciones: auto, optimizar_simulador, rampa, optimizar_qpu | normal: auto | auto = optimizar en simulador si cabe; rampa = sin optimizar; optimizar_qpu = bucle en la QPU real (muchos trabajos, muy costoso)
+CVAR_ALPHA = 0.5                    # mín: 0.05 | máx: 1.0 | normal: 0.5 | fracción de mejores mediciones que se optimiza; 1.0 = valor esperado clásico; menor de 0.3 tiende a estancarse
+FACTOR_PENALIZACION = 2.0           # mín: 1.1 | máx: 5.0 | normal: 2.0 | castigo por romper las reglas, relativo a la distancia máxima; debe ser > 1
+DELTA_GAMMA = 1.5                   # mín: 0.5 | máx: 3.0 | normal: 1.5 | amplitud de gamma en la rampa lineal
+DELTA_BETA = 0.6                    # mín: 0.1 | máx: 1.2 | normal: 0.6 | amplitud de beta en la rampa lineal
+
+# ---------------- OPTIMIZADOR CLÁSICO ----------------
+MAX_ITERACIONES = 300               # mín: 50 | máx: 2000 | normal: 300 | iteraciones de COBYLA por arranque (simulador)
+REINICIOS_OPTIMIZADOR = 4           # mín: 0 | máx: 20 | normal: 4 | arranques aleatorios extra además de la rampa
+MAX_ITERACIONES_QPU = 20            # mín: 5 | máx: 100 | normal: 20 | trabajos en la QPU con optimizar_qpu
+
+# ---------------- SIMULACIÓN Y RESULTADOS ----------------
+LIMITE_QUBITS_SIMULADOR = 20        # mín: 9 | máx: 24 | normal: 20 | máximo de qubits del simulador exacto con mezclador x (memoria 2^n)
+LIMITE_QUBITS_QISKIT = 16           # mín: 9 | máx: 20 | normal: 16 | por encima se muestrea con el simulador NumPy en lugar del StatevectorSampler de Qiskit
+NUM_RUTAS_GRAFICO = 6               # mín: 1 | máx: 9 | normal: 6 | rutas distintas en mejores_rutas.png (la mejor + siguientes)
+MOSTRAR_GRAFICOS = False            # opciones: True, False | normal: False | True: además de guardar los PNG, abre ventanas
+CARPETA_EJECUCIONES = ejecuciones   # texto | normal: ejecuciones | subcarpeta (dentro de practicas/ibm/tsp/) para los resultados

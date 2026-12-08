@@ -1,0 +1,45 @@
+PROBLEMA DEL VIAJERO CON QAOA
+Fecha y hora: 2026-11-27 12:05:54
+Carpeta de resultados: tsp/ejecuciones/real_quantum/2026-11-27_12-05-54_ibm_fez_5ciudades
+Parámetros leídos de: tsp/parametros.txt.realquantum  (--config: sustituye a tsp/parametros.txt)
+Ciudades: 5 -> qubits = (5-1)^2 = 16
+Tipo de ejecución: ORDENADOR CUÁNTICO REAL: ibm_fez
+
+1. PROBLEMA
+-----------
+Ciudades: 5 (A, B, C, D, E). Salida: A.
+Recorrido: ciclo, vuelve a A al final.
+Órdenes de visita posibles: 24
+Qubits necesarios: 16
+
+Distancias en km:
+           A     B     C     D     E
+     A     0    69    33    62    46
+     B    69     0    80    97    24
+     C    33    80     0    30    64
+     D    62    97    30     0    87
+     E    46    24    64    87     0
+
+2. SOLUCIÓN CLÁSICA EXACTA (fuerza bruta)
+-----------------------------------------
+Órdenes evaluados: 24 en 0.14 ms
+Ruta óptima: A -> C -> D -> B -> E -> A
+Distancia:   33 + 30 + 97 + 24 + 46 = 230 km
+
+3. MODELO CUÁNTICO (QAOA)
+-------------------------
+Mezclador: XY   Capas p: 1   Penalización: 2.0   CVaR alfa: 0.5
+Hamiltoniano: 76 términos de Pauli (60 de tipo ZZ)
+Circuito lógico: 16 qubits, profundidad 27, 100 puertas de 2 qubits (profundidad de 2 qubits 25)
+Preparando el simulador exacto...
+Simulador exacto listo: 256 estados en 0 s
+Estrategia para los ángulos: optimizar_simulador
+Estimación: 0.2 ms por evaluación × hasta 1500 evaluaciones (5 arranques × 300) -> como máximo ≈ 0 s
+Optimización en el simulador exacto: 363 evaluaciones en 0.8 s (CVaR final 1.0182)
+Ángulos: gamma = [1.0648]  beta = [-0.2651]
+Predicción ideal sin ruido: 47.46 % rutas válidas, 4.23 % ruta óptima
+
+4. EJECUCIÓN
+------------
+Equipo: ibm_fez (156 qubits)  <- ORDENADOR CUÁNTICO REAL
+Circuito transpilado en 0.2 s: 156 qubits, profundidad 506, 496 puertas de 2 qubits (profundidad de 2 qubits 165)

@@ -1,0 +1,37 @@
+# PLANTILLA: MAX-CUT CON QAOA EN UN ORDENADOR CUÁNTICO REAL DE IBM (consume cuota)
+#
+# Uso (desde la carpeta raíz del proyecto), elige una opción:
+#   a) Directamente:   .\.venv\Scripts\python.exe practicas\ibm\maxcut\maxcut_qaoa.py --config practicas\ibm\maxcut\parametros.txt.realquantum
+#   b) Como base:      Copy-Item practicas\ibm\maxcut\parametros.txt.realquantum practicas\ibm\maxcut\parametros.txt   (y ejecutar sin --config)
+#   Con a) se usa SOLO esta plantilla: los cambios hechos en parametros.txt no se aplican.
+#
+# CONFIGURACIÓN: red de 5 nodos (5 qubits), 2 capas, 4000 shots. Los ángulos se optimizan en tu
+# ordenador y se envía UN solo trabajo. Circuito transpilado: ~42 puertas de 2 qubits,
+# fidelidad estimada ~84 %. Esperado: ~60 % de cortes óptimos (ideal ~70 %, al azar 12,5 %).
+# COSTE: solo se cobra el tiempo cuántico (no la cola): ~0,3 ms por shot + unos segundos fijos.
+#   4000 shots ≈ 3-5 s de cuota. Pide confirmación antes de enviar.
+# Requisitos: .env con IBM_QUANTUM_API_KEY e IBM_QUANTUM_CRN (ver practicas/ibm/maxcut/instrucciones.txt).
+# Reto: GRAFO = red8 (8 qubits, ~80 puertas de 2 qubits con 2 capas): ¿se distingue todavía del azar?
+#
+# Formato: VARIABLE = valor   # mín | máx | normal (valor por defecto) | explicación
+
+# ---------------- PROBLEMA ----------------
+GRAFO = red5                        # opciones: red5, anillo6, red8, aleatorio | normal: red5 | red5 = 5 nodos y 6 enlaces; anillo6 = 6 nodos en anillo (fácil de resolver a mano); red8 = 8 nodos y 12 enlaces (reto); aleatorio = NUM_NODOS nodos con enlaces al azar
+NUM_NODOS = 6                       # mín: 3 | máx: 12 | normal: 6 | solo para GRAFO = aleatorio. Cada nodo es un qubit
+SEMILLA = 7                         # mín: 0 | máx: 9999 | normal: 7 | semilla del grafo aleatorio y del muestreo simulado
+
+# ---------------- ALGORITMO QAOA ----------------
+CAPAS_QAOA = 2                      # mín: 1 | máx: 4 | normal: 1 | repeticiones p del bloque coste + mezclador. Más capas = mejor en simulación pero circuito más largo (más ruido en el real)
+RESOLUCION_PAISAJE = 31             # mín: 5 | máx: 61 | normal: 31 | puntos por eje del mapa de calor (gamma, beta) de 1 capa
+
+# ---------------- EJECUCIÓN ----------------
+MODO = ibm                          # opciones: simulador, simulador_ruido, ibm | normal: simulador | simulador = ideal local; simulador_ruido = ruido de un Heron (pip install qiskit-aer); ibm = ordenador cuántico real, consume cuota (equivale a --ibm)
+NOMBRE_BACKEND = None               # texto o None | normal: None | None = el equipo menos ocupado de tu instancia. Donostia: comprueba el nombre en quantum.cloud.ibm.com/computers (p. ej. ibm_basquecountry)
+BACKEND_FALSO = FakeFez             # opciones: FakeFez, FakeMarrakesh, FakeKingston, FakeAachen, FakeTorino | normal: FakeFez | equipo simulado para simulador_ruido (FakeFez = Heron r2 de 156 qubits)
+SHOTS = 4000                        # mín: 100 | máx: 100000 | normal: 4000 | mediciones del circuito final. En QPU real cada shot cuesta ~0,3 ms de tiempo cuántico + unos segundos fijos: 4000 ≈ 3-5 s
+NIVEL_TRANSPILACION = 2             # mín: 0 | máx: 3 | normal: 2 | optimización del transpilador; 3 = menos puertas
+CONFIRMAR_ENVIO = True              # opciones: True, False | normal: True | pedir confirmación antes de enviar el trabajo a IBM
+
+# ---------------- RESULTADOS ----------------
+MOSTRAR_GRAFICOS = False            # opciones: True, False | normal: False | True: además de guardar los PNG, abre ventanas
+CARPETA_EJECUCIONES = ejecuciones   # texto | normal: ejecuciones | subcarpeta (dentro de practicas/ibm/maxcut/) para los resultados

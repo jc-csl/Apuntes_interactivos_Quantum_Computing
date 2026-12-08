@@ -1,0 +1,158 @@
+PROBLEMA DEL VIAJERO CON QAOA - INSTRUCCIONES DE EJECUCIÓN
+==========================================================
+
+Contenido de esta carpeta (practicas/ibm/tsp/)
+  viajero_qaoa.py        script: simulador ideal, simulador con ruido u ordenador cuántico real
+  parametros.txt         variables del ejercicio (VARIABLE = valor  # mín | máx | normal | ayuda)
+  parametros.txt.simulacion    plantilla recomendada para simular (nivel 2, 3 capas)
+  parametros.txt.realquantum   plantilla recomendada para un ordenador cuántico real (nivel 1, 1 capa)
+  viajero_qaoa.ipynb     notebook didáctico paso a paso, SIEMPRE en modo simulación
+  instrucciones.txt      este archivo
+  ejecuciones/
+    simulacion/          ejecuciones en simulador (ideal o con ruido)
+    real_quantum/        ejecuciones en ordenadores cuánticos reales de IBM
+
+Manual completo: docs/manual_viajero_qaoa.md
+Guía rápida para ejecutar en IBM y qué es el modo ruido: docs/guia_rapida_ibm_quantum.md
+
+
+1. PREPARACIÓN (una sola vez)
+-----------------------------
+Desde la carpeta raíz del proyecto, en PowerShell:
+
+  python -m venv .venv
+  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+Opcional, solo para el modo simulador_ruido:
+
+  .\.venv\Scripts\python.exe -m pip install qiskit-aer
+
+Solo para el ordenador cuántico real: crea .env en la carpeta raíz.
+  - Profesor (claves reales guardadas FUERA del workspace, nunca van a GitHub):
+      Copy-Item ..\quantumibm_api_key\.env.example .env
+  - Alumno: copia la plantilla y cambia CAMBIAR_POR_TU_API_KEY y CAMBIAR_POR_TU_CRN
+    por tu API key y tu CRN (ver docs/guia_rapida_ibm_quantum.md, apartado 3):
+      Copy-Item .env.example .env
+
+Todos los comandos siguientes se lanzan desde la carpeta raíz del proyecto.
+IMPORTANTE: los ejemplos están escritos para Windows (PowerShell).
+En el Codespace (bash), Linux o macOS cambia .\.venv\Scripts\python.exe por
+.venv/bin/python y las barras \ por /. Por ejemplo:
+  Windows:     .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py
+  Codespaces:  .venv/bin/python practicas/ibm/tsp/viajero_qaoa.py
+Si mezclas ambos verás "..venvScriptspython.exe: command not found".
+
+
+2. CONFIGURACIÓN
+----------------
+Número de qubits: qubits = (NUM_CIUDADES - 1)^2
+  3 ciudades -> 4 qubits    5 -> 16    7 -> 36
+  4 ciudades -> 9 qubits    6 -> 25    8 -> 49 (máximo; simulación ~8 minutos)
+
+Edita practicas/ibm/tsp/parametros.txt (cada línea indica el valor mínimo, máximo y normal) o
+usa una plantilla con --config.
+Los argumentos de la línea de comandos tienen prioridad sobre el archivo:
+
+  --ciudades N         NUM_CIUDADES
+  --capas P            CAPAS_QAOA
+  --shots S            SHOTS
+  --ibm                MODO = ibm (ordenador cuántico real)
+  --modo M             simulador | simulador_ruido | ibm
+  --backend NOMBRE     NOMBRE_BACKEND
+  --semilla N          SEMILLA
+  --set VAR=valor      cualquier variable (se puede repetir)
+  --config ARCHIVO     usar otro archivo de parámetros EN LUGAR de parametros.txt
+                       (los valores de parametros.txt se ignoran por completo)
+
+
+3. MODO SIMULACIÓN (sin credenciales, sin coste)
+------------------------------------------------
+Nivel 1 (4 ciudades, 9 qubits), con parametros.txt tal cual:
+  .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py
+
+Con la plantilla de simulación (nivel 2, 3 capas):
+  .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py --config practicas\ibm\tsp\parametros.txt.simulacion
+
+Nivel 2 (5 ciudades, 16 qubits):
+  .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py --ciudades 5
+
+Nivel 3 (6 ciudades, 25 qubits):
+  .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py --ciudades 6
+
+Más capas y otro mapa:
+  .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py --ciudades 5 --capas 3 --semilla 21
+
+Ciudades reales de Euskadi (Donostia = A):
+  .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py --ciudades 6 --set CIUDADES_REALES=True
+
+Simulación con el ruido de un procesador Heron (requiere qiskit-aer; solo 4 ciudades):
+  .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py --modo simulador_ruido --capas 1
+
+Comparar mezcladores:
+  .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py --set MEZCLADOR=x
+  .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py --set MEZCLADOR=xy
+
+
+4. MODO --ibm (ORDENADOR CUÁNTICO REAL; CONSUME CUOTA)
+------------------------------------------------------
+El script pide confirmación antes de enviar (CONFIRMAR_ENVIO = True).
+Los ángulos se optimizan en local: se envía un único trabajo.
+
+COSTE Y AHORRO DE CUOTA: solo se cobra el tiempo cuántico, no la espera en cola.
+Cada shot cuesta ~0,3 ms + unos segundos fijos por trabajo:
+  20000 shots ≈ 10-20 s   ·   10000 ≈ 5-10 s   ·   4000 ≈ 5 s
+Para ahorrar, añade --shots al comando (tiene prioridad sobre el archivo):
+  .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py --config practicas\ibm\tsp\parametros.txt.realquantum --shots 10000
+Con 5 ciudades, 10000 shots siguen dando ~800 rutas válidas. El tiempo real facturado
+aparece en resumen.md y equipo_cuantico.txt.
+
+Con la plantilla recomendada (nivel 1, 1 capa, 10000 shots):
+  .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py --config practicas\ibm\tsp\parametros.txt.realquantum
+
+Nivel 1 en el equipo menos ocupado de tu instancia:
+  .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py --ibm --capas 1
+
+Nivel 1 en un equipo concreto (comprueba el nombre en quantum.cloud.ibm.com/computers):
+  .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py --ibm --capas 1 --backend ibm_basquecountry
+
+Nivel 2:
+  .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py --ibm --ciudades 5 --capas 1 --shots 10000
+
+Nivel 3, reto para el IBM Quantum System Two de Donostia:
+  .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py --ibm --ciudades 6 --capas 1 --shots 20000 --backend ibm_basquecountry
+
+Optimización híbrida en la propia QPU (hasta 21 trabajos; muy costoso):
+  .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py --ibm --estrategia optimizar_qpu --set MAX_ITERACIONES_QPU=10
+
+Si el nombre del equipo no es válido, el script muestra la lista de equipos accesibles.
+Si interrumpes la espera, el trabajo sigue en IBM: su ID aparece en pantalla y en salida.txt.
+
+
+5. RESULTADOS
+-------------
+Cada ejecución crea una carpeta con su fecha y hora:
+
+  practicas\ibm\tsp\ejecuciones\simulacion\AAAA-MM-DD_HH-MM-SS_simulador_4ciudades\
+  practicas\ibm\tsp\ejecuciones\simulacion\AAAA-MM-DD_HH-MM-SS_ruido_fake_fez_4ciudades\
+  practicas\ibm\tsp\ejecuciones\real_quantum\AAAA-MM-DD_HH-MM-SS_<equipo>_6ciudades\
+
+Archivos:
+  resumen.md                INFORME BREVE: esquema del problema, mejores rutas, ciudades, qubits,
+                            tiempo de ejecución y conclusión (ábrelo con Ctrl+Shift+V en VS Code)
+  variables_utilizadas.txt  valores usados, en el formato de parametros.txt, y datos calculados
+  problema.png              esquema del problema: ciudades, distancias entre cada par y matriz
+  salida.txt                salida completa en texto plano
+  mejores_rutas.png         mejor ruta medida y las siguientes, con km de cada tramo y total
+  probabilidades.png        probabilidad medida de cada orden de visita
+  equipo_cuantico.txt       (solo con equipo) ordenador usado, errores, qubits físicos,
+                            ID de cada trabajo, tiempo en cola y tiempo cuántico facturado
+
+Durante la ejecución, una línea de la terminal se actualiza en el mismo sitio con el
+tiempo transcurrido y una estimación del tiempo restante (8 ciudades: ~10 minutos).
+Esa línea no se guarda en salida.txt.
+
+Crear resumen.md de ejecuciones antiguas a partir de su salida.txt:
+  .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py --resumen practicas\ibm\tsp\ejecuciones\simulacion\<carpeta>
+
+Repetir exactamente una ejecución anterior:
+  .\.venv\Scripts\python.exe practicas\ibm\tsp\viajero_qaoa.py --config practicas\ibm\tsp\ejecuciones\simulacion\<carpeta>\variables_utilizadas.txt

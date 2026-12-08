@@ -1,0 +1,35 @@
+# PLANTILLA: CIRCUITO DE BELL / GHZ EN UN ORDENADOR CUÁNTICO REAL DE IBM (consume cuota)
+#
+# Uso (desde la carpeta raíz del proyecto), elige una opción:
+#   a) Directamente:   .\.venv\Scripts\python.exe practicas\ibm\hello_world\hello_world.py --config practicas\ibm\hello_world\parametros.txt.realquantum
+#   b) Como base:      Copy-Item practicas\ibm\hello_world\parametros.txt.realquantum practicas\ibm\hello_world\parametros.txt   (y ejecutar sin --config)
+#   Con a) se usa SOLO esta plantilla: los cambios hechos en parametros.txt no se aplican.
+#
+# Ejecución normal recomendada: Bell con 5000 shots, mitigación de lectura (resiliencia 1)
+# y desacoplamiento dinámico. Envía 2 trabajos pequeños (Estimator y Sampler), unos segundos
+# de tiempo cuántico. Requisitos: .env con IBM_QUANTUM_API_KEY e IBM_QUANTUM_CRN.
+# COSTE: solo se cobra el tiempo cuántico (no la cola): ~0,3 ms por shot + unos segundos fijos
+#   por trabajo. Para AHORRAR cuota:  --shots 2000  y/o  --set MEDIR_CUENTAS=False (1 trabajo).
+# Experimento GHZ: CIRCUITO = ghz con NUM_QUBITS = 5, 20 o 100 para ver cómo decae la correlación.
+#
+# Formato: VARIABLE = valor   # mín | máx | normal (valor por defecto) | explicación
+
+# ---------------- CIRCUITO ----------------
+CIRCUITO = bell                     # opciones: bell, ghz | normal: bell | bell = 2 qubits (|00>+|11>)/√2; ghz = NUM_QUBITS qubits (|0...0>+|1...1>)/√2
+NUM_QUBITS = 5                      # mín: 2 | máx: 156 | normal: 5 | solo para ghz. Simulador: hasta LIMITE_QUBITS_SIMULADOR; QPU real: 5-20 normal, 100 o más es un reto (ruido)
+
+# ---------------- EJECUCIÓN ----------------
+MODO = ibm                          # opciones: simulador, simulador_ruido, ibm | normal: simulador | simulador = ideal local; simulador_ruido = ruido de un Heron (pip install qiskit-aer); ibm = ordenador cuántico real, consume cuota (equivale a --ibm)
+NOMBRE_BACKEND = None               # texto o None | normal: None | None = el equipo menos ocupado de tu instancia. Donostia: comprueba el nombre en quantum.cloud.ibm.com/computers (p. ej. ibm_basquecountry)
+BACKEND_FALSO = FakeFez             # opciones: FakeFez, FakeMarrakesh, FakeKingston, FakeAachen, FakeTorino | normal: FakeFez | equipo simulado para simulador_ruido (FakeFez = Heron r2 de 156 qubits)
+SHOTS = 5000                        # mín: 100 | máx: 100000 | normal: 5000 | mediciones por circuito. En QPU real cada shot cuesta ~0,3 ms de tiempo cuántico + unos segundos fijos por trabajo (aquí 2 trabajos): 5000 ≈ 5-10 s en total. Para ahorrar cuota: --shots 2000 o MEDIR_CUENTAS = False (1 solo trabajo)
+NIVEL_RESILIENCIA = 1               # mín: 0 | máx: 2 | normal: 1 | mitigación de errores del Estimator en IBM: 0 = ninguna, 1 = lectura (TREX), 2 = además extrapolación a ruido cero (más tiempo)
+DESACOPLAMIENTO_DINAMICO = True     # opciones: True, False | normal: True | secuencia XY4 en los qubits en espera (solo IBM)
+NIVEL_TRANSPILACION = 2             # mín: 0 | máx: 3 | normal: 1 | optimización del transpilador; 3 = menos puertas
+MEDIR_CUENTAS = True                # opciones: True, False | normal: True | además de los valores esperados, medir cadenas de bits (histograma). En IBM es un segundo trabajo
+CONFIRMAR_ENVIO = True              # opciones: True, False | normal: True | pedir confirmación antes de enviar trabajos a IBM
+
+# ---------------- SIMULACIÓN Y RESULTADOS ----------------
+LIMITE_QUBITS_SIMULADOR = 20        # mín: 2 | máx: 24 | normal: 20 | máximo de qubits en simulación (memoria 2^n)
+MOSTRAR_GRAFICOS = False            # opciones: True, False | normal: False | True: además de guardar los PNG, abre ventanas
+CARPETA_EJECUCIONES = ejecuciones   # texto | normal: ejecuciones | subcarpeta (dentro de practicas/ibm/hello_world/) para los resultados

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="330" viewBox="0 0 800 330" role="img" aria-labelledby="title description">
+  <title id="title">Circuito de Bell de dos qubits</title>
+  <desc id="description">El qubit cero pasa por una puerta H y controla una puerta CX sobre el qubit uno. El estado ideal final es una superposición entre 00 y 11.</desc>
+  <rect width="800" height="330" rx="16" fill="#f3f6fb"/>
+  <text x="400" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="bold" fill="#17345a">Preparación de un estado de Bell</text>
+  <text x="400" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#455b73">El circuito se lee de izquierda a derecha</text>
+  <text x="48" y="119" font-family="Arial, sans-serif" font-size="17" fill="#17345a">q0: |0⟩</text>
+  <text x="48" y="199" font-family="Arial, sans-serif" font-size="17" fill="#17345a">q1: |0⟩</text>
+  <line x1="120" y1="113" x2="670" y2="113" stroke="#17345a" stroke-width="3"/>
+  <line x1="120" y1="193" x2="670" y2="193" stroke="#17345a" stroke-width="3"/>
+  <rect x="200" y="91" width="44" height="44" rx="4" fill="#fff" stroke="#2563a6" stroke-width="3"/>
+  <text x="222" y="121" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="bold" fill="#2563a6">H</text>
+  <line x1="405" y1="113" x2="405" y2="193" stroke="#17345a" stroke-width="3"/>
+  <circle cx="405" cy="113" r="7" fill="#17345a"/>
+  <circle cx="405" cy="193" r="18" fill="#f3f6fb" stroke="#17345a" stroke-width="3"/>
+  <line x1="387" y1="193" x2="423" y2="193" stroke="#17345a" stroke-width="3"/>
+  <line x1="405" y1="175" x2="405" y2="211" stroke="#17345a" stroke-width="3"/>
+  <text x="222" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#455b73">1. Superposición</text>
+  <text x="405" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#455b73">2. Entrelazamiento (CX)</text>
+  <text x="400" y="282" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#17345a">Estado ideal: (|00⟩ + |11⟩) / √2</text>
+  <text x="400" y="307" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#455b73">Si se miden ambos en la base Z: 00 o 11, cada uno con probabilidad 50 %</text>
+</svg>

@@ -1,0 +1,15 @@
+EJECUCIONES EN ORDENADORES CUÁNTICOS REALES DE IBM
+
+Aquí se guardan solo las ejecuciones lanzadas con MODO = ibm (o con --ibm).
+Cada carpeta se llama:
+
+    AAAA-MM-DD_HH-MM-SS_<equipo>_<circuito>     por ejemplo 2026-12-01_09-30-12_ibm_basquecountry_bell
+
+y contiene, además de los archivos de cualquier ejecución (empieza por resumen.md):
+
+    equipo_cuantico.txt   ordenador usado (nombre, procesador, qubits, errores medianos,
+                          T1/T2, qubits físicos usados), opciones de ejecución y, por
+                          cada trabajo: ID, hora de creación/inicio/fin, tiempo en cola
+                          y tiempo cuántico facturado.
+
+Las simulaciones (ideal o con ruido) se guardan en ../simulacion/.

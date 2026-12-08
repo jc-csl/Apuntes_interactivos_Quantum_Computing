@@ -1,0 +1,31 @@
+# PARÁMETROS DEL EJERCICIO: PRIMER CIRCUITO CUÁNTICO (BELL / GHZ)
+#
+# Formato: VARIABLE = valor   # mín | máx | normal (valor por defecto) | explicación
+# Cambia solo el valor; lo que va detrás de # es un comentario.
+# Los argumentos de la línea de comandos (--ibm, --circuito, --qubits, --set ...) tienen prioridad.
+# ATENCIÓN: --config ARCHIVO lee ese archivo EN LUGAR de este (este se ignora por completo).
+#
+# Ejercicios recomendados:
+#   1. CIRCUITO = bell                      2 qubits: el «hola mundo» cuántico.
+#   2. CIRCUITO = ghz, NUM_QUBITS = 5       entrelazamiento de 5 qubits.
+#   3. CIRCUITO = ghz, NUM_QUBITS = 20-100  solo en QPU real: cómo decae la correlación con el ruido.
+
+# ---------------- CIRCUITO ----------------
+CIRCUITO = bell                     # opciones: bell, ghz | normal: bell | bell = 2 qubits (|00>+|11>)/√2; ghz = NUM_QUBITS qubits (|0...0>+|1...1>)/√2
+NUM_QUBITS = 5                      # mín: 2 | máx: 156 | normal: 5 | solo para ghz. Simulador: hasta LIMITE_QUBITS_SIMULADOR; QPU real: 5-20 normal, 100 o más es un reto (ruido)
+
+# ---------------- EJECUCIÓN ----------------
+MODO = simulador                    # opciones: simulador, simulador_ruido, ibm | normal: simulador | simulador = ideal local; simulador_ruido = ruido de un Heron (pip install qiskit-aer); ibm = ordenador cuántico real, consume cuota (equivale a --ibm)
+NOMBRE_BACKEND = None               # texto o None | normal: None | None = el equipo menos ocupado de tu instancia. Donostia: comprueba el nombre en quantum.cloud.ibm.com/computers (p. ej. ibm_basquecountry)
+BACKEND_FALSO = FakeFez             # opciones: FakeFez, FakeMarrakesh, FakeKingston, FakeAachen, FakeTorino | normal: FakeFez | equipo simulado para simulador_ruido (FakeFez = Heron r2 de 156 qubits)
+SHOTS = 5000                        # mín: 100 | máx: 100000 | normal: 5000 | mediciones por circuito. En QPU real cada shot cuesta ~0,3 ms de tiempo cuántico + unos segundos fijos por trabajo (aquí 2 trabajos): 5000 ≈ 5-10 s en total. Para ahorrar cuota: --shots 2000 o MEDIR_CUENTAS = False (1 solo trabajo)
+NIVEL_RESILIENCIA = 1               # mín: 0 | máx: 2 | normal: 1 | mitigación de errores del Estimator en IBM: 0 = ninguna, 1 = lectura (TREX), 2 = además extrapolación a ruido cero (más tiempo)
+DESACOPLAMIENTO_DINAMICO = True     # opciones: True, False | normal: True | secuencia XY4 en los qubits en espera (solo IBM)
+NIVEL_TRANSPILACION = 1             # mín: 0 | máx: 3 | normal: 1 | optimización del transpilador; 3 = menos puertas
+MEDIR_CUENTAS = True                # opciones: True, False | normal: True | además de los valores esperados, medir cadenas de bits (histograma). En IBM es un segundo trabajo
+CONFIRMAR_ENVIO = True              # opciones: True, False | normal: True | pedir confirmación antes de enviar trabajos a IBM
+
+# ---------------- SIMULACIÓN Y RESULTADOS ----------------
+LIMITE_QUBITS_SIMULADOR = 20        # mín: 2 | máx: 24 | normal: 20 | máximo de qubits en simulación (memoria 2^n)
+MOSTRAR_GRAFICOS = False            # opciones: True, False | normal: False | True: además de guardar los PNG, abre ventanas
+CARPETA_EJECUCIONES = ejecuciones   # texto | normal: ejecuciones | subcarpeta (dentro de practicas/ibm/hello_world/) para los resultados
